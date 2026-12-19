@@ -9,20 +9,20 @@ using System.Xml.Serialization;
 namespace EloquentExtensions.Specs
 {
     [DataContract]
-    [DisplayName("Available activation modes")]
+    [TestDisplayName("Available activation modes")]
     internal enum ActivationMode
     {
-        [DisplayName("Undefined")]
+        [TestDisplayName("Undefined")]
         Undefined,
 
         [EnumMember]
-        [DisplayName("Singleton mode")]
+        [TestDisplayName("Singleton mode")]
         Singleton,
 
-        [DisplayName("Single call mode")]
+        [TestDisplayName("Single call mode")]
         SingleCall,
 
-        [DisplayName("Client activation")]
+        [TestDisplayName("Client activation")]
         [XmlElement]
         [XmlElement("SomeName")]
         [XmlElement(typeof(ActivationMode))]
@@ -30,7 +30,7 @@ namespace EloquentExtensions.Specs
 
         Other,
 
-        [DisplayName("   ")]
+        [TestDisplayName("   ")]
         Failed
     }
 }

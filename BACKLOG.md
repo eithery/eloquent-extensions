@@ -16,6 +16,7 @@ Found by reading the code. The behavior items have not been reproduced with test
 - [ ] `ExpressionExtensions` hardcodes `"propertyExpression"` instead of using `nameof`.
 - [ ] `HasProperty` only finds instance properties, which its docs don't say.
 - [ ] `IsEnumerable` has a redundant check: the `IEnumerable<>` test adds little or nothing to the `IEnumerable` one.
+- [ ] Modern .NET doesn't allow `[DisplayName]` on enums or enum members, yet `Enum.GetDisplayName` and `EnumHelper.GetNames` read it from them. Package users need a subclass of `DisplayNameAttribute`, as the specs' `TestDisplayNameAttribute` does.
 
 ## Documentation
 
@@ -37,7 +38,8 @@ Found by reading the code. The behavior items have not been reproduced with test
 
 ## Project setup
 
-- [ ] The specs target `netcoreapp2.2`, which is out of support. Five `Guard` specs fail on newer runtimes.
+- [x] The specs target `netcoreapp2.2`, which is out of support. Five `Guard` specs fail on newer runtimes.
 - [ ] The library is version 1.0.1, the specs project 1.0.0.
 - [ ] `coverlet` is referenced, but CI never collects coverage.
 - [ ] The README shows an AppVeyor badge, but the repo has no AppVeyor config. It may be set up on their website.
+- [ ] `.travis.yml` pins SDK 2.2.300 and cannot build the net11.0 specs.

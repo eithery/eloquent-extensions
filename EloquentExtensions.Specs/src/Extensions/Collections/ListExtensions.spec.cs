@@ -4,6 +4,7 @@
 //
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using Machine.Specifications;
 
 namespace EloquentExtensions.Specs
@@ -11,6 +12,16 @@ namespace EloquentExtensions.Specs
     [Subject(typeof(ListExtensions))]
     public class ListExtensionsSpec
     {
+        private const string LIST_PARAM_NAME = "list";
+        private const string ITEMS_PARAM_NAME = "items";
+        private const IEnumerable<int> NULL_ITEMS = null;
+
+        private static void ShouldBeNullArgumentError(Exception exception, string paramName)
+        {
+            exception.ShouldBeOfExactType<ArgumentNullException>();
+            ((ArgumentNullException)exception).ParamName.ShouldEqual(paramName);
+        }
+
         class AddRange_Enumerable
         {
             It adds_a_collection_to_a_list = () =>
@@ -38,8 +49,32 @@ namespace EloquentExtensions.Specs
             It raises_an_exception_for_null_argument = () =>
             {
                 IList<int> list = new List<int>();
-                var exception = Catch.Exception(() => list.AddRange((IEnumerable<int>)null));
-                exception.ShouldBeOfExactType<ArgumentNullException>();
+                var exception = Catch.Exception(() => list.AddRange(NULL_ITEMS));
+                ShouldBeNullArgumentError(exception, ITEMS_PARAM_NAME);
+            };
+
+            It adds_a_collection_to_a_collection = () =>
+            {
+                var items = new[] { 10, 20 };
+                IList<int> list = new Collection<int>();
+                list.AddRange((IEnumerable<int>)items);
+                list.ShouldEqual(items);
+            };
+
+            It raises_an_exception_for_null_argument_on_a_collection = () =>
+            {
+                const int item = 10;
+                IList<int> list = new Collection<int> { item };
+                var exception = Catch.Exception(() => list.AddRange(NULL_ITEMS));
+                ShouldBeNullArgumentError(exception, ITEMS_PARAM_NAME);
+                list.ShouldContainOnly(item);
+            };
+
+            It reports_the_null_list_before_the_null_argument = () =>
+            {
+                IList<int> list = null;
+                var exception = Catch.Exception(() => list.AddRange(NULL_ITEMS));
+                ShouldBeNullArgumentError(exception, LIST_PARAM_NAME);
             };
         }
 
@@ -82,11 +117,22 @@ namespace EloquentExtensions.Specs
             {
                 IList<int> list = new List<int>();
                 var exception = Catch.Exception(() => list.AddRange(null));
-                exception.ShouldBeOfExactType<ArgumentNullException>();
+                ShouldBeNullArgumentError(exception, ITEMS_PARAM_NAME);
 
                 IList<string> strList = new List<string>();
                 exception = Catch.Exception(() => strList.AddRange(null));
-                exception.ShouldBeOfExactType<ArgumentNullException>();
+                ShouldBeNullArgumentError(exception, ITEMS_PARAM_NAME);
+            };
+
+            It raises_an_exception_for_null_argument_on_a_collection = () =>
+            {
+                IList<int> list = new Collection<int>();
+                var exception = Catch.Exception(() => list.AddRange(null));
+                ShouldBeNullArgumentError(exception, ITEMS_PARAM_NAME);
+
+                IList<string> strList = new Collection<string>();
+                exception = Catch.Exception(() => strList.AddRange(null));
+                ShouldBeNullArgumentError(exception, ITEMS_PARAM_NAME);
             };
 
             It does_nothing_calling_without_arguments = () =>

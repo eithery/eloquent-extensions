@@ -46,6 +46,7 @@ namespace EloquentExtensions
         private static void DoAddRange<T>(this IList<T> list, IEnumerable<T> items)
         {
             Guard.NotNull(list, nameof(list));
+            Guard.NotNull(items, nameof(items));
 
             if (list is List<T>)
                 ((List<T>)list).AddRange(items);

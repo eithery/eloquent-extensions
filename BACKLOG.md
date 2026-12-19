@@ -4,7 +4,7 @@ Found by reading the code. The behavior items have not been reproduced with test
 
 ## Behavior
 
-- [ ] `AddRange(null)` depends on the list type (`Extensions/Collections/ListExtensions.cs`): `List<T>` throws `ArgumentNullException`, other `IList<T>` types throw `NullReferenceException`. Specs only cover `List<T>`.
+- [x] `AddRange(null)` depends on the list type (`Extensions/Collections/ListExtensions.cs`): `List<T>` throws `ArgumentNullException`, other `IList<T>` types throw `NullReferenceException`. Specs only cover `List<T>`.
 - [ ] `Merge` checks the array but not its elements: a null dictionary inside it throws `NullReferenceException`.
 - [ ] Null checks are uneven in `StringExtensions`: `UpperFirst` and `Capitalize` use `Guard`; `Words` and `Camelize` rely on `Regex` to throw, so the parameter name in the error is wrong.
 - [ ] `MemberInfo.GetDisplayName(null)` reports the parameter as `source`, not `memberInfo`, because the check happens further down.

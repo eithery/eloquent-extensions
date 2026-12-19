@@ -10,7 +10,7 @@ namespace EloquentExtensions.Specs
     [Subject(typeof(Guard))]
     public class GuardSpec
     {
-        private const string PARAMETER_NAME = "Parameter name: parameterName";
+        private const string PARAMETER_NAME = "parameterName";
         private const string VALUE_CANNOT_BE_NULL = "Value cannot be null.";
         private const string VALUE_CANNOT_BE_BLANK = "Value cannot be a blank string.";
 

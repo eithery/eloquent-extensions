@@ -13,6 +13,8 @@ dotnet test eloquent_extensions.sln
 
 CI (Travis, `.travis.yml`) runs restore, build and test on Linux and macOS, but still pins SDK 2.2.300, which cannot build the `net11.0` specs. The README also shows an AppVeyor badge for Windows. There is no configured linter.
 
+A Claude Code Stop hook (`.claude/hooks/specs-gate.sh`) runs the specs automatically when `.cs` or `.csproj` files have changed; it needs `bash`, so it does not work on Windows without Git Bash.
+
 ### Running a subset of tests
 
 Use `--filter` with `FullyQualifiedName~`, which matches on substrings:

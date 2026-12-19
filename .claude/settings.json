@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet restore:*)",
+      "Bash(dotnet build:*)",
+      "Bash(dotnet test:*)",
+      "Bash(dotnet vstest:*)",
+      "PowerShell(dotnet restore:*)",
+      "PowerShell(dotnet build:*)",
+      "PowerShell(dotnet test:*)",
+      "PowerShell(dotnet vstest:*)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(git commit:*)",
+      "PowerShell(git push:*)",
+      "PowerShell(git commit:*)",
+      "Edit(/.travis.yml)"
+    ],
+    "deny": [
+      "Bash(dotnet nuget push:*)",
+      "PowerShell(dotnet nuget push:*)"
+    ]
+  }
+}

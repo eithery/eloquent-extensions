@@ -37,7 +37,7 @@ The pieces build on each other:
 
 ## Conventions
 
-Follow these rules in new code. Some existing code does not.
+Follow these conventions in new code. Some existing code does not.
 
 - Start each source file with a header comment: `// Eithery: Eloquent Extensions`, the type name, and a one-line description.
 - Put two blank lines between members, except within groups of one-line expression-bodied members.
@@ -47,8 +47,7 @@ Follow these rules in new code. Some existing code does not.
 - Add XML doc comments to every new public member.
 - Write specs with Machine.Specifications: an outer `[Subject(typeof(X))]` class named `XSpec`, a nested class per method, and `It snake_case_name = () => ...` fields. Capture exceptions with `Catch.Exception`. Put shared test types in `EloquentExtensions.Specs/src/Mocks`.
 - Name constants in UPPER_SNAKE_CASE and mark them private.
-- Don't repeat literals or expressions: use named constants and small helpers, in specs as well as library code. Never replace an existing named constant with a literal.
-- When a spec breaks, change only the assertion that is actually wrong. Never drop a still-valid assertion to make specs pass.
+- Don't repeat literals or expressions: extract a named constant or a small helper when a value is used more than once or when a name explains it better. A literal used once stays inline. Never replace an existing named constant with a literal.
 - In specs, separate It fields and nested classes with two blank lines.
 - Extend an existing spec when the new assertion checks the same behavior; add a new spec for a new case.
 
@@ -64,3 +63,4 @@ Follow these rules in new code. Some existing code does not.
 - Don't touch CI files unless asked.
 - Known issues are tracked in BACKLOG.md; tick an item off in the same commit that fixes it.
 - When fixing a bug, write the specs first and show their failing output before making the fix.
+- When a spec breaks, change only the assertion that is actually wrong. Never drop a still-valid assertion to make specs pass.

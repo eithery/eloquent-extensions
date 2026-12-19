@@ -35,6 +35,7 @@ Found by reading the code. The behavior items have not been reproduced with test
 - [ ] `CustomAttributeProviderExtensions.spec.cs` has an unused `NameProperty` helper, and a `GetAttribute` case that calls `HasAttribute`.
 - [ ] The culture test doesn't restore the culture if its assertion fails.
 - [x] The `Customer` mock declares a member named `field`. In C# 14 that word means the property's own backing field inside accessors, so retargeting would change what the mock does.
+- [ ] Blank lines around `raises_an_exception_for_null_dictionary_to_merge` in `DictionaryExtensions.spec.cs` don't follow the spec spacing rule in CLAUDE.md (two blank lines between It fields).
 
 ## Project setup
 

@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Eloquent Extensions: a .NET library of extension methods for base types, collections, LINQ expressions and reflection. The library targets `netstandard2.0`; the specs target `netcoreapp2.2`.
+Eloquent Extensions: a .NET library of extension methods for base types, collections, LINQ expressions and reflection. The library targets `netstandard2.0`; the specs target `net11.0`.
 
 ## Commands
 
@@ -11,31 +11,17 @@ dotnet build eloquent_extensions.sln
 dotnet test eloquent_extensions.sln
 ```
 
-CI (Travis, `.travis.yml`) runs restore, build and test with SDK 2.2.300 on Linux and macOS. The README also shows an AppVeyor badge for Windows. There is no configured linter.
-
-### Testing on Apple Silicon without the 2.2 runtime (temporary)
-
-Remove this section, and the `DOTNET_ROLL_FORWARD` and `/Platform` settings below, once the specs are retargeted to a supported framework.
-
-Plain `dotnet test` aborts with "Could not find 'dotnet' host for the 'X64' architecture". Roll forward to an installed runtime instead:
-
-```sh
-DOTNET_ROLL_FORWARD=Major dotnet test eloquent_extensions.sln -- RunConfiguration.TargetPlatform=arm64
-```
-
-Under a newer runtime, 5 `GuardSpec` tests fail because they expect the old `ArgumentNullException` message format (`Parameter name: x` rather than `(Parameter 'x')`). These failures come from the runtime, not from your change.
+CI (Travis, `.travis.yml`) runs restore, build and test on Linux and macOS, but still pins SDK 2.2.300, which cannot build the `net11.0` specs. The README also shows an AppVeyor badge for Windows. There is no configured linter.
 
 ### Running a subset of tests
 
-`dotnet test --filter` is silently ignored by this Machine.Specifications adapter and runs everything. Build, then use `dotnet vstest` with `/Tests:`, which matches on substrings of the test name:
+Use `--filter` with `FullyQualifiedName~`, which matches on substrings:
 
 ```sh
-dotnet build eloquent_extensions.sln
-DOTNET_ROLL_FORWARD=Major dotnet vstest EloquentExtensions.Specs/bin/Debug/netcoreapp2.2/EloquentExtensions.Specs.dll \
-  /Platform:arm64 /Tests:ListExtensionsSpec
+dotnet test eloquent_extensions.sln --filter "FullyQualifiedName~ListExtensionsSpec"
 ```
 
-`/Tests:` also accepts a context (`ListExtensionsSpec+AddIf`) or a spec name (`adds_one_item_to_a_list`). Drop `/Platform:arm64` and `DOTNET_ROLL_FORWARD` where the 2.2 runtime is installed.
+The value can also be a context (`ListExtensionsSpec+AddIf`) or a spec name (`adds_one_item_to_a_list`).
 
 ## Architecture
 

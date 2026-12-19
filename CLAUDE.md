@@ -46,8 +46,11 @@ Follow these rules in new code. Some existing code does not.
 - Validate arguments with `Guard` and `nameof`.
 - Add XML doc comments to every new public member.
 - Write specs with Machine.Specifications: an outer `[Subject(typeof(X))]` class named `XSpec`, a nested class per method, and `It snake_case_name = () => ...` fields. Capture exceptions with `Catch.Exception`. Put shared test types in `EloquentExtensions.Specs/src/Mocks`.
+- Name constants in UPPER_SNAKE_CASE and mark them private.
 - Don't repeat literals or expressions: use named constants and small helpers, in specs as well as library code. Never replace an existing named constant with a literal.
 - When a spec breaks, change only the assertion that is actually wrong. Never drop a still-valid assertion to make specs pass.
+- In specs, separate It fields with one blank line and nested classes with two.
+- Extend an existing spec with a new assertion rather than adding a near-duplicate spec.
 
 ## Rules
 
@@ -60,3 +63,4 @@ Follow these rules in new code. Some existing code does not.
 - Prefer the smallest change that fixes the problem. Propose improvements beyond that separately instead of making them.
 - Don't touch CI files unless asked.
 - Known issues are tracked in BACKLOG.md; tick an item off in the same commit that fixes it.
+- When fixing a bug, write the specs first and show their failing output before making the fix.

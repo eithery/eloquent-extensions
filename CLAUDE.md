@@ -49,8 +49,8 @@ Follow these rules in new code. Some existing code does not.
 - Name constants in UPPER_SNAKE_CASE and mark them private.
 - Don't repeat literals or expressions: use named constants and small helpers, in specs as well as library code. Never replace an existing named constant with a literal.
 - When a spec breaks, change only the assertion that is actually wrong. Never drop a still-valid assertion to make specs pass.
-- In specs, separate It fields with one blank line and nested classes with two.
-- Extend an existing spec with a new assertion rather than adding a near-duplicate spec.
+- In specs, separate It fields and nested classes with two blank lines.
+- Extend an existing spec when the new assertion checks the same behavior; add a new spec for a new case.
 
 ## Rules
 
@@ -58,7 +58,7 @@ Follow these rules in new code. Some existing code does not.
 - Keep the library on `netstandard2.0`.
 - Give every new or changed public method specs in the mirrored spec file.
 - Run the specs after every change and report failures.
-- Never commit or push. When a change is ready, run the specs, stop, summarize what changed and propose a commit message. The user reviews and commits.
+- Never commit or push. When a change is ready, run the specs, stop, and include the full `git diff` in your final message, plus the content of any new untracked files. Then summarize what changed and propose a commit message. The user reviews and commits.
 - Work directly on master in small, focused changes. Every commit must leave the specs green; never commit with failing specs.
 - Prefer the smallest change that fixes the problem. Propose improvements beyond that separately instead of making them.
 - Don't touch CI files unless asked.

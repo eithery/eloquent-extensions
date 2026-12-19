@@ -43,3 +43,4 @@ Found by reading the code. The behavior items have not been reproduced with test
 - [ ] `coverlet` is referenced, but CI never collects coverage.
 - [ ] The README shows an AppVeyor badge, but the repo has no AppVeyor config. It may be set up on their website.
 - [ ] `.travis.yml` pins SDK 2.2.300 and cannot build the net11.0 specs.
+- [ ] The Stop hook `specs-gate.sh` needs bash, so it does not run on Windows without Git Bash. Rewrite it as a C# file-based app (`.claude/hooks/SpecsGate.cs`) invoked in exec form (`"command": "dotnet"` with `args`), then drop the bash note from CLAUDE.md.

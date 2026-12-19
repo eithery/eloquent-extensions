@@ -37,7 +37,11 @@ Make the fix and run all specs.
 
 ## 5. Review
 
-Check the diff against every convention and rule in `CLAUDE.md`. Correct what doesn't comply, run the specs again if anything changed, and list the corrections (or say there were none).
+Don't review your own diff: delegate the review to the `reviewer` subagent. Tell it the item being fixed, the approved plan and the latest spec result.
+
+Address every must-fix finding, and run the specs again if anything changed. If you disagree with a must-fix finding, don't change the code for it: explain why and leave the decision to the user. Act on a suggestion only if it stays within the approved plan; otherwise propose it separately.
+
+List every finding, must-fix and suggestion, with what was done about each: fixed, disputed (with the reason) or left as a proposal. If the reviewer reported no findings, say so.
 
 ## 6. Wrap up
 

@@ -92,6 +92,17 @@ namespace EloquentExtensions.Specs
                 exception.ShouldBeOfExactType<ArgumentNullException>();
             };
 
+            It raises_an_exception_for_null_dictionary_to_merge = () =>
+            {
+                var dict = OriginalDict;
+                var overrides = new Dictionary<string,string> { { "one", "1" } };
+                var exception = Catch.Exception(() => dict.Merge(overrides, null));
+                exception.ShouldBeOfExactType<ArgumentNullException>();
+                ((ArgumentNullException)exception).ParamName.ShouldEqual("dictsToMerge");
+                exception.Message.ShouldContain("Dictionaries to merge cannot be null.");
+                dict.ShouldEqual(OriginalDict);
+            };
+
 
             It do_nothing_when_no_arguments_specified = () =>
             {

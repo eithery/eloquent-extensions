@@ -8,6 +8,9 @@ namespace EloquentExtensions
 {
     public static class DictionaryExtensions
     {
+        private const string NULL_DICTIONARY_MESSAGE = "Dictionaries to merge cannot be null.";
+
+
         /// <summary>
         /// Merges a collection of dictionaries into the specified source dictionary
         /// </summary>
@@ -19,6 +22,8 @@ namespace EloquentExtensions
         {
             Guard.NotNull(dict, nameof(dict));
             Guard.NotNull(dictsToMerge, nameof(dictsToMerge));
+            foreach (var d in dictsToMerge)
+                Guard.NotNull(d, nameof(dictsToMerge), NULL_DICTIONARY_MESSAGE);
 
             foreach (var d in dictsToMerge)
             {

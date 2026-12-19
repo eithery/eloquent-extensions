@@ -65,6 +65,7 @@ Follow these rules in new code. Some existing code does not.
 - Keep the library on `netstandard2.0`.
 - Give every new or changed public method specs in the mirrored spec file.
 - Run the specs after every change and report failures.
-- Work directly on master in small, focused commits. Every commit must leave the specs green; never commit with failing specs.
+- Never commit or push. When a change is ready, run the specs, stop, summarize what changed and propose a commit message. The user reviews and commits.
+- Work directly on master in small, focused changes. Every commit must leave the specs green; never commit with failing specs.
 - Don't touch CI files unless asked.
 - Known issues are tracked in BACKLOG.md; tick an item off in the same commit that fixes it.

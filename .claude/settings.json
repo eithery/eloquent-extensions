@@ -11,13 +11,13 @@
       "PowerShell(dotnet vstest:*)"
     ],
     "ask": [
+      "Edit(/.travis.yml)"
+    ],
+    "deny": [
       "Bash(git push:*)",
       "Bash(git commit:*)",
       "PowerShell(git push:*)",
       "PowerShell(git commit:*)",
-      "Edit(/.travis.yml)"
-    ],
-    "deny": [
       "Bash(dotnet nuget push:*)",
       "PowerShell(dotnet nuget push:*)"
     ]

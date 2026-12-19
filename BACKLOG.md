@@ -17,6 +17,8 @@ Found by reading the code. The behavior items have not been reproduced with test
 - [ ] `HasProperty` only finds instance properties, which its docs don't say.
 - [ ] `IsEnumerable` has a redundant check: the `IEnumerable<>` test adds little or nothing to the `IEnumerable` one.
 - [ ] Modern .NET doesn't allow `[DisplayName]` on enums or enum members, yet `Enum.GetDisplayName` and `EnumHelper.GetNames` read it from them. Package users need a subclass of `DisplayNameAttribute`, as the specs' `TestDisplayNameAttribute` does.
+- [ ] `Camelize` doesn't split at case changes, so `"fooBar".Camelize()` gives `"foobar"` and loses the word boundaries of camelCase or PascalCase input.
+- [ ] `Kebabize` and `Snakeize` can't tell acronyms from words (`IPv6Address` → `i-pv6-address`, `URLs` → `ur-ls`). A possible future feature is a set of known terms treated as one word.
 
 ## Documentation
 

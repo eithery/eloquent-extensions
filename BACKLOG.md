@@ -33,7 +33,7 @@ Found by reading the code. The behavior items have not been reproduced with test
 - [ ] `Guard.spec.cs` shares a static `exception` field; other specs use locals.
 - [ ] `CustomAttributeProviderExtensions.spec.cs` has an unused `NameProperty` helper, and a `GetAttribute` case that calls `HasAttribute`.
 - [ ] The culture test doesn't restore the culture if its assertion fails.
-- [ ] The `Customer` mock declares a member named `field`. In C# 14 that word means the property's own backing field inside accessors, so retargeting would change what the mock does.
+- [x] The `Customer` mock declares a member named `field`. In C# 14 that word means the property's own backing field inside accessors, so retargeting would change what the mock does.
 
 ## Project setup
 

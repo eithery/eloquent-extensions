@@ -39,10 +39,10 @@ namespace EloquentExtensions.Specs
 
         private static string SetterOnlyProperty
         {
-            set => field = null;
+            set => @field = null;
         }
 
-        private static string Field => field;
+        private static string Field => @field;
 
         private static string field;
 

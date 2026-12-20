@@ -89,6 +89,7 @@ Accepted consequences of these rules: mixed-case terms split by the rules as sta
 | `日本語テキスト` | `日本語テキスト` | `日本語テキスト` |
 | `Item٣Name` (U+0663, Arabic-Indic digit three) | `item٣-name` | `item٣_name` |
 | `"Cafe\u0301Noir"` (decomposed é) | `"cafe\u0301-noir"` | `"cafe\u0301_noir"` |
+| `"ABE\u0301c"` (mark skipped when looking at the next character) | `"ab-e\u0301c"` | `"ab_e\u0301c"` |
 | `नमस्ते दुनिया` (Devanagari vowel signs and virama are marks) | `नमस्ते-दुनिया` | `नमस्ते_दुनिया` |
 | **No words** | | |
 | `""` | `""` | `""` |

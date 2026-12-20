@@ -3,6 +3,7 @@
 // Contains unit tests/specs for StringExtensions class
 //
 using System;
+using System.Globalization;
 using Machine.Specifications;
 
 namespace EloquentExtensions.Specs
@@ -10,6 +11,32 @@ namespace EloquentExtensions.Specs
     [Subject(typeof(StringExtensions))]
     public class StringExtensionsSpec
     {
+        private const string STR_PARAM_NAME = "str";
+        private const string TURKISH_CULTURE = "tr-TR";
+
+
+        private static void ShouldBeNullArgumentError(Exception exception, string paramName)
+        {
+            exception.ShouldBeOfExactType<ArgumentNullException>();
+            ((ArgumentNullException)exception).ParamName.ShouldEqual(paramName);
+        }
+
+
+        private static void InCulture(string cultureName, Action assert)
+        {
+            var originalCulture = CultureInfo.CurrentCulture;
+            CultureInfo.CurrentCulture = new CultureInfo(cultureName);
+            try
+            {
+                assert();
+            }
+            finally
+            {
+                CultureInfo.CurrentCulture = originalCulture;
+            }
+        }
+
+
         class IsBlank
         {
             It should_be_true_for_blank_string = () =>
@@ -363,6 +390,202 @@ namespace EloquentExtensions.Specs
                 string str = null;
                 var exception = Catch.Exception(() => str.Camelize());
                 exception.ShouldBeOfExactType<ArgumentNullException>();
+            };
+        }
+
+
+        class Kebabize
+        {
+            It splits_words_at_separators = () =>
+            {
+                "Foo Bar".Kebabize().ShouldEqual("foo-bar");
+                "foo bar".Kebabize().ShouldEqual("foo-bar");
+                "FOO BAR".Kebabize().ShouldEqual("foo-bar");
+                "--foo--bar--".Kebabize().ShouldEqual("foo-bar");
+                "__FOO__BAR__".Kebabize().ShouldEqual("foo-bar");
+                "foo_bar-baz".Kebabize().ShouldEqual("foo-bar-baz");
+                "once upon a time".Kebabize().ShouldEqual("once-upon-a-time");
+                "created_at".Kebabize().ShouldEqual("created-at");
+                "A".Kebabize().ShouldEqual("a");
+                "s".Kebabize().ShouldEqual("s");
+                "abba".Kebabize().ShouldEqual("abba");
+                "Barnes & Noble".Kebabize().ShouldEqual("barnes-noble");
+                "acuna\"matata".Kebabize().ShouldEqual("acuna-matata");
+            };
+
+
+            It splits_words_at_case_boundaries = () =>
+            {
+                "fooBar".Kebabize().ShouldEqual("foo-bar");
+                "FooBar".Kebabize().ShouldEqual("foo-bar");
+                "XMLHttpRequest".Kebabize().ShouldEqual("xml-http-request");
+                "HTMLParser".Kebabize().ShouldEqual("html-parser");
+                "getHTTPResponse".Kebabize().ShouldEqual("get-http-response");
+                "IPv6Address".Kebabize().ShouldEqual("i-pv6-address");
+                "iOS".Kebabize().ShouldEqual("i-os");
+                "URLs".Kebabize().ShouldEqual("ur-ls");
+            };
+
+
+            It joins_digits_with_surrounding_letters = () =>
+            {
+                "version2".Kebabize().ShouldEqual("version2");
+                "foo2bar".Kebabize().ShouldEqual("foo2bar");
+                "123abc".Kebabize().ShouldEqual("123abc");
+                "Item2Name".Kebabize().ShouldEqual("item2-name");
+                "ABC123Def".Kebabize().ShouldEqual("abc123-def");
+                "A1B2".Kebabize().ShouldEqual("a1-b2");
+                "a1 b2".Kebabize().ShouldEqual("a1-b2");
+            };
+
+
+            It removes_apostrophes = () =>
+            {
+                "can't stop".Kebabize().ShouldEqual("cant-stop");
+                "can\u2019t stop".Kebabize().ShouldEqual("cant-stop");
+                "DON'T".Kebabize().ShouldEqual("dont");
+                "I'm".Kebabize().ShouldEqual("im");
+                "O'Henry".Kebabize().ShouldEqual("ohenry");
+                "O'HenryJames".Kebabize().ShouldEqual("ohenry-james");
+                "McDonald's".Kebabize().ShouldEqual("mc-donalds");
+                "AB'c".Kebabize().ShouldEqual("abc");
+                "'hello' world".Kebabize().ShouldEqual("hello-world");
+                "rock 'n' roll".Kebabize().ShouldEqual("rock-n-roll");
+            };
+
+
+            It handles_unicode_letters_digits_and_marks = () =>
+            {
+                "café au lait".Kebabize().ShouldEqual("café-au-lait");
+                "ÉcoleNormale".Kebabize().ShouldEqual("école-normale");
+                "ÜBERGröße".Kebabize().ShouldEqual("über-größe");
+                "Straße Nummer5".Kebabize().ShouldEqual("straße-nummer5");
+                "ПриветМир".Kebabize().ShouldEqual("привет-мир");
+                "日本語テキスト".Kebabize().ShouldEqual("日本語テキスト");
+                "Item\u0663Name".Kebabize().ShouldEqual("item\u0663-name");
+                "Cafe\u0301Noir".Kebabize().ShouldEqual("cafe\u0301-noir");
+                "ABE\u0301c".Kebabize().ShouldEqual("ab-e\u0301c");
+                "नमस्ते दुनिया".Kebabize().ShouldEqual("नमस्ते-दुनिया");
+            };
+
+
+            It returns_an_empty_string_for_a_string_without_words = () =>
+            {
+                "".Kebabize().ShouldEqual("");
+                "   ".Kebabize().ShouldEqual("");
+                " \t\r\n ".Kebabize().ShouldEqual("");
+                "--__ .".Kebabize().ShouldEqual("");
+                "'".Kebabize().ShouldEqual("");
+            };
+
+
+            It does_not_depend_on_the_current_culture = () =>
+                InCulture(TURKISH_CULTURE, () => "TITLE".Kebabize().ShouldEqual("title"));
+
+
+            It raises_an_exception_for_null_string = () =>
+            {
+                string str = null;
+                var exception = Catch.Exception(() => str.Kebabize());
+                ShouldBeNullArgumentError(exception, STR_PARAM_NAME);
+            };
+        }
+
+
+        class Snakeize
+        {
+            It splits_words_at_separators = () =>
+            {
+                "Foo Bar".Snakeize().ShouldEqual("foo_bar");
+                "foo bar".Snakeize().ShouldEqual("foo_bar");
+                "FOO BAR".Snakeize().ShouldEqual("foo_bar");
+                "--foo--bar--".Snakeize().ShouldEqual("foo_bar");
+                "__FOO__BAR__".Snakeize().ShouldEqual("foo_bar");
+                "foo_bar-baz".Snakeize().ShouldEqual("foo_bar_baz");
+                "once upon a time".Snakeize().ShouldEqual("once_upon_a_time");
+                "created_at".Snakeize().ShouldEqual("created_at");
+                "A".Snakeize().ShouldEqual("a");
+                "s".Snakeize().ShouldEqual("s");
+                "abba".Snakeize().ShouldEqual("abba");
+                "Barnes & Noble".Snakeize().ShouldEqual("barnes_noble");
+                "acuna\"matata".Snakeize().ShouldEqual("acuna_matata");
+            };
+
+
+            It splits_words_at_case_boundaries = () =>
+            {
+                "fooBar".Snakeize().ShouldEqual("foo_bar");
+                "FooBar".Snakeize().ShouldEqual("foo_bar");
+                "XMLHttpRequest".Snakeize().ShouldEqual("xml_http_request");
+                "HTMLParser".Snakeize().ShouldEqual("html_parser");
+                "getHTTPResponse".Snakeize().ShouldEqual("get_http_response");
+                "IPv6Address".Snakeize().ShouldEqual("i_pv6_address");
+                "iOS".Snakeize().ShouldEqual("i_os");
+                "URLs".Snakeize().ShouldEqual("ur_ls");
+            };
+
+
+            It joins_digits_with_surrounding_letters = () =>
+            {
+                "version2".Snakeize().ShouldEqual("version2");
+                "foo2bar".Snakeize().ShouldEqual("foo2bar");
+                "123abc".Snakeize().ShouldEqual("123abc");
+                "Item2Name".Snakeize().ShouldEqual("item2_name");
+                "ABC123Def".Snakeize().ShouldEqual("abc123_def");
+                "A1B2".Snakeize().ShouldEqual("a1_b2");
+                "a1 b2".Snakeize().ShouldEqual("a1_b2");
+            };
+
+
+            It removes_apostrophes = () =>
+            {
+                "can't stop".Snakeize().ShouldEqual("cant_stop");
+                "can\u2019t stop".Snakeize().ShouldEqual("cant_stop");
+                "DON'T".Snakeize().ShouldEqual("dont");
+                "I'm".Snakeize().ShouldEqual("im");
+                "O'Henry".Snakeize().ShouldEqual("ohenry");
+                "O'HenryJames".Snakeize().ShouldEqual("ohenry_james");
+                "McDonald's".Snakeize().ShouldEqual("mc_donalds");
+                "AB'c".Snakeize().ShouldEqual("abc");
+                "'hello' world".Snakeize().ShouldEqual("hello_world");
+                "rock 'n' roll".Snakeize().ShouldEqual("rock_n_roll");
+            };
+
+
+            It handles_unicode_letters_digits_and_marks = () =>
+            {
+                "café au lait".Snakeize().ShouldEqual("café_au_lait");
+                "ÉcoleNormale".Snakeize().ShouldEqual("école_normale");
+                "ÜBERGröße".Snakeize().ShouldEqual("über_größe");
+                "Straße Nummer5".Snakeize().ShouldEqual("straße_nummer5");
+                "ПриветМир".Snakeize().ShouldEqual("привет_мир");
+                "日本語テキスト".Snakeize().ShouldEqual("日本語テキスト");
+                "Item\u0663Name".Snakeize().ShouldEqual("item\u0663_name");
+                "Cafe\u0301Noir".Snakeize().ShouldEqual("cafe\u0301_noir");
+                "ABE\u0301c".Snakeize().ShouldEqual("ab_e\u0301c");
+                "नमस्ते दुनिया".Snakeize().ShouldEqual("नमस्ते_दुनिया");
+            };
+
+
+            It returns_an_empty_string_for_a_string_without_words = () =>
+            {
+                "".Snakeize().ShouldEqual("");
+                "   ".Snakeize().ShouldEqual("");
+                " \t\r\n ".Snakeize().ShouldEqual("");
+                "--__ .".Snakeize().ShouldEqual("");
+                "'".Snakeize().ShouldEqual("");
+            };
+
+
+            It does_not_depend_on_the_current_culture = () =>
+                InCulture(TURKISH_CULTURE, () => "TITLE".Snakeize().ShouldEqual("title"));
+
+
+            It raises_an_exception_for_null_string = () =>
+            {
+                string str = null;
+                var exception = Catch.Exception(() => str.Snakeize());
+                ShouldBeNullArgumentError(exception, STR_PARAM_NAME);
             };
         }
     }

@@ -4,7 +4,9 @@
 //
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
+using System.Text;
 using System.Text.RegularExpressions;
 
 namespace EloquentExtensions
@@ -105,6 +107,22 @@ namespace EloquentExtensions
 
 
         /// <summary>
+        /// Converts a string to kebab case
+        /// </summary>
+        /// <param name="str">The string to convert</param>
+        /// <returns>The kebab cased string</returns>
+        public static string Kebabize(this string str) => ToDelimitedCase(str, '-');
+
+
+        /// <summary>
+        /// Converts a string to snake case
+        /// </summary>
+        /// <param name="str">The string to convert</param>
+        /// <returns>The snake cased string</returns>
+        public static string Snakeize(this string str) => ToDelimitedCase(str, '_');
+
+
+        /// <summary>
         /// Splits a string into an array of its words
         /// </summary>
         /// <param name="text">The string to split</param>
@@ -112,5 +130,78 @@ namespace EloquentExtensions
         /// <returns>The words of the given string</returns>
         public static IEnumerable<string> Words(this string str, string pattern=@"\w+[^\s]*\w+|\w+") =>
             Regex.Matches(str, pattern).OfType<Match>().Select(m => m.Value);
+
+
+        private static string ToDelimitedCase(string str, char separator)
+        {
+            Guard.NotNull(str, nameof(str));
+            var words = new List<string>();
+            var word = new StringBuilder();
+            char? previous = null;
+            for (var i = 0; i < str.Length; i++)
+            {
+                var c = str[i];
+                if (IsApostrophe(c))
+                {
+                    previous = null;
+                    continue;
+                }
+                if (!IsWordCharacter(c))
+                {
+                    AddWord(words, word);
+                    previous = null;
+                    continue;
+                }
+                if (IsMark(c))
+                {
+                    word.Append(c);
+                    continue;
+                }
+                if (previous.HasValue && StartsWord(previous.Value, c, NextNonMark(str, i)))
+                    AddWord(words, word);
+                word.Append(c);
+                previous = c;
+            }
+            AddWord(words, word);
+            return string.Join(separator.ToString(), words);
+        }
+
+
+        private static void AddWord(List<string> words, StringBuilder word)
+        {
+            if (word.Length == 0)
+                return;
+            words.Add(word.ToString().ToLowerInvariant());
+            word.Clear();
+        }
+
+
+        private static bool StartsWord(char previous, char current, char? next) =>
+            IsUpper(current) && (IsLower(previous) || IsDigit(previous) ||
+                IsUpper(previous) && next.HasValue && IsLower(next.Value));
+
+
+        private static char? NextNonMark(string str, int index)
+        {
+            var i = index + 1;
+            while (i < str.Length && IsMark(str[i]))
+                i++;
+            return i < str.Length && IsWordCharacter(str[i]) ? str[i] : (char?)null;
+        }
+
+
+        private static bool IsApostrophe(char c) => c == '\'' || c == '\u2019';
+        private static bool IsWordCharacter(char c) => char.IsLetter(c) || IsDigit(c) || IsMark(c);
+        private static bool IsUpper(char c) => CharUnicodeInfo.GetUnicodeCategory(c) == UnicodeCategory.UppercaseLetter;
+        private static bool IsLower(char c) => CharUnicodeInfo.GetUnicodeCategory(c) == UnicodeCategory.LowercaseLetter;
+        private static bool IsDigit(char c) => CharUnicodeInfo.GetUnicodeCategory(c) == UnicodeCategory.DecimalDigitNumber;
+
+
+        private static bool IsMark(char c)
+        {
+            var category = CharUnicodeInfo.GetUnicodeCategory(c);
+            return category == UnicodeCategory.NonSpacingMark || category == UnicodeCategory.SpacingCombiningMark ||
+                category == UnicodeCategory.EnclosingMark;
+        }
     }
 }

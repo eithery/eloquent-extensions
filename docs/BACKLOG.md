@@ -10,11 +10,11 @@ Found by reading the code. The behavior items have not been reproduced with test
 - [ ] `MemberInfo.GetDisplayName(null)` reports the parameter as `source`, not `memberInfo`, because the check happens further down.
 - [ ] `Guard` treats an empty custom message differently: `NotNull` replaces it with the default (`IsBlank`), `NotBlank` keeps it (`??`).
 - [ ] Culture handling is mixed: `IsEquivalentOf` compares with the invariant culture; `UpperFirst`, `Capitalize` and `Camelize` change case using the current culture.
-- [ ] Display names for undefined values differ: `Enum.GetDisplayName` returns null, the `MemberInfo` version always falls back to a name. The XML doc doesn't mention the null.
+- [ ] Display names for undefined values differ: `Enum.GetDisplayName` returns null, the `MemberInfo` version always falls back to a name.
 - [ ] `Age` counts time of day: a birth date with a time later than the end date's time gives one year less on the birthday.
 - [ ] `EnumHelper.GetNames` throws `NotSupportedException` for non-enum types, where bad arguments elsewhere raise `ArgumentException`.
 - [ ] `ExpressionExtensions` hardcodes `"propertyExpression"` instead of using `nameof`.
-- [ ] `HasProperty` only finds instance properties, which its docs don't say.
+- [ ] `HasProperty` only finds instance properties, not static ones.
 - [ ] `IsEnumerable` has a redundant check: the `IEnumerable<>` test adds little or nothing to the `IEnumerable` one.
 - [ ] Modern .NET doesn't allow `[DisplayName]` on enums or enum members, yet `Enum.GetDisplayName` and `EnumHelper.GetNames` read it from them. Package users need a subclass of `DisplayNameAttribute`, as the specs' `TestDisplayNameAttribute` does.
 - [ ] `Camelize` doesn't split at case changes, so `"fooBar".Camelize()` gives `"foobar"` and loses the word boundaries of camelCase or PascalCase input.
@@ -27,11 +27,11 @@ Found by reading the code. The behavior items have not been reproduced with test
 - [ ] `Join` enumerates the source twice (`Any()` then `Aggregate`) and concatenates with `+`, which is quadratic (`Extensions/Collections/EnumerableExtensions.cs`). `string.Join` would avoid both.
 - [ ] `AddRange` of a list into itself throws `InvalidOperationException` for `Collection<T>` and other non-`List<T>` types, but works for `List<T>` (`Extensions/Collections/ListExtensions.cs`).
 - [ ] `RaiseInvalidPropertyExpressionError()` returns `void`, so the compiler can't see that it always throws (`Extensions/Linq/ExpressionExtensions.cs`). Throwing at the call site would make the control flow clear.
-- [ ] `GetPropertyName` rejects expressions with a conversion around the property, such as `Expression<Func<object>> e = () => customer.Age` (`Extensions/Linq/ExpressionExtensions.cs`). It may be intended; the docs don't say.
+- [ ] `GetPropertyName` rejects expressions with a conversion around the property, such as `Expression<Func<object>> e = () => customer.Age` (`Extensions/Linq/ExpressionExtensions.cs`). It may be intended.
 - [ ] The `""` fallback is repeated in both `ToString` overloads (`Extensions/BaseTypes/DateTimeExtensions.cs`).
 - [ ] `EnumHelper.GetNames<Enum>()` compiles, because `where T : Enum` accepts `System.Enum` itself, then throws at runtime (`Helpers/EnumHelper.cs`).
 - [ ] `Guard.NotNull` has a redundant `else` after `throw` (`Helpers/Guard.cs`).
-- [ ] `inherit` is ignored for properties and events, because `GetCustomAttributes(Type, bool)` ignores it for `PropertyInfo` and `EventInfo` (`Extensions/Reflection/CustomAttributeProviderExtensions.cs`). The docs promise otherwise, and specs test `inherit` only on types.
+- [ ] `inherit` is ignored for properties and events, because `GetCustomAttributes(Type, bool)` ignores it for `PropertyInfo` and `EventInfo` (`Extensions/Reflection/CustomAttributeProviderExtensions.cs`). Specs test `inherit` only on types.
 - [ ] `HasProperty` throws `AmbiguousMatchException` when a derived class hides a property with `new`, or with overloaded indexers (`Extensions/Reflection/TypeExtensions.cs`).
 - [ ] The `ActivationMode` mock has an unused `using System.ComponentModel;` (`EloquentExtensions.Specs/src/Mocks/ActivationMode.cs`).
 

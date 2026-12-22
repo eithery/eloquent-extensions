@@ -5,10 +5,7 @@ Two string extension methods in `StringExtensions`, next to `Camelize`.
 ## Public signatures
 
 ```csharp
-/// Converts a string to kebab case
 public static string Kebabize(this string str)
-
-/// Converts a string to snake case
 public static string Snakeize(this string str)
 ```
 

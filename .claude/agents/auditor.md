@@ -23,7 +23,7 @@ Go through each listed file against every convention and every rule in `CLAUDE.m
 
 Also check:
 
-- **Correctness smells:** null, empty and boundary inputs that misbehave; exceptions of the wrong type or with the wrong parameter name; culture-dependent string handling; dead or redundant code; XML docs that contradict the code. For specs: assertions that cannot fail, or that would pass whatever the code did.
+- **Correctness smells:** null, empty and boundary inputs that misbehave; exceptions of the wrong type or with the wrong parameter name; culture-dependent string handling; dead or redundant code. For specs: assertions that cannot fail, or that would pass whatever the code did.
 - **Missing specs:** every public method in a listed library file needs specs in its mirrored spec file (`EloquentExtensions.Specs/src/...`, `X.cs` → `X.spec.cs`). Read the mirrored file to check. Report a public method with no spec at all, or a public overload whose specs never call it.
 
 ## 3. Report

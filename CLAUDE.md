@@ -42,8 +42,8 @@ Feature specs live in `docs/specs/` and record intended behavior.
 Follow these conventions in new code. Some existing code does not.
 
 - Put two blank lines between members, except within groups of one-line expression-bodied members.
-- Write default parameter values with no spaces around `=` (`bool inherit=false`).
-- Write generic arguments with no space after commas (`<TKey,TValue>`).
+- Write default parameter values with spaces around `=` (`bool inherit = false`).
+- Put a space after commas in generic type arguments and parameters (`<TKey, TValue>`).
 - Validate arguments with `Guard` and `nameof`.
 - Don't write XML doc comments.
 - Use file-scoped namespaces.

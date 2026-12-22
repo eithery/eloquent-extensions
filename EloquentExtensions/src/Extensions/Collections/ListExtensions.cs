@@ -10,7 +10,7 @@ public static class ListExtensions
     public static void AddRange<T>(this IList<T> list, params T[] items) => list.DoAddRange(items);
 
 
-    public static bool AddIf<T>(this IList<T> list, T value, Func<IList<T>,T,bool> condition)
+    public static bool AddIf<T>(this IList<T> list, T value, Func<IList<T>, T, bool> condition)
     {
         Guard.NotNull(list, nameof(list));
         Guard.NotNull(condition, nameof(condition));

@@ -11,7 +11,7 @@ public class DictionaryExtensionsSpec
     {
         It adds_values_missing_in_the_original_dictionary = () =>
         {
-            var result = OriginalDict.Merge(new Dictionary<string,string>
+            var result = OriginalDict.Merge(new Dictionary<string, string>
             {
                 { "three", "value3" },
                 { "four", "value4" }
@@ -25,7 +25,7 @@ public class DictionaryExtensionsSpec
 
         It overrides_values_existing_in_the_original_dictionary = () =>
         {
-            var result = OriginalDict.Merge(new Dictionary<string,string>
+            var result = OriginalDict.Merge(new Dictionary<string, string>
             {
                 { "one", "1" },
                 { "two", "2" }
@@ -40,12 +40,12 @@ public class DictionaryExtensionsSpec
         It can_merge_multiple_dictionaries = () =>
         {
             var result = OriginalDict.Merge(
-                new Dictionary<string,string>
+                new Dictionary<string, string>
                 {
                     { "two", "2" },
                     { "three", "3" }
                 },
-                new Dictionary<string,string>
+                new Dictionary<string, string>
                 {
                     { "four", "4" },
                     { "five", "5" }
@@ -61,8 +61,8 @@ public class DictionaryExtensionsSpec
 
         It returns_the_original_dictionary_with_all_merged_values = () =>
         {
-            var dict = new Dictionary<string,string>();
-            var result = dict.Merge(new Dictionary<string,string>
+            var dict = new Dictionary<string, string>();
+            var result = dict.Merge(new Dictionary<string, string>
             {
                 { "one", "1" },
                 { "two", "2" }
@@ -76,7 +76,7 @@ public class DictionaryExtensionsSpec
 
         It raises_an_exception_for_null_dictionary = () =>
         {
-            IDictionary<string,string> dict = null;
+            IDictionary<string, string> dict = null;
             var exception = Catch.Exception(() => dict.Merge(OriginalDict));
             exception.ShouldBeOfExactType<ArgumentNullException>();
         };
@@ -91,7 +91,7 @@ public class DictionaryExtensionsSpec
         It raises_an_exception_for_null_dictionary_to_merge = () =>
         {
             var dict = OriginalDict;
-            var overrides = new Dictionary<string,string> { { "one", "1" } };
+            var overrides = new Dictionary<string, string> { { "one", "1" } };
             var exception = Catch.Exception(() => dict.Merge(overrides, null));
             exception.ShouldBeOfExactType<ArgumentNullException>();
             ((ArgumentNullException)exception).ParamName.ShouldEqual("dictsToMerge");
@@ -108,7 +108,7 @@ public class DictionaryExtensionsSpec
         };
 
 
-        private static IDictionary<string,string> OriginalDict => new Dictionary<string,string>
+        private static IDictionary<string, string> OriginalDict => new Dictionary<string, string>
         {
             { "one", "value1" },
             { "two", "value2" }

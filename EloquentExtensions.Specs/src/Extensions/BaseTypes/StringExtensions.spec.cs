@@ -210,7 +210,7 @@ public class StringExtensionsSpec
             {
                 "".IsEquivalentOf("").ShouldBeTrue();
                 "".IsEquivalentOf(null).ShouldBeTrue();
-               "".IsEquivalentOf(null, trim: false).ShouldBeTrue();
+                "".IsEquivalentOf(null, trim: false).ShouldBeTrue();
                 "  \r\n".IsEquivalentOf("").ShouldBeTrue();
                 "".IsEquivalentOf(" \r\n ").ShouldBeTrue();
                 ((string)null).IsEquivalentOf("").ShouldBeTrue();
@@ -241,29 +241,29 @@ public class StringExtensionsSpec
                 "all", "mad", "here", "I'm", "mad"};
             str.Words().ShouldEqual(words);
 
-            "Barnes & Noble \t\n".Words().ShouldEqual(new []{ "Barnes", "Noble" });
+            "Barnes & Noble \t\n".Words().ShouldEqual(new[] { "Barnes", "Noble" });
         };
 
         It splits_strings_with_dashes = () =>
         {
-            "two-word phrase".Words().ShouldEqual(new []{ "two-word", "phrase" });
-            "two - word phrase".Words().ShouldEqual(new []{ "two", "word", "phrase" });
-            "two- word phrase".Words().ShouldEqual(new []{ "two", "word", "phrase" });
+            "two-word phrase".Words().ShouldEqual(new[] { "two-word", "phrase" });
+            "two - word phrase".Words().ShouldEqual(new[] { "two", "word", "phrase" });
+            "two- word phrase".Words().ShouldEqual(new[] { "two", "word", "phrase" });
         };
 
         It splits_string_with_underscores = () =>
         {
-            "my_name_is_Gwen".Words().ShouldEqual(new []{ "my_name_is_Gwen" });
-            "my_name _is _ Gwen".Words().ShouldEqual(new []{ "my_name", "_is", "_", "Gwen" });
+            "my_name_is_Gwen".Words().ShouldEqual(new[] { "my_name_is_Gwen" });
+            "my_name _is _ Gwen".Words().ShouldEqual(new[] { "my_name", "_is", "_", "Gwen" });
         };
 
         It splits_strings_with_double_quotes = () =>
-            "\"Quoted\" \"str\"ing\"".Words().ShouldEqual(new []{ "Quoted", "str\"ing" });
+            "\"Quoted\" \"str\"ing\"".Words().ShouldEqual(new[] { "Quoted", "str\"ing" });
 
         It accepts_a_custom_regexp_pattern = () =>
         {
-            "... --- ...".Words(@"[.\-]+").ShouldEqual(new []{ "...", "---", "..." });
-            "ASA123fjjf456oJJJKD789".Words(@"\d+").ShouldEqual(new []{ "123", "456", "789" });
+            "... --- ...".Words(@"[.\-]+").ShouldEqual(new[] { "...", "---", "..." });
+            "ASA123fjjf456oJJJKD789".Words(@"\d+").ShouldEqual(new[] { "123", "456", "789" });
         };
 
         It returns_an_empty_collection_for_a_string_without_words = () => ",: \r\n -, .".Words().ShouldBeEmpty();

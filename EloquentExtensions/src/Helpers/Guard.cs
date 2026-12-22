@@ -4,7 +4,7 @@ namespace EloquentExtensions;
 
 public static class Guard
 {
-    public static void NotNull<T>(T argumentValue, string argumentName, string exceptionMessage=null)
+    public static void NotNull<T>(T argumentValue, string argumentName, string exceptionMessage = null)
     {
         if (argumentValue == null)
         {
@@ -16,7 +16,7 @@ public static class Guard
     }
 
 
-    public static void NotBlank(string value, string argumentName, string exceptionMessage=null)
+    public static void NotBlank(string value, string argumentName, string exceptionMessage = null)
     {
         NotNull<string>(value, argumentName, exceptionMessage);
         if (value.IsBlank())

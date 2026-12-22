@@ -7,7 +7,7 @@ namespace EloquentExtensions;
 
 public static class TypeExtensions
 {
-    public static bool HasProperty(this Type type, string propertyName, bool includeNonPublic=false)
+    public static bool HasProperty(this Type type, string propertyName, bool includeNonPublic = false)
     {
         Guard.NotNull(type, nameof(type));
         Guard.NotBlank(propertyName, nameof(propertyName));

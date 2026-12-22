@@ -3,8 +3,8 @@ using System.ComponentModel;
 namespace EloquentExtensions.Specs;
 
 [DisplayName("Dummy customer")]
-[Sample(DummyProperty="Sample1")]
-[Sample(DummyProperty="Sample2")]
+[Sample(DummyProperty = "Sample1")]
+[Sample(DummyProperty = "Sample2")]
 [TypeConverter(typeof(Customer))]
 internal class Customer
 {
@@ -31,7 +31,7 @@ internal class Customer
 
     public static int TotalCount { get; }
 
-    private static string PrivateStaticProperty { get; set ; }
+    private static string PrivateStaticProperty { get; set; }
 
     private static string SetterOnlyProperty
     {

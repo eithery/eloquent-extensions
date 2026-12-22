@@ -8,17 +8,17 @@ namespace EloquentExtensions;
 
 public static class CustomAttributeProviderExtensions
 {
-    public static bool HasAttribute<T>(this ICustomAttributeProvider source, bool inherit=false)
+    public static bool HasAttribute<T>(this ICustomAttributeProvider source, bool inherit = false)
         where T : Attribute => source.GetAttributes<T>(inherit).Any();
 
 
-    public static T GetAttribute<T>(this ICustomAttributeProvider source, bool inherit=false)
+    public static T GetAttribute<T>(this ICustomAttributeProvider source, bool inherit = false)
         where T : Attribute => source.GetAttributes<T>(inherit).FirstOrDefault();
 
 
     public static IEnumerable<T> GetAttributes<T>(
         this ICustomAttributeProvider source,
-        bool inherit=false)
+        bool inherit = false)
         where T : Attribute =>
         source.GetCustomAttributes<T>(inherit).OfType<T>();
 

@@ -24,7 +24,7 @@ public class EnumExtensionsSpec
             var attributes = ActivationMode.Client.GetAttributes<XmlElementAttribute>();
             attributes.ShouldNotBeEmpty();
             attributes.Count().ShouldEqual(3);
-            attributes.ShouldEqual(new []{
+            attributes.ShouldEqual(new[]{
                 new XmlElementAttribute(),
                 new XmlElementAttribute("SomeName"),
                 new XmlElementAttribute(typeof(ActivationMode))

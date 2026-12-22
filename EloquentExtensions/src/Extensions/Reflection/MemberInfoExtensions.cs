@@ -5,7 +5,7 @@ namespace EloquentExtensions;
 
 public static class MemberInfoExtensions
 {
-    public static string GetDisplayName(this MemberInfo memberInfo, bool inherit=false)
+    public static string GetDisplayName(this MemberInfo memberInfo, bool inherit = false)
     {
         var attr = memberInfo.GetAttribute<DisplayNameAttribute>(inherit);
         return attr?.DisplayName ?? memberInfo.Name;

@@ -23,7 +23,7 @@ public class ListExtensionsSpec
         It adds_a_collection_to_a_list = () =>
         {
             IList<int> list = new List<int>();
-            list.AddRange(new List<int>{ 10, 20, 30, 40 });
+            list.AddRange(new List<int> { 10, 20, 30, 40 });
             list.ShouldContain(10, 20, 30, 40);
             list.Count.ShouldEqual(4);
         };

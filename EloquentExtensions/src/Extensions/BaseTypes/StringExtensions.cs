@@ -18,7 +18,7 @@ public static class StringExtensions
     public static bool IsNotEmpty(this string str) => !str.IsEmpty();
 
 
-    public static bool IsEquivalentOf(this string str, string value, bool ignoreCase=true, bool trim=true)
+    public static bool IsEquivalentOf(this string str, string value, bool ignoreCase = true, bool trim = true)
     {
         if (str == null)
             return trim ? value.IsBlank() : string.IsNullOrEmpty(value);
@@ -65,7 +65,7 @@ public static class StringExtensions
     public static string Snakeize(this string str) => ToDelimitedCase(str, '_');
 
 
-    public static IEnumerable<string> Words(this string str, string pattern=@"\w+[^\s]*\w+|\w+") =>
+    public static IEnumerable<string> Words(this string str, string pattern = @"\w+[^\s]*\w+|\w+") =>
         Regex.Matches(str, pattern).OfType<Match>().Select(m => m.Value);
 
 

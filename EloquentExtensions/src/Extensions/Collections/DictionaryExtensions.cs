@@ -7,8 +7,8 @@ public static class DictionaryExtensions
     private const string NULL_DICTIONARY_MESSAGE = "Dictionaries to merge cannot be null.";
 
 
-    public static IDictionary<TKey,TValue> Merge<TKey,TValue>(this IDictionary<TKey,TValue> dict,
-        params IDictionary<TKey,TValue>[] dictsToMerge)
+    public static IDictionary<TKey, TValue> Merge<TKey, TValue>(this IDictionary<TKey, TValue> dict,
+        params IDictionary<TKey, TValue>[] dictsToMerge)
     {
         Guard.NotNull(dict, nameof(dict));
         Guard.NotNull(dictsToMerge, nameof(dictsToMerge));

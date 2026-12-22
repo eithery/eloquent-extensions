@@ -10,7 +10,7 @@ public class EnumHelperSpec
     {
         It returns_names_for_all_enum_members = () =>
         {
-            EnumHelper.GetNames(typeof(Seasons)).ShouldEqual(new []{
+            EnumHelper.GetNames(typeof(Seasons)).ShouldEqual(new[]{
                 "Winter",
                 "Spring",
                 "Summer",
@@ -21,7 +21,7 @@ public class EnumHelperSpec
 
         It uses_display_name_attribute_to_get_names = () =>
         {
-            EnumHelper.GetNames(typeof(ActivationMode)).ShouldEqual(new [] {
+            EnumHelper.GetNames(typeof(ActivationMode)).ShouldEqual(new[] {
                 "Undefined",
                 "Singleton mode",
                 "Single call mode",
@@ -50,7 +50,7 @@ public class EnumHelperSpec
     {
         It returns_names_for_all_enum_members = () =>
         {
-            EnumHelper.GetNames<Seasons>().ShouldEqual(new []{
+            EnumHelper.GetNames<Seasons>().ShouldEqual(new[]{
                 "Winter",
                 "Spring",
                 "Summer",
@@ -61,7 +61,7 @@ public class EnumHelperSpec
 
         It uses_display_name_attribute_to_get_names = () =>
         {
-            EnumHelper.GetNames<ActivationMode>().ShouldEqual(new [] {
+            EnumHelper.GetNames<ActivationMode>().ShouldEqual(new[] {
                 "Undefined",
                 "Singleton mode",
                 "Single call mode",

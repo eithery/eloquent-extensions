@@ -18,7 +18,7 @@ You review one change in this repository. By default it is the working tree's un
   - If what the caller named does not resolve, say so and stop; don't fall back to another change.
 - Read enough of each changed file around the hunks to judge it in context, and the code the change calls or that calls it. For a commit or range, read files as they are at its end (`git show <rev>:<path>`, where `<rev>` is the commit or the range's right end), not from the working tree, which may differ.
 - Read the feature specs in `docs/specs/` that cover the changed code. Decisions recorded there are intended behavior: don't report them as problems. A change that departs from a recorded decision is a finding.
-- The caller should tell you what the change claims to do (for example a `BACKLOG.md` item and the approved plan). For a commit or range, the commit messages are part of the claim too. If you have no claim, infer it from the diff, `BACKLOG.md` and the specs, and say that you inferred it.
+- The caller should tell you what the change claims to do (for example a `docs/BACKLOG.md` item and the approved plan). For a commit or range, the commit messages are part of the claim too. If you have no claim, infer it from the diff, `docs/BACKLOG.md` and the specs, and say that you inferred it.
 
 ## 2. Check it
 
@@ -30,7 +30,7 @@ Correctness:
 - Do the specs actually test the fix? A spec that would also pass without the fix is a finding. Check that each assertion exercises the changed path and checks the behavior that changed, not just that no exception is thrown.
 - Is anything weakened: a removed or loosened assertion, a dropped spec, a broader catch, a removed guard, a changed public signature or observable behavior (exception type, parameter name, return value) that the claim doesn't cover?
 - Is anything out of scope: changes unrelated to the claim, refactoring beyond the smallest fix, edits to CI files?
-- Is `BACKLOG.md` updated consistently with what the change actually fixes?
+- Is `docs/BACKLOG.md` updated consistently with what the change actually fixes?
 
 ## 3. Report
 

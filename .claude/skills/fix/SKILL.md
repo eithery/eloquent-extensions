@@ -1,6 +1,6 @@
 ---
 name: fix
-description: Bug-fix workflow for one BACKLOG.md item
+description: Bug-fix workflow for one docs/BACKLOG.md item
 argument-hint: <BACKLOG item title or distinctive words from it>
 disable-model-invocation: true
 ---
@@ -13,7 +13,7 @@ Follow `CLAUDE.md` throughout: commands, conventions and rules are defined there
 
 ## 1. Understand
 
-Find the item in `BACKLOG.md`. If the argument is empty, matches no open item or matches more than one, list the candidates and ask which one.
+Find the item in `docs/BACKLOG.md`. If the argument is empty, matches no open item or matches more than one, list the candidates and ask which one.
 
 Read the relevant code and specs, then explain the current behavior. Backlog items may not have been reproduced, so say what you confirmed and what you only inferred. If the problem doesn't exist, report that and stop.
 
@@ -45,4 +45,4 @@ List every finding, must-fix and suggestion, with what was done about each: fixe
 
 ## 6. Wrap up
 
-Tick the item in `BACKLOG.md`, summarize the changes and propose a commit message.
+Tick the item in `docs/BACKLOG.md`, summarize the changes and propose a commit message.

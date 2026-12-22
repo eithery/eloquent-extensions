@@ -63,6 +63,6 @@ Follow these conventions in new code. Some existing code does not.
 - Work directly on master in small, focused changes. Every commit must leave the specs green; never commit with failing specs.
 - Prefer the smallest change that fixes the problem. Propose improvements beyond that separately instead of making them.
 - Don't touch CI files unless asked.
-- Known issues are tracked in BACKLOG.md; tick an item off in the same commit that fixes it.
+- Known issues are tracked in docs/BACKLOG.md; tick an item off in the same commit that fixes it.
 - When fixing a bug, write the specs first and show their failing output before making the fix.
 - When a spec breaks, change only the assertion that is actually wrong. Never drop a still-valid assertion to make specs pass.

@@ -1,7 +1,3 @@
-// Eithery: Eloquent Extensions
-// Class ListExtensions
-// Contains extension methods for IList<T> interface
-//
 using System;
 using System.Collections.Generic;
 

@@ -1,7 +1,3 @@
-// Eithery: Eloquent Extensions
-// Class StringExtensionsSpecs
-// Contains unit tests/specs for StringExtensions class
-//
 using System;
 using System.Globalization;
 using Machine.Specifications;

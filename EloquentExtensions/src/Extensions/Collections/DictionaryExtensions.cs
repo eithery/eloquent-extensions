@@ -1,7 +1,3 @@
-// Eithery: Eloquent Extensions
-// Class DictionaryExtensions
-// Contains extension methods for IDictionary<TKey,TVal> interface
-//
 using System.Collections.Generic;
 
 namespace EloquentExtensions

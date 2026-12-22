@@ -1,7 +1,3 @@
-// Eithery: Eloquent Extensions
-// Class ListExtensionsSpecs
-// Contains unit tests/specs for ListExtensions class
-//
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;

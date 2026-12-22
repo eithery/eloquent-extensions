@@ -1,7 +1,3 @@
-// Eithery: Eloquent Extensions
-// Class TypeExtensions
-// Contains extension methods for System.Reflection.Type class
-//
 using System;
 using System.Collections;
 using System.Collections.Generic;

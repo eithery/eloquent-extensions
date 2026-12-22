@@ -1,7 +1,3 @@
-// Eithery: Eloquent Extensions
-// Class BooleanExtensionsSpecs
-// Contains unit tests/specs for BooleanExtensions class
-//
 using Machine.Specifications;
 
 namespace EloquentExtensions.Specs

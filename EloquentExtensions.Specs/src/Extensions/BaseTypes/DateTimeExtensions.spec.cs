@@ -1,7 +1,3 @@
-// Eithery: Eloquent Extensions
-// Class DateTimeExtensionsSpecs
-// Contains unit tests/specs for DateTimeExtensions class
-//
 using System;
 using System.Globalization;
 using System.Threading;

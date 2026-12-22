@@ -1,7 +1,3 @@
-// Eithery: Eloquent Extensions
-// Class EnumerableExtensions
-// Contains extension methods for IEnumerable<T> interface
-//
 using System.Collections.Generic;
 using System.Linq;
 

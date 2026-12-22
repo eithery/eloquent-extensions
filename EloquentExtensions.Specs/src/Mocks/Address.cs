@@ -1,7 +1,3 @@
-// Eithery: Eloquent Extensions
-// Class Address
-// A dummy address domain model class used for test purposes
-//
 namespace EloquentExtensions.Specs
 {
     public class Address

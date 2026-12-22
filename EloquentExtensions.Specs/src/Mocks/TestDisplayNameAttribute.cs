@@ -1,7 +1,3 @@
-// Eithery: Eloquent Extensions
-// Class TestDisplayNameAttribute
-// A display name attribute allowed on enums and their members, used for test purposes
-//
 using System;
 using System.ComponentModel;
 

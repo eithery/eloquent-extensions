@@ -1,7 +1,3 @@
-// Eithery: Eloquent Extensions
-// Class PropertyInfoExtensions
-// Contains extension methods for System.Reflection.PropertyInfo class
-//
 using System.Reflection;
 
 namespace EloquentExtensions

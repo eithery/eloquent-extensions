@@ -1,7 +1,3 @@
-// Eithery: Eloquent Extensions
-// Class EnumExtensions
-// Contains extension methods for enumerations
-//
 using System;
 using System.Collections.Generic;
 using System.Linq;

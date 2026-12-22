@@ -1,7 +1,3 @@
-// Eithery: Eloquent Extensions
-// Class Guard
-// Performs some checks of method arguments
-//
 using System;
 
 namespace EloquentExtensions

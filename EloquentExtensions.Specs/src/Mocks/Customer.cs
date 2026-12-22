@@ -1,7 +1,3 @@
-// Eithery: Eloquent Extensions
-// Class Customer
-// A dummy domain model class used for test purposes
-//
 using System.ComponentModel;
 
 namespace EloquentExtensions.Specs

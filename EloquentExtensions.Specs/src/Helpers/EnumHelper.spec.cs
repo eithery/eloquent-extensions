@@ -1,7 +1,3 @@
-// Eithery: Eloquent Extensions
-// Class EnumHelperSpecs
-// Contains unit tests/specs for EnumHelper class
-//
 using System;
 using Machine.Specifications;
 

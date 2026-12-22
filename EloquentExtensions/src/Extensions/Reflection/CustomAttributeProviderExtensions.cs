@@ -1,7 +1,3 @@
-// Eithery: Eloquent Extensions
-// Class CustomAttributeProviderExtensions
-// Contains extension methods for System.Reflection.ICustomAttributeProvider interface
-//
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;

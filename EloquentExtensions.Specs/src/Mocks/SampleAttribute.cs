@@ -1,7 +1,3 @@
-// Eithery: Eloquent Extensions
-// Class SampleAttribute
-// A dummy sample attribute for test purposes
-//
 using System;
 
 namespace EloquentExtensions.Specs

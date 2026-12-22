@@ -1,7 +1,3 @@
-// Eithery: Eloquent Extensions
-// Class CustomAttributeProviderExtensionsSpecs
-// Contains unit tests/specs for CustomAttributeProviderExtensions class
-//
 using System;
 using System.ComponentModel;
 using System.Linq;

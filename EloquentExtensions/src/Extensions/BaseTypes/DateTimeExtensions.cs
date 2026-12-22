@@ -1,7 +1,3 @@
-// Eithery: Eloquent Extensions
-// Class DateTimeExtensions
-// Contains extension methods for System.DateTime struct and Nullable<DateTime> class
-//
 using System;
 using System.Globalization;
 

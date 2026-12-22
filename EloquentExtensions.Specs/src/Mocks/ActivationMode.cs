@@ -1,7 +1,3 @@
-// Eithery: Eloquent Extensions
-// Enum ActivationMode
-// A dummy enumeration for test purposes
-//
 using System.ComponentModel;
 using System.Runtime.Serialization;
 using System.Xml.Serialization;

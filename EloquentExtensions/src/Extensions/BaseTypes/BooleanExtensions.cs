@@ -1,7 +1,3 @@
-// Eithery: Eloquent Extensions
-// Class BooleanExtensions
-// Contains extension methods for System.Boolean struct and Nullable<bool> class
-//
 namespace EloquentExtensions
 {
     public static class BooleanExtensions

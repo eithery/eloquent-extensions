@@ -1,7 +1,3 @@
-// Eithery: Eloquent Extensions
-// Class EnumerableExtensionsSpecs
-// Contains unit tests/specs for EnumerableExtensions class
-//
 using System;
 using System.Collections.Generic;
 using Machine.Specifications;

@@ -38,18 +38,15 @@ Found by reading the code. The behavior items have not been reproduced with test
 ## Documentation
 
 - [ ] Typo "multi-palform" in the package description.
-- [ ] Headers call structs classes: `Nullable<bool> class` in `Extensions/BaseTypes/BooleanExtensions.cs`, `Nullable<DateTime> class` in `Extensions/BaseTypes/DateTimeExtensions.cs`.
-- [ ] The `TypeExtensions` header says `System.Reflection.Type`; the type is `System.Type` (`Extensions/Reflection/TypeExtensions.cs`).
 
 ## Code style
 
-- [ ] Single blank lines between members (lines 15, 25, 32, and possibly between the constants at line 45) break the two-blank-lines rule (`Extensions/BaseTypes/BooleanExtensions.cs`).
+- [ ] Single blank lines between members (lines 6, 9 and 11, next to the two-line `ToYesNo(bool?)` and `ToOneZero(bool?)`, and possibly between the constants at line 17) break the two-blank-lines rule (`Extensions/BaseTypes/BooleanExtensions.cs`).
 
 ## Tests
 
 - [ ] The `Age` spec treats 3652 days as 10 years (`EloquentExtensions.Specs/src/Extensions/BaseTypes/DateTimeExtensions.spec.cs`). The failure is **periodic, not one-off**: it fails whenever the 10-year window holds three leap days, which is about two years out of every four. Next: 29 February 2028 to 28 February 2030, then again from 29 February 2032.
 - [ ] Three specs use `[Subject(nameof(...))]`; the rest use `typeof`.
-- [ ] Headers say `XSpecs`, but the classes are named `XSpec`.
 - [ ] `Guard.spec.cs` shares a static `exception` field; other specs use locals.
 - [ ] `CustomAttributeProviderExtensions.spec.cs` has an unused `NameProperty` helper, and a `GetAttribute` case that calls `HasAttribute`.
 - [ ] The culture test doesn't restore the culture if its assertion fails.
@@ -77,7 +74,7 @@ Found by reading the code. The behavior items have not been reproduced with test
 - [ ] `typeof(Individual).IsBrowsable().ShouldBeTrue()` would pass even if the attribute were ignored, since the default is `true` (`CustomAttributeProviderExtensions.spec.cs`).
 - [ ] The null-argument spec doesn't check `ParamName`, so the wrong name `source` goes unnoticed (`MemberInfoExtensions.spec.cs`).
 - [ ] No spec covers `HasProperty`'s `Trim()`, and no `IsEnumerable` assertion depends on the `IEnumerable<>` clause (`TypeExtensions.spec.cs`).
-- [ ] Single blank lines between It fields, against the spec spacing rule: `StringExtensions.spec.cs` (29, plus mis-indented line 217), `EnumerableExtensions.spec.cs` (7), `ListExtensions.spec.cs` (15, plus one between members and one before a nested class), `ExpressionExtensions.spec.cs` (3), `BooleanExtensions.spec.cs` (8), `DateTimeExtensions.spec.cs` (6), `EnumExtensions.spec.cs` (7), `EnumHelper.spec.cs` (4), `Guard.spec.cs` (5, plus one before a nested class), `CustomAttributeProviderExtensions.spec.cs` (11, plus 3 between members), `MemberInfoExtensions.spec.cs` (3), `PropertyInfoExtensions.spec.cs` (4), `TypeExtensions.spec.cs` (6).
+- [ ] Single blank lines between It fields, against the spec spacing rule: `StringExtensions.spec.cs` (29, plus mis-indented line 213), `EnumerableExtensions.spec.cs` (7), `ListExtensions.spec.cs` (15, plus one between members and one before a nested class), `ExpressionExtensions.spec.cs` (3), `BooleanExtensions.spec.cs` (8), `DateTimeExtensions.spec.cs` (6), `EnumExtensions.spec.cs` (7), `EnumHelper.spec.cs` (4), `Guard.spec.cs` (5, plus one before a nested class), `CustomAttributeProviderExtensions.spec.cs` (11, plus 3 between members), `MemberInfoExtensions.spec.cs` (3), `PropertyInfoExtensions.spec.cs` (4), `TypeExtensions.spec.cs` (6).
 - [ ] The `Address` and `Customer` mocks have single blank lines between members (5 and 13), and `Customer` has a stray space in `set ;` (`EloquentExtensions.Specs/src/Mocks`).
 
 ## Project setup

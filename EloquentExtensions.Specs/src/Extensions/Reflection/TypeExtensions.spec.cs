@@ -1,7 +1,3 @@
-// Eithery: Eloquent Extensions
-// Class TypeExtensionsSpecs
-// Contains unit tests/specs for TypeExtensions class
-//
 using System;
 using System.Collections;
 using System.Collections.Generic;

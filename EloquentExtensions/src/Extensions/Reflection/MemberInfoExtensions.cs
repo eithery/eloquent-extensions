@@ -1,7 +1,3 @@
-// Eithery: Eloquent Extensions
-// Class MemberInfoExtensions
-// Contains extension methods for System.Reflection.MemberInfo class
-//
 using System.ComponentModel;
 using System.Reflection;
 

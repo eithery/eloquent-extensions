@@ -1,7 +1,3 @@
-// Eithery: Eloquent Extensions
-// Class EnumExtensionsSpecs
-// Contains unit tests/specs for EnumExtensions class
-//
 using System;
 using System.ComponentModel;
 using System.Linq;

@@ -1,7 +1,3 @@
-// Eithery: Eloquent Extensions
-// Class DictionaryExtensionsSpecs
-// Contains unit tests/specs for DictionaryExtensions class
-//
 using System;
 using System.Collections.Generic;
 using Machine.Specifications;

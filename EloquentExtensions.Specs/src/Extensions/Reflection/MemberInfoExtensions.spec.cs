@@ -1,7 +1,3 @@
-// Eithery: Eloquent Extensions
-// Class MemberInfoExtensionsSpecs
-// Contains unit tests/specs for MemberInfoExtensions class
-//
 using System;
 using System.Reflection;
 using Machine.Specifications;

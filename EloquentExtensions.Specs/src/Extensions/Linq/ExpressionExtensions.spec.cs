@@ -1,7 +1,3 @@
-// Eithery: Eloquent Extensions
-// Class ExpressionExtensionsSpecs
-// Contains unit tests/specs for ExpressionExtensions class
-//
 using System;
 using System.Linq.Expressions;
 using Machine.Specifications;

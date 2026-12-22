@@ -41,7 +41,6 @@ Feature specs live in `docs/specs/` and record intended behavior.
 
 Follow these conventions in new code. Some existing code does not.
 
-- Start each source file with a header comment: `// Eithery: Eloquent Extensions`, the type name, and a one-line description.
 - Put two blank lines between members, except within groups of one-line expression-bodied members.
 - Write default parameter values with no spaces around `=` (`bool inherit=false`).
 - Write generic arguments with no space after commas (`<TKey,TValue>`).

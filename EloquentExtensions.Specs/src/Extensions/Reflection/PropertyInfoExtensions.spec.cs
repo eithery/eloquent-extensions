@@ -1,7 +1,3 @@
-// Eithery: Eloquent Extensions
-// Class PropertyInfoExtensionsSpecs
-// Contains unit tests/specs for PropertyInfoExtensions class
-//
 using System;
 using System.Reflection;
 using System.Threading;

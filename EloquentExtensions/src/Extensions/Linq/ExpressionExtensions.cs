@@ -1,7 +1,3 @@
-// Eithery: Eloquent Extensions
-// Class ExpressionExtensions
-// Contains extension methods for System.Linq.Expressions.Expression class
-//
 using System;
 using System.Linq.Expressions;
 using System.Reflection;

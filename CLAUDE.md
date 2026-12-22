@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Eloquent Extensions: a .NET library of extension methods for base types, collections, LINQ expressions and reflection. The library targets `netstandard2.0`; the specs target `net11.0`.
+Eloquent Extensions: a .NET library of extension methods for base types, collections, LINQ expressions and reflection. The library and the specs target `net11.0`.
 
 ## Commands
 
@@ -55,7 +55,7 @@ Follow these conventions in new code. Some existing code does not.
 ## Rules
 
 - This is a published NuGet package. Never change or remove existing public signatures without asking.
-- Keep the library on `netstandard2.0`.
+- Keep the library on `net11.0`.
 - Give every new or changed public method specs in the mirrored spec file.
 - Run the specs after every change and report failures.
 - Never commit or push. When a change is ready, run the specs, stop, and include the full `git diff` in your final message, plus the content of any new untracked files. Then summarize what changed and propose a commit message. The user reviews and commits.

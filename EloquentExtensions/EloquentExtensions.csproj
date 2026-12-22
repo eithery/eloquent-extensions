@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>netstandard2.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <Title>Eloquent Extensions</Title>
     <Version>1.0.1</Version>
     <AssemblyVersion>1.0.1</AssemblyVersion>

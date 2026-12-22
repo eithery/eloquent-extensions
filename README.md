@@ -3,5 +3,4 @@
 
 |Platform|Status|
 |--------|------|
-|AppVeyor (Windows)|[![Build Status](https://ci.appveyor.com/api/projects/status/64e46jqnn6c2ghbr?svg=true)](https://ci.appveyor.com/project/eithery/eloquent-extensions)|
-|Travis CI (macOS & Linux)|[![Build Status](https://travis-ci.com/eithery/eloquent-extensions.svg?branch=master)](https://travis-ci.com/eithery/eloquent-extensions)|
+|GitHub Actions (Linux, macOS & Windows)|[![CI](https://github.com/eithery/eloquent-extensions/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/eithery/eloquent-extensions/actions/workflows/ci.yml)|

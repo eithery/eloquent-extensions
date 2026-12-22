@@ -49,6 +49,10 @@ Found by reading the code. The behavior items have not been reproduced with test
 - [ ] `GetAttribute` docs don't say it returns null when the attribute is missing, or the first one when there are several (`Extensions/Reflection/CustomAttributeProviderExtensions.cs`).
 - [ ] `GetDisplayName` docs don't mention the fallback to the member name (`Extensions/Reflection/MemberInfoExtensions.cs`).
 
+## Code style
+
+- [ ] Single blank lines between members (lines 15, 25, 32, and possibly between the constants at line 45) break the two-blank-lines rule (`Extensions/BaseTypes/BooleanExtensions.cs`).
+
 ## Tests
 
 - [ ] The `Age` spec treats 3652 days as 10 years (`EloquentExtensions.Specs/src/Extensions/BaseTypes/DateTimeExtensions.spec.cs`). The failure is **periodic, not one-off**: it fails whenever the 10-year window holds three leap days, which is about two years out of every four. Next: 29 February 2028 to 28 February 2030, then again from 29 February 2032.
@@ -89,6 +93,6 @@ Found by reading the code. The behavior items have not been reproduced with test
 - [x] The specs target `netcoreapp2.2`, which is out of support. Five `Guard` specs fail on newer runtimes.
 - [ ] The library is version 1.0.1, the specs project 1.0.0.
 - [ ] `coverlet` is referenced, but CI never collects coverage.
-- [ ] The README shows an AppVeyor badge, but the repo has no AppVeyor config. It may be set up on their website.
-- [ ] `.travis.yml` pins SDK 2.2.300 and cannot build the net11.0 specs.
+- [x] The README shows an AppVeyor badge, but the repo has no AppVeyor config. It may be set up on their website.
+- [x] `.travis.yml` pins SDK 2.2.300 and cannot build the net11.0 specs.
 - [ ] The Stop hook `specs-gate.sh` needs bash, so it does not run on Windows without Git Bash. Rewrite it as a C# file-based app (`.claude/hooks/SpecsGate.cs`) invoked in exec form (`"command": "dotnet"` with `args`), then drop the bash note from CLAUDE.md.

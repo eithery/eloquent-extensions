@@ -3,4 +3,4 @@
 
 |Platform|Status|
 |--------|------|
-|GitHub Actions (Linux, macOS & Windows)|[![CI](https://github.com/eithery/eloquent-extensions/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/eithery/eloquent-extensions/actions/workflows/ci.yml)|
+|GitHub Actions (Linux & Windows)|[![CI](https://github.com/eithery/eloquent-extensions/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/eithery/eloquent-extensions/actions/workflows/ci.yml)|

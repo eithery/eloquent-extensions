@@ -35,6 +35,8 @@ The pieces build on each other:
 - `CustomAttributeProviderExtensions` is the base for attribute access on anything implementing `ICustomAttributeProvider`.
 - `MemberInfoExtensions.GetDisplayName` reads `[DisplayName]`, falling back to the member name. `EnumExtensions` and `EnumHelper` use it, so enum display names come from that attribute. Both enumerate members through `EnumHelper.GetEnumFields`.
 
+Feature specs live in `docs/specs/` and record intended behavior.
+
 ## Conventions
 
 Follow these conventions in new code. Some existing code does not.

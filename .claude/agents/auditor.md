@@ -14,6 +14,7 @@ If the caller gives no file list, or a listed path does not exist, say so. Audit
 
 - Read `CLAUDE.md` in full. Its conventions and rules are the checklist; don't work from memory of them. It says some existing code doesn't follow the conventions: for this audit that code is exactly what you report.
 - Read each listed file in full.
+- Read the feature specs in `docs/specs/` that cover the listed files. Decisions recorded there are intended behavior: don't report them as problems. Code that departs from a recorded decision is a finding.
 - You may read files outside the list for context: the mirrored spec of a library file, the library file a spec tests, `Guard`, the mocks. Report findings only for the listed files.
 
 ## 2. Check

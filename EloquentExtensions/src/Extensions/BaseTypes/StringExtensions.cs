@@ -111,6 +111,15 @@ namespace EloquentExtensions
         /// </summary>
         /// <param name="str">The string to convert</param>
         /// <returns>The kebab cased string</returns>
+        /// <remarks>
+        /// Words are runs of Unicode letters, decimal digits and combining marks; every other character separates words,
+        /// and runs of separators collapse. A new word also starts at an uppercase letter that follows a lowercase letter
+        /// or a digit (<c>fooBar</c> gives <c>foo-bar</c>), or that ends a run of capitals before a lowercase letter
+        /// (<c>XMLHttp</c> gives <c>xml-http</c>). Apostrophes (U+0027 and U+2019) are removed and never split words
+        /// (<c>can't</c> gives <c>cant</c>). Words are lowercased with the invariant culture, so the result doesn't depend
+        /// on the current culture. Acronyms are not recognized: <c>IPv6Address</c> gives <c>i-pv6-address</c> and
+        /// <c>URLs</c> gives <c>ur-ls</c>. Letters outside the Basic Multilingual Plane are not supported.
+        /// </remarks>
         public static string Kebabize(this string str) => ToDelimitedCase(str, '-');
 
 
@@ -119,6 +128,15 @@ namespace EloquentExtensions
         /// </summary>
         /// <param name="str">The string to convert</param>
         /// <returns>The snake cased string</returns>
+        /// <remarks>
+        /// Words are runs of Unicode letters, decimal digits and combining marks; every other character separates words,
+        /// and runs of separators collapse. A new word also starts at an uppercase letter that follows a lowercase letter
+        /// or a digit (<c>fooBar</c> gives <c>foo_bar</c>), or that ends a run of capitals before a lowercase letter
+        /// (<c>XMLHttp</c> gives <c>xml_http</c>). Apostrophes (U+0027 and U+2019) are removed and never split words
+        /// (<c>can't</c> gives <c>cant</c>). Words are lowercased with the invariant culture, so the result doesn't depend
+        /// on the current culture. Acronyms are not recognized: <c>IPv6Address</c> gives <c>i_pv6_address</c> and
+        /// <c>URLs</c> gives <c>ur_ls</c>. Letters outside the Basic Multilingual Plane are not supported.
+        /// </remarks>
         public static string Snakeize(this string str) => ToDelimitedCase(str, '_');
 
 

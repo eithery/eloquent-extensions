@@ -17,6 +17,7 @@ You review one change in this repository. By default it is the working tree's un
   - **A range**: check both ends the same way, then run `git log --format='%h %s%n%n%b' <range>` and `git diff <range>`.
   - If what the caller named does not resolve, say so and stop; don't fall back to another change.
 - Read enough of each changed file around the hunks to judge it in context, and the code the change calls or that calls it. For a commit or range, read files as they are at its end (`git show <rev>:<path>`, where `<rev>` is the commit or the range's right end), not from the working tree, which may differ.
+- Read the feature specs in `docs/specs/` that cover the changed code. Decisions recorded there are intended behavior: don't report them as problems. A change that departs from a recorded decision is a finding.
 - The caller should tell you what the change claims to do (for example a `BACKLOG.md` item and the approved plan). For a commit or range, the commit messages are part of the claim too. If you have no claim, infer it from the diff, `BACKLOG.md` and the specs, and say that you inferred it.
 
 ## 2. Check it

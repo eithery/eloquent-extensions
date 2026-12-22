@@ -37,17 +37,9 @@ Found by reading the code. The behavior items have not been reproduced with test
 
 ## Documentation
 
-- [ ] `PropertyInfo.IsStatic` is the only public method without XML docs.
-- [ ] XML doc generation isn't enabled, so package users see no docs in IntelliSense.
-- [ ] `ToOneZero(bool?)` docs put the return description under `nullValue` and leave `<returns>` empty.
-- [ ] `Words` docs name the parameter `text` (it's `str`) and say it returns an array (it returns `IEnumerable<string>`).
-- [ ] Typos: "equivaleng", "enumetation", "multi-palform" (the last one is in the package description).
+- [ ] Typo "multi-palform" in the package description.
 - [ ] Headers call structs classes: `Nullable<bool> class` in `Extensions/BaseTypes/BooleanExtensions.cs`, `Nullable<DateTime> class` in `Extensions/BaseTypes/DateTimeExtensions.cs`.
 - [ ] The `TypeExtensions` header says `System.Reflection.Type`; the type is `System.Type` (`Extensions/Reflection/TypeExtensions.cs`).
-- [ ] `EnumHelper.GetNames` docs say "Gets all enum names", but it returns `[DisplayName]` values when present (`Helpers/EnumHelper.cs`).
-- [ ] `Guard.NotNull<T>` has no `<typeparam>` doc (`Helpers/Guard.cs`).
-- [ ] `GetAttribute` docs don't say it returns null when the attribute is missing, or the first one when there are several (`Extensions/Reflection/CustomAttributeProviderExtensions.cs`).
-- [ ] `GetDisplayName` docs don't mention the fallback to the member name (`Extensions/Reflection/MemberInfoExtensions.cs`).
 
 ## Code style
 

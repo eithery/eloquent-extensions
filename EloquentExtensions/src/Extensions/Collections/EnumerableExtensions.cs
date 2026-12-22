@@ -9,12 +9,6 @@ namespace EloquentExtensions
 {
     public static class EnumerableExtensions
     {
-        /// <summary>
-        /// Concatenates not blank strings from a collection with optional separator
-        /// </summary>
-        /// <param name="source">A collection of strings</param>
-        /// <param name="separator">A string used as a separator</param>
-        /// <returns>A concatenated string</returns>
         public static string Join(this IEnumerable<string> source, string separator="")
         {
             Guard.NotNull(source, nameof(source));

@@ -10,12 +10,6 @@ namespace EloquentExtensions
 {
     public static class ExpressionExtensions
     {
-        /// <summary>
-        /// Extracts the property name from the given property expression
-        /// </summary>
-        /// <typeparam name="T">The property type</typeparam>
-        /// <param name="propertyExpression">The property expression</param>
-        /// <returns>A string property name</returns>
         public static string GetPropertyName<T>(this Expression<Func<T>> propertyExpression)
         {
             Guard.NotNull(propertyExpression, nameof(propertyExpression));

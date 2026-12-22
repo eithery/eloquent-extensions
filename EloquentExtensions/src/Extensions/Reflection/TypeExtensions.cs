@@ -11,14 +11,6 @@ namespace EloquentExtensions
 {
     public static class TypeExtensions
     {
-        /// <summary>
-        /// Determines whether the given type has the specified property
-        /// </summary>
-        /// <param name="type">The type instance to check</param>
-        /// <param name="propertyName">The property name</param>
-        /// <param name="includeNonPublic">Determines whether non public properties
-        /// included to search</param>
-        /// <returns>True, if the specified property contained in the given type; otherwise, false</returns>
         public static bool HasProperty(this Type type, string propertyName, bool includeNonPublic=false)
         {
             Guard.NotNull(type, nameof(type));
@@ -31,11 +23,6 @@ namespace EloquentExtensions
         }
 
 
-        /// <summary>
-        /// Determines whether the given type is a enumerable type or collection
-        /// </summary>
-        /// <param name="type">The type to check</param>
-        /// <returns>True, if the specified type represents a collection; otherwise, false</returns>
         public static bool IsEnumerable(this Type type)
         {
             Guard.NotNull(type, nameof(type));

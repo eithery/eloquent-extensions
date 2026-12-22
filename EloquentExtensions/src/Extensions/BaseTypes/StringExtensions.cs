@@ -13,43 +13,15 @@ namespace EloquentExtensions
 {
     public static class StringExtensions
     {
-        /// <summary>
-        /// Determines whether the given string is blank
-        /// </summary>
-        /// <param name="str">A string value</param>
-        /// <returns>True, if the given string is blank; otherwise, false</returns>
         public static bool IsBlank(this string str) => string.IsNullOrWhiteSpace(str);
 
-        /// <summary>
-        /// Determines whether the given string is not blank
-        /// </summary>
-        /// <param name="str">A string value</param>
-        /// <returns>True, if the given string is not blank; otherwise, false</returns>
         public static bool IsNotBlank(this string str) => !str.IsBlank();
 
-        /// <summary>
-        /// Determines whether the given string is empty
-        /// </summary>
-        /// <param name="str">A string value</param>
-        /// <returns>True, if the given string is empty; otherwise, false</returns>
         public static bool IsEmpty(this string str) => string.IsNullOrEmpty(str);
 
-        /// <summary>
-        /// Determines whether the given string is not empty
-        /// </summary>
-        /// <param name="str">A string value</param>
-        /// <returns>True, if the given string is not empty; otherwise, false</returns>
         public static bool IsNotEmpty(this string str) => !str.IsEmpty();
 
 
-        /// <summary>
-        /// Determines whether the given string is equivalent of the specified string value
-        /// </summary>
-        /// <param name="str">A string value</param>
-        /// <param name="value">Another string value to check equivalency</param>
-        /// <param name="ignoreCase">Determines whether casing is ignored during equivalency check</param>
-        /// <param name="trim">Determines whether both strings should be trimmed before equivalency check</param>
-        /// <returns>True, if both strings are equivaleng within the specified context; otherwise, false</returns>
         public static bool IsEquivalentOf(this string str, string value, bool ignoreCase=true, bool trim=true)
         {
             if (str == null)
@@ -66,11 +38,6 @@ namespace EloquentExtensions
         }
 
 
-        /// <summary>
-        /// Converts the first character of a string to upper case
-        /// </summary>
-        /// <param name="str">The string to convert</param>
-        /// <returns>The converted string</returns>
         public static string UpperFirst(this string str)
         {
             Guard.NotNull(str, nameof(str));
@@ -78,11 +45,6 @@ namespace EloquentExtensions
         }
 
 
-        /// <summary>
-        /// Converts the first character of string to upper case and the remaining to lower case
-        /// </summary>
-        /// <param name="str">The string to capitalize</param>
-        /// <returns>The capitalized string</returns>
         public static string Capitalize(this string str)
         {
             Guard.NotNull(str, nameof(str));
@@ -90,11 +52,6 @@ namespace EloquentExtensions
         }
 
 
-        /// <summary>
-        /// Converts a string to camel case
-        /// </summary>
-        /// <param name="str">The string to convert</param>
-        /// <returns>The camel cased string</returns>
         public static string Camelize(this string str)
         {
             var parts = str.Words(@"[A-Za-z\d]+").Select((word, index) =>
@@ -106,46 +63,12 @@ namespace EloquentExtensions
         }
 
 
-        /// <summary>
-        /// Converts a string to kebab case
-        /// </summary>
-        /// <param name="str">The string to convert</param>
-        /// <returns>The kebab cased string</returns>
-        /// <remarks>
-        /// Words are runs of Unicode letters, decimal digits and combining marks; every other character separates words,
-        /// and runs of separators collapse. A new word also starts at an uppercase letter that follows a lowercase letter
-        /// or a digit (<c>fooBar</c> gives <c>foo-bar</c>), or that ends a run of capitals before a lowercase letter
-        /// (<c>XMLHttp</c> gives <c>xml-http</c>). Apostrophes (U+0027 and U+2019) are removed and never split words
-        /// (<c>can't</c> gives <c>cant</c>). Words are lowercased with the invariant culture, so the result doesn't depend
-        /// on the current culture. Acronyms are not recognized: <c>IPv6Address</c> gives <c>i-pv6-address</c> and
-        /// <c>URLs</c> gives <c>ur-ls</c>. Letters outside the Basic Multilingual Plane are not supported.
-        /// </remarks>
         public static string Kebabize(this string str) => ToDelimitedCase(str, '-');
 
 
-        /// <summary>
-        /// Converts a string to snake case
-        /// </summary>
-        /// <param name="str">The string to convert</param>
-        /// <returns>The snake cased string</returns>
-        /// <remarks>
-        /// Words are runs of Unicode letters, decimal digits and combining marks; every other character separates words,
-        /// and runs of separators collapse. A new word also starts at an uppercase letter that follows a lowercase letter
-        /// or a digit (<c>fooBar</c> gives <c>foo_bar</c>), or that ends a run of capitals before a lowercase letter
-        /// (<c>XMLHttp</c> gives <c>xml_http</c>). Apostrophes (U+0027 and U+2019) are removed and never split words
-        /// (<c>can't</c> gives <c>cant</c>). Words are lowercased with the invariant culture, so the result doesn't depend
-        /// on the current culture. Acronyms are not recognized: <c>IPv6Address</c> gives <c>i_pv6_address</c> and
-        /// <c>URLs</c> gives <c>ur_ls</c>. Letters outside the Basic Multilingual Plane are not supported.
-        /// </remarks>
         public static string Snakeize(this string str) => ToDelimitedCase(str, '_');
 
 
-        /// <summary>
-        /// Splits a string into an array of its words
-        /// </summary>
-        /// <param name="text">The string to split</param>
-        /// <param name="pattern">Regexp pattern</param>
-        /// <returns>The words of the given string</returns>
         public static IEnumerable<string> Words(this string str, string pattern=@"\w+[^\s]*\w+|\w+") =>
             Regex.Matches(str, pattern).OfType<Match>().Select(m => m.Value);
 

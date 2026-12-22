@@ -11,11 +11,6 @@ namespace EloquentExtensions
 {
     public static class EnumHelper
     {
-        /// <summary>
-        /// Gets all enum names from the given enum type
-        /// </summary>
-        /// <param name="enumType">The type of enumeration</param>
-        /// <returns>A collection of all enum member names</returns>
         public static IEnumerable<string> GetNames(Type enumType)
         {
             Guard.NotNull(enumType, nameof(enumType));
@@ -25,11 +20,6 @@ namespace EloquentExtensions
         }
 
 
-        /// <summary>
-        /// Gets all enum names from the given enum type
-        /// </summary>
-        /// <typeparam name="T">The type of enumetation</typeparam>
-        /// <returns>A collection of all enum member names</returns>
         public static IEnumerable<string> GetNames<T>() where T : Enum => GetNames(typeof(T));
 
 

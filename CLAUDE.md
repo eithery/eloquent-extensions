@@ -46,6 +46,7 @@ Follow these conventions in new code. Some existing code does not.
 - Write generic arguments with no space after commas (`<TKey,TValue>`).
 - Validate arguments with `Guard` and `nameof`.
 - Don't write XML doc comments.
+- Use file-scoped namespaces.
 - Write specs with Machine.Specifications: an outer `[Subject(typeof(X))]` class named `XSpec`, a nested class per method, and `It snake_case_name = () => ...` fields. Capture exceptions with `Catch.Exception`. Put shared test types in `EloquentExtensions.Specs/src/Mocks`.
 - Name constants in UPPER_SNAKE_CASE and mark them private.
 - Don't repeat literals or expressions: extract a named constant or a small helper when a value is used more than once or when a name explains it better. A literal used once stays inline. Never replace an existing named constant with a literal.

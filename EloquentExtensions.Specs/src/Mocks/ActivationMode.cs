@@ -2,31 +2,30 @@ using System.ComponentModel;
 using System.Runtime.Serialization;
 using System.Xml.Serialization;
 
-namespace EloquentExtensions.Specs
+namespace EloquentExtensions.Specs;
+
+[DataContract]
+[TestDisplayName("Available activation modes")]
+internal enum ActivationMode
 {
-    [DataContract]
-    [TestDisplayName("Available activation modes")]
-    internal enum ActivationMode
-    {
-        [TestDisplayName("Undefined")]
-        Undefined,
+    [TestDisplayName("Undefined")]
+    Undefined,
 
-        [EnumMember]
-        [TestDisplayName("Singleton mode")]
-        Singleton,
+    [EnumMember]
+    [TestDisplayName("Singleton mode")]
+    Singleton,
 
-        [TestDisplayName("Single call mode")]
-        SingleCall,
+    [TestDisplayName("Single call mode")]
+    SingleCall,
 
-        [TestDisplayName("Client activation")]
-        [XmlElement]
-        [XmlElement("SomeName")]
-        [XmlElement(typeof(ActivationMode))]
-        Client,
+    [TestDisplayName("Client activation")]
+    [XmlElement]
+    [XmlElement("SomeName")]
+    [XmlElement(typeof(ActivationMode))]
+    Client,
 
-        Other,
+    Other,
 
-        [TestDisplayName("   ")]
-        Failed
-    }
+    [TestDisplayName("   ")]
+    Failed
 }

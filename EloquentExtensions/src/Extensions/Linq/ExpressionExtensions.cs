@@ -2,26 +2,25 @@ using System;
 using System.Linq.Expressions;
 using System.Reflection;
 
-namespace EloquentExtensions
+namespace EloquentExtensions;
+
+public static class ExpressionExtensions
 {
-    public static class ExpressionExtensions
+    public static string GetPropertyName<T>(this Expression<Func<T>> propertyExpression)
     {
-        public static string GetPropertyName<T>(this Expression<Func<T>> propertyExpression)
-        {
-            Guard.NotNull(propertyExpression, nameof(propertyExpression));
-            var memberExpression = propertyExpression.Body as MemberExpression;
-            if (memberExpression == null)
-                RaiseInvalidPropertyExpressionError();
-            var propertyInfo = memberExpression.Member as PropertyInfo;
-            if (propertyInfo == null)
-                RaiseInvalidPropertyExpressionError();
-            if (propertyInfo.IsStatic())
-                throw new ArgumentException("The property expression should not be static", "propertyExpression");
-            return propertyInfo.Name;
-        }
-
-
-        private static void RaiseInvalidPropertyExpressionError() =>
-            throw new ArgumentException("The expression is not a property access expression", "propertyExpression");
+        Guard.NotNull(propertyExpression, nameof(propertyExpression));
+        var memberExpression = propertyExpression.Body as MemberExpression;
+        if (memberExpression == null)
+            RaiseInvalidPropertyExpressionError();
+        var propertyInfo = memberExpression.Member as PropertyInfo;
+        if (propertyInfo == null)
+            RaiseInvalidPropertyExpressionError();
+        if (propertyInfo.IsStatic())
+            throw new ArgumentException("The property expression should not be static", "propertyExpression");
+        return propertyInfo.Name;
     }
+
+
+    private static void RaiseInvalidPropertyExpressionError() =>
+        throw new ArgumentException("The expression is not a property access expression", "propertyExpression");
 }

@@ -1,10 +1,9 @@
 using System;
 
-namespace EloquentExtensions.Specs
+namespace EloquentExtensions.Specs;
+
+[AttributeUsage(AttributeTargets.All, AllowMultiple=true)]
+internal class SampleAttribute : Attribute
 {
-    [AttributeUsage(AttributeTargets.All, AllowMultiple=true)]
-    internal class SampleAttribute : Attribute
-    {
-        public string DummyProperty { get; set; }
-    }
+    public string DummyProperty { get; set; }
 }

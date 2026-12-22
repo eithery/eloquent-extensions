@@ -1,10 +1,9 @@
-namespace EloquentExtensions.Specs
+namespace EloquentExtensions.Specs;
+
+public enum Seasons
 {
-    public enum Seasons
-    {
-        Winter,
-        Spring,
-        Summer,
-        Fall
-    }
+    Winter,
+    Spring,
+    Summer,
+    Fall
 }

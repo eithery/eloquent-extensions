@@ -1,29 +1,28 @@
 using System;
 
-namespace EloquentExtensions
+namespace EloquentExtensions;
+
+public static class Guard
 {
-    public static class Guard
+    public static void NotNull<T>(T argumentValue, string argumentName, string exceptionMessage=null)
     {
-        public static void NotNull<T>(T argumentValue, string argumentName, string exceptionMessage=null)
+        if (argumentValue == null)
         {
-            if (argumentValue == null)
-            {
-                if (exceptionMessage.IsBlank())
-                    throw new ArgumentNullException(argumentName);
-                else
-                    throw new ArgumentNullException(argumentName, exceptionMessage);
-            }
+            if (exceptionMessage.IsBlank())
+                throw new ArgumentNullException(argumentName);
+            else
+                throw new ArgumentNullException(argumentName, exceptionMessage);
         }
+    }
 
 
-        public static void NotBlank(string value, string argumentName, string exceptionMessage=null)
+    public static void NotBlank(string value, string argumentName, string exceptionMessage=null)
+    {
+        NotNull<string>(value, argumentName, exceptionMessage);
+        if (value.IsBlank())
         {
-            NotNull<string>(value, argumentName, exceptionMessage);
-            if (value.IsBlank())
-            {
-                var message = exceptionMessage ?? "Value cannot be a blank string.";
-                throw new ArgumentException(message, argumentName);
-            }
+            var message = exceptionMessage ?? "Value cannot be a blank string.";
+            throw new ArgumentException(message, argumentName);
         }
     }
 }

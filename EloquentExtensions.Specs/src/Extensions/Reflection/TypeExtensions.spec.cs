@@ -1,5 +1,4 @@
 using System.Collections;
-using Machine.Specifications;
 
 namespace EloquentExtensions.Specs;
 

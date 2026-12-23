@@ -1,6 +1,5 @@
 using System.ComponentModel;
 using System.Reflection;
-using Machine.Specifications;
 
 namespace EloquentExtensions.Specs;
 

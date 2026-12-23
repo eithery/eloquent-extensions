@@ -1,9 +1,8 @@
-using System;
 using System.Reflection;
-using System.Threading;
 using Machine.Specifications;
 
 namespace EloquentExtensions.Specs;
+
 
 [Subject(typeof(PropertyInfoExtensions))]
 public class PropertyInfoExtensionsSpec

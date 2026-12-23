@@ -1,6 +1,5 @@
-using System.Collections.Generic;
-
 namespace EloquentExtensions;
+
 
 public static class DictionaryExtensions
 {

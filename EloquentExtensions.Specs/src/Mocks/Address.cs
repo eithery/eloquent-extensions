@@ -1,5 +1,6 @@
 namespace EloquentExtensions.Specs;
 
+
 public class Address
 {
     public string Line1 { get; set; }

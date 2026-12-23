@@ -1,8 +1,8 @@
-using System;
 using System.Reflection;
 using Machine.Specifications;
 
 namespace EloquentExtensions.Specs;
+
 
 [Subject(nameof(MemberInfoExtensions))]
 public class MemberInfoExtensionsSpec

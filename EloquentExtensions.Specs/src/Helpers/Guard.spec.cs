@@ -1,7 +1,7 @@
-using System;
 using Machine.Specifications;
 
 namespace EloquentExtensions.Specs;
+
 
 [Subject(typeof(Guard))]
 public class GuardSpec

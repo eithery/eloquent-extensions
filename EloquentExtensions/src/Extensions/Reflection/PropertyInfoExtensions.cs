@@ -2,6 +2,7 @@ using System.Reflection;
 
 namespace EloquentExtensions;
 
+
 public static class PropertyInfoExtensions
 {
     public static bool IsStatic(this PropertyInfo propertyInfo)

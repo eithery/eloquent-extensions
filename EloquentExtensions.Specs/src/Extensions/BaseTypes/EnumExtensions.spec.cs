@@ -1,10 +1,9 @@
-using System;
 using System.ComponentModel;
-using System.Linq;
 using System.Xml.Serialization;
 using Machine.Specifications;
 
 namespace EloquentExtensions.Specs;
+
 
 [Subject(typeof(EnumExtensions))]
 public class EnumExtensionsSpec

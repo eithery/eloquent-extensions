@@ -1,9 +1,8 @@
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using Machine.Specifications;
 
 namespace EloquentExtensions.Specs;
+
 
 [Subject(typeof(ListExtensions))]
 public class ListExtensionsSpec

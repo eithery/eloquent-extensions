@@ -3,6 +3,7 @@ using System.Reflection;
 
 namespace EloquentExtensions;
 
+
 public static class MemberInfoExtensions
 {
     public static string GetDisplayName(this MemberInfo memberInfo, bool inherit = false)

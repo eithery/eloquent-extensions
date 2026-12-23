@@ -1,8 +1,8 @@
-using System.ComponentModel;
 using System.Runtime.Serialization;
 using System.Xml.Serialization;
 
 namespace EloquentExtensions.Specs;
+
 
 [DataContract]
 [TestDisplayName("Available activation modes")]

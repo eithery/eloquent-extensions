@@ -1,6 +1,5 @@
-using System;
-
 namespace EloquentExtensions;
+
 
 public static class Guard
 {

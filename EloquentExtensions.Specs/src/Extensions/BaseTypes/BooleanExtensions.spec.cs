@@ -2,6 +2,7 @@ using Machine.Specifications;
 
 namespace EloquentExtensions.Specs;
 
+
 [Subject(typeof(BooleanExtensions))]
 public class BooleanExtensionsSpec
 {

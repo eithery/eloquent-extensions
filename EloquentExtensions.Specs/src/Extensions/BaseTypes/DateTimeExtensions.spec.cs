@@ -1,9 +1,8 @@
-using System;
 using System.Globalization;
-using System.Threading;
 using Machine.Specifications;
 
 namespace EloquentExtensions.Specs;
+
 
 [Subject(typeof(DateTimeExtensions))]
 public class DateTimeExtensionsSpec

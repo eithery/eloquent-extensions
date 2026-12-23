@@ -1,8 +1,8 @@
-using System;
 using System.Linq.Expressions;
 using Machine.Specifications;
 
 namespace EloquentExtensions.Specs;
+
 
 [Subject(typeof(ExpressionExtensions))]
 public class ExpressionExtensionsSpec

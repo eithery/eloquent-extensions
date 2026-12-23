@@ -1,8 +1,8 @@
-using System;
 using System.Globalization;
 using Machine.Specifications;
 
 namespace EloquentExtensions.Specs;
+
 
 [Subject(typeof(StringExtensions))]
 public class StringExtensionsSpec

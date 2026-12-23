@@ -1,5 +1,6 @@
 namespace EloquentExtensions;
 
+
 public static class BooleanExtensions
 {
     public static string ToYesNo(this bool value) => value ? YES : NO;

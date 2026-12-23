@@ -1,8 +1,7 @@
-using System;
-using System.Collections.Generic;
 using Machine.Specifications;
 
 namespace EloquentExtensions.Specs;
+
 
 [Subject(typeof(EnumerableExtensions))]
 public class EnumerableExtensionsSpec

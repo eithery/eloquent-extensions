@@ -1,5 +1,6 @@
 namespace EloquentExtensions.Specs;
 
+
 public enum Seasons
 {
     Winter,

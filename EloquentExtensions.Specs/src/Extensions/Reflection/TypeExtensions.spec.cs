@@ -1,9 +1,8 @@
-using System;
 using System.Collections;
-using System.Collections.Generic;
 using Machine.Specifications;
 
 namespace EloquentExtensions.Specs;
+
 
 [Subject(nameof(TypeExtensions))]
 public class TypeExtensionsSpec

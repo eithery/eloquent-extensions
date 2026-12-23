@@ -37,7 +37,7 @@ Found by reading the code. The behavior items have not been reproduced with test
 
 ## Documentation
 
-- [ ] Typo "multi-palform" in the package description.
+- [x] Typo "multi-palform" in the package description.
 
 ## Code style
 

@@ -1,18 +1,22 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net11.0</TargetFramework>
-    <Title>Eloquent Extensions</Title>
-    <Version>1.0.1</Version>
-    <AssemblyVersion>1.0.1</AssemblyVersion>
-    <FileVersion>1.0.1</FileVersion>
-    <Description>.NET multi-palform library containing the set of convenient extension methods for various .NET types and collections</Description>
-    <Authors>Michael Protsenko</Authors>
-    <Product>Eloquent Extensions</Product>
-    <Copyright>Copyright &#169; Michael Protsenko</Copyright>
+    <Description>.NET library containing the set of convenient extension methods for various .NET types and collections</Description>
+    <AssemblyName>EloquentExtensions</AssemblyName>
+    <RootNamespace>EloquentExtensions</RootNamespace>
+    <PackageId>$(AssemblyName)</PackageId>
+    <PackageOutputPath>$(BaseOutputPath)packages</PackageOutputPath>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageProjectUrl>https://github.com/eithery/eloquent-extensions</PackageProjectUrl>
     <PackageTags>.net; extensions</PackageTags>
-    <RepositoryType>git</RepositoryType>
-    <RepositoryUrl>https://github.com/eithery/eloquent-extensions</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/eithery/eloquent-extensions</PackageProjectUrl>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <DebugType>embedded</DebugType>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
   </PropertyGroup>
 </Project>

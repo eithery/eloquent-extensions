@@ -1,6 +1,6 @@
 using System.ComponentModel;
 
-namespace EloquentExtensions.Specs;
+namespace EloquentExtensions.Tests;
 
 
 [AttributeUsage(AttributeTargets.All)]

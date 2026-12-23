@@ -27,7 +27,7 @@ The value can also be a context (`ListExtensionsSpec+AddIf`) or a spec name (`ad
 
 ## Architecture
 
-All library types live in the single flat `EloquentExtensions` namespace, regardless of folder (`src/Extensions/{BaseTypes,Collections,Linq,Reflection}`, `src/Helpers`). Specs mirror that layout in `EloquentExtensions.Specs/src` under the `EloquentExtensions.Specs` namespace.
+All library types live in the single flat `EloquentExtensions` namespace, regardless of folder (`src/Extensions/{BaseTypes,Collections,Linq,Reflection}`, `src/Helpers`). Specs mirror that layout in `EloquentExtensions.Tests/src` under the `EloquentExtensions.Tests` namespace.
 
 The pieces build on each other:
 
@@ -47,7 +47,9 @@ Follow these conventions in new code. Some existing code does not.
 - Validate arguments with `Guard` and `nameof`.
 - Don't write XML doc comments.
 - Use file-scoped namespaces.
-- Write specs with Machine.Specifications: an outer `[Subject(typeof(X))]` class named `XSpec`, a nested class per method, and `It snake_case_name = () => ...` fields. Capture exceptions with `Catch.Exception`. Put shared test types in `EloquentExtensions.Specs/src/Mocks`.
+- Put two blank lines between the namespace declaration and the first type, and one blank line between the usings and the namespace.
+- Global usings live in GlobalUsings.cs in each project. Don't add a using that implicit or global usings already cover.
+- Write specs with Machine.Specifications: an outer `[Subject(typeof(X))]` class named `XSpec`, a nested class per method, and `It snake_case_name = () => ...` fields. Capture exceptions with `Catch.Exception`. Put shared test types in `EloquentExtensions.Tests/src/Mocks`.
 - Name constants in UPPER_SNAKE_CASE and mark them private.
 - Don't repeat literals or expressions: extract a named constant or a small helper when a value is used more than once or when a name explains it better. A literal used once stays inline. Never replace an existing named constant with a literal.
 - In specs, separate It fields and nested classes with two blank lines.
@@ -66,3 +68,4 @@ Follow these conventions in new code. Some existing code does not.
 - Known issues are tracked in docs/BACKLOG.md; tick an item off in the same commit that fixes it.
 - When fixing a bug, write the specs first and show their failing output before making the fix.
 - When a spec breaks, change only the assertion that is actually wrong. Never drop a still-valid assertion to make specs pass.
+- Edit the solution file directly for small changes; don't regenerate it with dotnet sln.

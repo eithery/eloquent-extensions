@@ -1,4 +1,4 @@
-namespace EloquentExtensions.Specs;
+namespace EloquentExtensions.Tests;
 
 
 [AttributeUsage(AttributeTargets.All, AllowMultiple = true)]

@@ -1,6 +1,6 @@
 using System.Linq.Expressions;
 
-namespace EloquentExtensions.Specs;
+namespace EloquentExtensions.Tests;
 
 
 [Subject(typeof(ExpressionExtensions))]

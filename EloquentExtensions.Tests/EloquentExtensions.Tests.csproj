@@ -1,8 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <Description>Unit and integration tests for EloquentExtensions</Description>
-    <AssemblyName>EloquentExtensions.Test</AssemblyName>
-    <RootNamespace>EloquentExtensions.Tests</RootNamespace>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
 

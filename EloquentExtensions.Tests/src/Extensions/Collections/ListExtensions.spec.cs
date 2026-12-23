@@ -1,6 +1,6 @@
 using System.Collections.ObjectModel;
 
-namespace EloquentExtensions.Specs;
+namespace EloquentExtensions.Tests;
 
 
 [Subject(typeof(ListExtensions))]

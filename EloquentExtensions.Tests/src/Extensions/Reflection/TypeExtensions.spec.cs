@@ -1,6 +1,6 @@
 using System.Collections;
 
-namespace EloquentExtensions.Specs;
+namespace EloquentExtensions.Tests;
 
 
 [Subject(nameof(TypeExtensions))]

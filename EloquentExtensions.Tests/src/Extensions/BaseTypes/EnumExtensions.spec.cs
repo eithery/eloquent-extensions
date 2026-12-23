@@ -1,7 +1,7 @@
 using System.ComponentModel;
 using System.Xml.Serialization;
 
-namespace EloquentExtensions.Specs;
+namespace EloquentExtensions.Tests;
 
 
 [Subject(typeof(EnumExtensions))]

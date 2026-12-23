@@ -1,6 +1,6 @@
 using System.ComponentModel;
 
-namespace EloquentExtensions.Specs;
+namespace EloquentExtensions.Tests;
 
 
 [DisplayName("Dummy customer")]

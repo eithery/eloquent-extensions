@@ -4,7 +4,6 @@
     <AssemblyName>EloquentExtensions</AssemblyName>
     <RootNamespace>EloquentExtensions</RootNamespace>
     <PackageId>$(AssemblyName)</PackageId>
-    <PackageOutputPath>$(BaseOutputPath)packages</PackageOutputPath>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageTags>.net; extensions</PackageTags>
     <PackageProjectUrl>https://github.com/eithery/eloquent-extensions</PackageProjectUrl>

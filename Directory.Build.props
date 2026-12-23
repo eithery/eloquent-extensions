@@ -13,8 +13,7 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <BaseOutputPath>$(MSBuildThisFileDirectory)bin/</BaseOutputPath>
-    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <ArtifactsPath>$(MSBuildThisFileDirectory)artifacts</ArtifactsPath>
     <SatelliteResourceLanguages>none</SatelliteResourceLanguages>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>

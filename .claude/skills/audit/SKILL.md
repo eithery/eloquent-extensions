@@ -15,8 +15,8 @@ Read `CLAUDE.md` and `docs/BACKLOG.md` in full.
 List the files with Glob:
 
 - `src/EloquentExtensions/**/*.cs`
-- `EloquentExtensions.Tests/src/**/*.cs`
-- `src/EloquentExtensions/*.csproj` and `EloquentExtensions.Tests/*.csproj`
+- `tests/EloquentExtensions.Tests/**/*.cs`
+- `src/EloquentExtensions/*.csproj` and `tests/EloquentExtensions.Tests/*.csproj`
 
 Leave out anything under `bin/` or `obj/`.
 

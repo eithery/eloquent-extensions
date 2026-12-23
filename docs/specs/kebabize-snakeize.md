@@ -103,6 +103,6 @@ Entries in double quotes are C# string literals; all others are the raw input.
 
 ## Specs
 
-The examples become specs in `EloquentExtensions.Tests/src/Extensions/BaseTypes/StringExtensions.spec.cs`, with one nested class per method (`Kebabize`, `Snakeize`). Each class has one `It` per table group, and that `It` asserts every row of the group.
+The examples become specs in `tests/EloquentExtensions.Tests/Extensions/BaseTypes/StringExtensions.spec.cs`, with one nested class per method (`Kebabize`, `Snakeize`). Each class has one `It` per table group, and that `It` asserts every row of the group.
 
 The culture `It` saves `CultureInfo.CurrentCulture`, sets it to `tr-TR`, and asserts inside a `try` block. A `finally` block restores the original culture, so it is restored even if the assertion fails.

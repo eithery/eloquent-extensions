@@ -27,7 +27,7 @@ The value can also be a context (`ListExtensionsSpec+AddIf`) or a spec name (`ad
 
 ## Architecture
 
-All library types live in the single flat `EloquentExtensions` namespace, regardless of folder (`src/EloquentExtensions/Extensions/{BaseTypes,Collections,Linq,Reflection}`, `src/EloquentExtensions/Helpers`). Specs mirror that layout in `EloquentExtensions.Tests/src` under the `EloquentExtensions.Tests` namespace.
+All library types live in the single flat `EloquentExtensions` namespace, regardless of folder (`src/EloquentExtensions/Extensions/{BaseTypes,Collections,Linq,Reflection}`, `src/EloquentExtensions/Helpers`). Specs mirror that layout in `tests/EloquentExtensions.Tests` under the `EloquentExtensions.Tests` namespace: `src/EloquentExtensions/X/Y.cs` is covered by `tests/EloquentExtensions.Tests/X/Y.spec.cs`.
 
 The pieces build on each other:
 
@@ -49,7 +49,7 @@ Follow these conventions in new code. Some existing code does not.
 - Use file-scoped namespaces.
 - Put two blank lines between the namespace declaration and the first type, and one blank line between the usings and the namespace.
 - Global usings live in GlobalUsings.cs in each project. Don't add a using that implicit or global usings already cover.
-- Write specs with Machine.Specifications: an outer `[Subject(typeof(X))]` class named `XSpec`, a nested class per method, and `It snake_case_name = () => ...` fields. Capture exceptions with `Catch.Exception`. Put shared test types in `EloquentExtensions.Tests/src/Mocks`.
+- Write specs with Machine.Specifications: an outer `[Subject(typeof(X))]` class named `XSpec`, a nested class per method, and `It snake_case_name = () => ...` fields. Capture exceptions with `Catch.Exception`. Put shared test types in `tests/EloquentExtensions.Tests/Mocks`.
 - Name constants in UPPER_SNAKE_CASE and mark them private.
 - Don't repeat literals or expressions: extract a named constant or a small helper when a value is used more than once or when a name explains it better. A literal used once stays inline. Never replace an existing named constant with a literal.
 - In specs, separate It fields and nested classes with two blank lines.

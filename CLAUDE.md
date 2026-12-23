@@ -27,7 +27,7 @@ The value can also be a context (`ListExtensionsSpec+AddIf`) or a spec name (`ad
 
 ## Architecture
 
-All library types live in the single flat `EloquentExtensions` namespace, regardless of folder (`src/Extensions/{BaseTypes,Collections,Linq,Reflection}`, `src/Helpers`). Specs mirror that layout in `EloquentExtensions.Tests/src` under the `EloquentExtensions.Tests` namespace.
+All library types live in the single flat `EloquentExtensions` namespace, regardless of folder (`src/EloquentExtensions/Extensions/{BaseTypes,Collections,Linq,Reflection}`, `src/EloquentExtensions/Helpers`). Specs mirror that layout in `EloquentExtensions.Tests/src` under the `EloquentExtensions.Tests` namespace.
 
 The pieces build on each other:
 

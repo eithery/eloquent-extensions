@@ -50,7 +50,7 @@ Follow these conventions in new code. Some existing code does not.
 - Put two blank lines between the namespace declaration and the first type, and one blank line between the usings and the namespace.
 - Global usings live in GlobalUsings.cs in each project. Don't add a using that implicit or global usings already cover.
 - Write specs with Machine.Specifications: an outer `[Subject(typeof(X))]` class named `XSpec`, a nested class per method, and `It snake_case_name = () => ...` fields. Capture exceptions with `Catch.Exception`. Put shared test types in `tests/EloquentExtensions.Tests/Mocks`.
-- Name constants in UPPER_SNAKE_CASE and mark them private.
+- Name constant fields in UPPER_SNAKE_CASE and mark them private. Name local constants in camelCase.
 - Don't repeat literals or expressions: extract a named constant or a small helper when a value is used more than once or when a name explains it better. A literal used once stays inline. Never replace an existing named constant with a literal.
 - In specs, separate It fields and nested classes with two blank lines.
 - Extend an existing spec when the new assertion checks the same behavior; add a new spec for a new case.

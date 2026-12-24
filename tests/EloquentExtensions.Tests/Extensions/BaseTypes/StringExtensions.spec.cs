@@ -233,10 +233,10 @@ public class StringExtensionsSpec
     {
         It splits_a_string_to_words = () =>
         {
-            const string STR = "'Oh , you can't help that,'\r\n said the Cat: 'we're all mad here. I'm mad.";
-            string[] words = [ "Oh", "you", "can't", "help", "that", "said", "the", "Cat", "we're",
+            const string str = "'Oh , you can't help that,'\r\n said the Cat: 'we're all mad here. I'm mad.";
+            string[] words = ["Oh", "you", "can't", "help", "that", "said", "the", "Cat", "we're",
                 "all", "mad", "here", "I'm", "mad"];
-            STR.Words().ShouldEqual(words);
+            str.Words().ShouldEqual(words);
 
             "Barnes & Noble \t\n".Words().ShouldEqual(["Barnes", "Noble"]);
         };

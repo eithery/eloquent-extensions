@@ -57,11 +57,11 @@ public class ListExtensionsSpec
 
         It raises_an_exception_for_null_argument_on_a_collection = () =>
         {
-            const int ITEM = 10;
-            IList<int> list = new Collection<int> { ITEM };
+            const int item = 10;
+            IList<int> list = new Collection<int> { item };
             var exception = Catch.Exception(() => list.AddRange(NULL_ITEMS));
             ShouldBeNullArgumentError(exception, ITEMS_PARAM_NAME);
-            list.ShouldContainOnly(ITEM);
+            list.ShouldContainOnly(item);
         };
 
         It reports_the_null_list_before_the_null_argument = () =>

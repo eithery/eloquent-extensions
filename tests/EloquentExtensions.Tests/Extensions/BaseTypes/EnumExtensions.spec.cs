@@ -37,10 +37,10 @@ public class EnumExtensionsSpec
 
         It returns_an_empty_collection_for_out_of_range_enum_element = () =>
         {
-            const DayOfWeek DAY = (DayOfWeek)224;
-            const ActivationMode ACTIVATION_MODE = (ActivationMode)(-123);
-            DAY.GetAttributes<DisplayNameAttribute>().ShouldBeEmpty();
-            ACTIVATION_MODE.GetAttributes<DisplayNameAttribute>().ShouldBeEmpty();
+            const DayOfWeek day = (DayOfWeek)224;
+            const ActivationMode activationMode = (ActivationMode)(-123);
+            day.GetAttributes<DisplayNameAttribute>().ShouldBeEmpty();
+            activationMode.GetAttributes<DisplayNameAttribute>().ShouldBeEmpty();
         };
 
         It raises_an_exception_for_null_source = () =>
@@ -73,10 +73,10 @@ public class EnumExtensionsSpec
 
         It returns_null_when_enum_member_does_not_have_corresponding_field = () =>
         {
-            const DayOfWeek DAY = (DayOfWeek)224;
-            const ActivationMode ACTIVATION_MODE = (ActivationMode)(-123);
-            DAY.GetDisplayName().ShouldBeNull();
-            ACTIVATION_MODE.GetDisplayName().ShouldBeNull();
+            const DayOfWeek day = (DayOfWeek)224;
+            const ActivationMode activationMode = (ActivationMode)(-123);
+            day.GetDisplayName().ShouldBeNull();
+            activationMode.GetDisplayName().ShouldBeNull();
         };
     }
 }

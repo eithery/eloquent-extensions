@@ -61,7 +61,8 @@ Follow these conventions in new code. Some existing code does not.
 - Keep the library on `net11.0`.
 - Give every new or changed public method specs in the mirrored spec file.
 - Run the specs after every change and report failures.
-- Never commit or push. When a change is ready, run the specs, stop, and include the full `git diff` in your final message, plus the content of any new untracked files. Then summarize what changed and propose a commit message. The user reviews and commits.
+- Never commit or push. When a change is ready, run the specs and stop. Include the full `git diff` in your final message as a fenced ```diff code block, plus the content of any new untracked files. Then summarize what changed and propose a commit message.
+
 - Work directly on master in small, focused changes. Every commit must leave the specs green; never commit with failing specs.
 - Prefer the smallest change that fixes the problem. Propose improvements beyond that separately instead of making them.
 - Don't touch CI files unless asked.

@@ -33,7 +33,7 @@ public static class StringExtensions
     public static string UpperFirst(this string str)
     {
         Guard.NotNull(str, nameof(str));
-        return str.Length > 0 ? str.Substring(0, 1).ToUpper() + str.Substring(1) : str;
+        return str.Length > 0 ? str[..1].ToUpper() + str[1..] : str;
     }
 
 
@@ -87,12 +87,12 @@ public static class StringExtensions
             }
             if (IsMark(c))
             {
-                word.Append(c);
+                _ = word.Append(c);
                 continue;
             }
             if (previous.HasValue && StartsWord(previous.Value, c, NextNonMark(str, i)))
                 AddWord(words, word);
-            word.Append(c);
+            _ = word.Append(c);
             previous = c;
         }
         AddWord(words, word);
@@ -105,7 +105,7 @@ public static class StringExtensions
         if (word.Length == 0)
             return;
         words.Add(word.ToString().ToLowerInvariant());
-        word.Clear();
+        _ = word.Clear();
     }
 
 
@@ -119,11 +119,11 @@ public static class StringExtensions
         var i = index + 1;
         while (i < str.Length && IsMark(str[i]))
             i++;
-        return i < str.Length && IsWordCharacter(str[i]) ? str[i] : (char?)null;
+        return i < str.Length && IsWordCharacter(str[i]) ? str[i] : null;
     }
 
 
-    private static bool IsApostrophe(char c) => c == '\'' || c == '\u2019';
+    private static bool IsApostrophe(char c) => c is '\'' or '\u2019';
     private static bool IsWordCharacter(char c) => char.IsLetter(c) || IsDigit(c) || IsMark(c);
     private static bool IsUpper(char c) => CharUnicodeInfo.GetUnicodeCategory(c) == UnicodeCategory.UppercaseLetter;
     private static bool IsLower(char c) => CharUnicodeInfo.GetUnicodeCategory(c) == UnicodeCategory.LowercaseLetter;
@@ -133,7 +133,8 @@ public static class StringExtensions
     private static bool IsMark(char c)
     {
         var category = CharUnicodeInfo.GetUnicodeCategory(c);
-        return category == UnicodeCategory.NonSpacingMark || category == UnicodeCategory.SpacingCombiningMark ||
-            category == UnicodeCategory.EnclosingMark;
+        return category is UnicodeCategory.NonSpacingMark
+            or UnicodeCategory.SpacingCombiningMark
+            or UnicodeCategory.EnclosingMark;
     }
 }

@@ -17,7 +17,7 @@ public static class Guard
 
     public static void NotBlank(string value, string argumentName, string exceptionMessage = null)
     {
-        NotNull<string>(value, argumentName, exceptionMessage);
+        NotNull(value, argumentName, exceptionMessage);
         if (value.IsBlank())
         {
             var message = exceptionMessage ?? "Value cannot be a blank string.";

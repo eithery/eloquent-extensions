@@ -1,4 +1,6 @@
 {
+  "plansDirectory": "./docs/plans",
+
   "hooks": {
     "Stop": [
       {
@@ -12,6 +14,7 @@
       }
     ]
   },
+
   "permissions": {
     "allow": [
       "Bash(dotnet restore:*)",

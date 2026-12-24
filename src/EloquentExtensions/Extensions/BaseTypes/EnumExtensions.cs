@@ -9,7 +9,7 @@ public static class EnumExtensions
         where T : Attribute
     {
         var memberInfo = source.GetFieldInfo();
-        return memberInfo?.GetAttributes<T>() ?? new T[0];
+        return memberInfo?.GetAttributes<T>() ?? [];
     }
 
 

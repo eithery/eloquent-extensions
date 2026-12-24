@@ -20,17 +20,19 @@ public static class ListExtensions
     }
 
 
-    private static void DoAddRange<T>(this IList<T> list, IEnumerable<T> items)
+    private static void DoAddRange<T>(this IList<T> source, IEnumerable<T> items)
     {
-        Guard.NotNull(list, nameof(list));
+        Guard.NotNull(source, nameof(source));
         Guard.NotNull(items, nameof(items));
 
-        if (list is List<T>)
-            ((List<T>)list).AddRange(items);
+        if (source is List<T> list)
+        {
+            list.AddRange(items);
+        }
         else
         {
             foreach (var item in items)
-                list.Add(item);
+                source.Add(item);
         }
     }
 }

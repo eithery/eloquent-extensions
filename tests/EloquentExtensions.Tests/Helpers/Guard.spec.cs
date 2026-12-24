@@ -14,7 +14,7 @@ public class GuardSpec
     {
         It does_nothing_for_not_null_argument = () =>
         {
-            exception = Catch.Exception(() => Guard.NotNull<string>("valid string", "parameterName"));
+            exception = Catch.Exception(() => Guard.NotNull("valid string", "parameterName"));
             exception.ShouldBeNull();
             exception = Catch.Exception(() => Guard.NotNull<int?>(123, "parameterName"));
             exception.ShouldBeNull();
@@ -35,9 +35,9 @@ public class GuardSpec
 
         It uses_a_passed_exception_message = () =>
         {
-            const string expectedMessage = "Something wrong happens";
-            exception = Catch.Exception(() => Guard.NotNull<string>(null, "parameterName", expectedMessage));
-            exception.Message.ShouldContain(expectedMessage);
+            const string EXPECTED_MESSAGE = "Something wrong happens";
+            exception = Catch.Exception(() => Guard.NotNull<string>(null, "parameterName", EXPECTED_MESSAGE));
+            exception.Message.ShouldContain(EXPECTED_MESSAGE);
             exception.Message.ShouldContain(PARAMETER_NAME);
         };
     }
@@ -69,9 +69,9 @@ public class GuardSpec
 
         It uses_a_passed_exception_message = () =>
         {
-            const string expectedMessage = "Something wrong happens";
-            exception = Catch.Exception(() => Guard.NotBlank("", "parameterName", expectedMessage));
-            exception.Message.ShouldContain(expectedMessage);
+            const string EXPECTED_MESSAGE = "Something wrong happens";
+            exception = Catch.Exception(() => Guard.NotBlank("", "parameterName", EXPECTED_MESSAGE));
+            exception.Message.ShouldContain(EXPECTED_MESSAGE);
             exception.Message.ShouldContain(PARAMETER_NAME);
         };
     }

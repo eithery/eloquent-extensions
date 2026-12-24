@@ -81,7 +81,7 @@ public class StringExtensionsSpec
         It should_be_true_for_empty_string = () =>
         {
             "".IsEmpty().ShouldBeTrue();
-            String.Empty.IsEmpty().ShouldBeTrue();
+            string.Empty.IsEmpty().ShouldBeTrue();
         };
 
         It should_be_false_for_non_empty_string = () =>
@@ -111,7 +111,7 @@ public class StringExtensionsSpec
         It should_be_false_for_empty_string = () =>
         {
             "".IsNotEmpty().ShouldBeFalse();
-            String.Empty.IsNotEmpty().ShouldBeFalse();
+            string.Empty.IsNotEmpty().ShouldBeFalse();
         };
 
         It should_be_false_for_null_string = () =>
@@ -233,34 +233,34 @@ public class StringExtensionsSpec
     {
         It splits_a_string_to_words = () =>
         {
-            const string str = "'Oh , you can't help that,'\r\n said the Cat: 'we're all mad here. I'm mad.";
-            string[] words = { "Oh", "you", "can't", "help", "that", "said", "the", "Cat", "we're",
-                "all", "mad", "here", "I'm", "mad"};
-            str.Words().ShouldEqual(words);
+            const string STR = "'Oh , you can't help that,'\r\n said the Cat: 'we're all mad here. I'm mad.";
+            string[] words = [ "Oh", "you", "can't", "help", "that", "said", "the", "Cat", "we're",
+                "all", "mad", "here", "I'm", "mad"];
+            STR.Words().ShouldEqual(words);
 
-            "Barnes & Noble \t\n".Words().ShouldEqual(new[] { "Barnes", "Noble" });
+            "Barnes & Noble \t\n".Words().ShouldEqual(["Barnes", "Noble"]);
         };
 
         It splits_strings_with_dashes = () =>
         {
-            "two-word phrase".Words().ShouldEqual(new[] { "two-word", "phrase" });
-            "two - word phrase".Words().ShouldEqual(new[] { "two", "word", "phrase" });
-            "two- word phrase".Words().ShouldEqual(new[] { "two", "word", "phrase" });
+            "two-word phrase".Words().ShouldEqual(["two-word", "phrase"]);
+            "two - word phrase".Words().ShouldEqual(["two", "word", "phrase"]);
+            "two- word phrase".Words().ShouldEqual(["two", "word", "phrase"]);
         };
 
         It splits_string_with_underscores = () =>
         {
-            "my_name_is_Gwen".Words().ShouldEqual(new[] { "my_name_is_Gwen" });
-            "my_name _is _ Gwen".Words().ShouldEqual(new[] { "my_name", "_is", "_", "Gwen" });
+            "my_name_is_Gwen".Words().ShouldEqual(["my_name_is_Gwen"]);
+            "my_name _is _ Gwen".Words().ShouldEqual(["my_name", "_is", "_", "Gwen"]);
         };
 
         It splits_strings_with_double_quotes = () =>
-            "\"Quoted\" \"str\"ing\"".Words().ShouldEqual(new[] { "Quoted", "str\"ing" });
+            "\"Quoted\" \"str\"ing\"".Words().ShouldEqual(["Quoted", "str\"ing"]);
 
         It accepts_a_custom_regexp_pattern = () =>
         {
-            "... --- ...".Words(@"[.\-]+").ShouldEqual(new[] { "...", "---", "..." });
-            "ASA123fjjf456oJJJKD789".Words(@"\d+").ShouldEqual(new[] { "123", "456", "789" });
+            "... --- ...".Words(@"[.\-]+").ShouldEqual(["...", "---", "..."]);
+            "ASA123fjjf456oJJJKD789".Words(@"\d+").ShouldEqual(["123", "456", "789"]);
         };
 
         It returns_an_empty_collection_for_a_string_without_words = () => ",: \r\n -, .".Words().ShouldBeEmpty();

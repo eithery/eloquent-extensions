@@ -42,7 +42,7 @@ public class ListExtensionsSpec
 
         It raises_an_exception_for_null_argument = () =>
         {
-            IList<int> list = new List<int>();
+            IList<int> list = [];
             var exception = Catch.Exception(() => list.AddRange(NULL_ITEMS));
             ShouldBeNullArgumentError(exception, ITEMS_PARAM_NAME);
         };
@@ -57,11 +57,11 @@ public class ListExtensionsSpec
 
         It raises_an_exception_for_null_argument_on_a_collection = () =>
         {
-            const int item = 10;
-            IList<int> list = new Collection<int> { item };
+            const int ITEM = 10;
+            IList<int> list = new Collection<int> { ITEM };
             var exception = Catch.Exception(() => list.AddRange(NULL_ITEMS));
             ShouldBeNullArgumentError(exception, ITEMS_PARAM_NAME);
-            list.ShouldContainOnly(item);
+            list.ShouldContainOnly(ITEM);
         };
 
         It reports_the_null_list_before_the_null_argument = () =>
@@ -109,11 +109,11 @@ public class ListExtensionsSpec
 
         It should_raise_an_exception_for_null_argument = () =>
         {
-            IList<int> list = new List<int>();
+            IList<int> list = [];
             var exception = Catch.Exception(() => list.AddRange(null));
             ShouldBeNullArgumentError(exception, ITEMS_PARAM_NAME);
 
-            IList<string> strList = new List<string>();
+            IList<string> strList = [];
             exception = Catch.Exception(() => strList.AddRange(null));
             ShouldBeNullArgumentError(exception, ITEMS_PARAM_NAME);
         };
@@ -131,7 +131,7 @@ public class ListExtensionsSpec
 
         It does_nothing_calling_without_arguments = () =>
         {
-            IList<int> list = new List<int>();
+            IList<int> list = [];
             list.AddRange();
             list.ShouldBeEmpty();
         };

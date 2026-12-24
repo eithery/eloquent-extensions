@@ -8,25 +8,25 @@ public class EnumHelperSpec
     {
         It returns_names_for_all_enum_members = () =>
         {
-            EnumHelper.GetNames(typeof(Seasons)).ShouldEqual(new[]{
+            EnumHelper.GetNames(typeof(Seasons)).ShouldEqual([
                 "Winter",
                 "Spring",
                 "Summer",
                 "Fall"
-            });
+            ]);
             EnumHelper.GetNames(typeof(DayOfWeek)).ShouldEqual(Enum.GetNames(typeof(DayOfWeek)));
         };
 
         It uses_display_name_attribute_to_get_names = () =>
         {
-            EnumHelper.GetNames(typeof(ActivationMode)).ShouldEqual(new[] {
+            EnumHelper.GetNames(typeof(ActivationMode)).ShouldEqual([
                 "Undefined",
                 "Singleton mode",
                 "Single call mode",
                 "Client activation",
                 "Other",
                 "   "
-            });
+            ]);
         };
 
         It raises_an_exception_for_null_enum_type = () =>
@@ -48,25 +48,25 @@ public class EnumHelperSpec
     {
         It returns_names_for_all_enum_members = () =>
         {
-            EnumHelper.GetNames<Seasons>().ShouldEqual(new[]{
+            EnumHelper.GetNames<Seasons>().ShouldEqual([
                 "Winter",
                 "Spring",
                 "Summer",
                 "Fall"
-            });
+            ]);
             EnumHelper.GetNames<DayOfWeek>().ShouldEqual(Enum.GetNames(typeof(DayOfWeek)));
         };
 
         It uses_display_name_attribute_to_get_names = () =>
         {
-            EnumHelper.GetNames<ActivationMode>().ShouldEqual(new[] {
+            EnumHelper.GetNames<ActivationMode>().ShouldEqual([
                 "Undefined",
                 "Singleton mode",
                 "Single call mode",
                 "Client activation",
                 "Other",
                 "   "
-            });
+            ]);
         };
     }
 }

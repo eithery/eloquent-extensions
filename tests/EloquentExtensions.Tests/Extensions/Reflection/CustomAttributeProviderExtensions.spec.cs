@@ -41,8 +41,6 @@ public class CustomAttributeProviderExtensionsSpec
             var exception = Catch.Exception(() => source.HasAttribute<DisplayNameAttribute>());
             exception.ShouldBeOfExactType<ArgumentNullException>();
         };
-
-        private PropertyInfo NameProperty(Type type) => type.GetProperty("Name");
     }
 
 
@@ -94,7 +92,7 @@ public class CustomAttributeProviderExtensionsSpec
             var attributes = typeof(Customer).GetAttributes<SampleAttribute>();
             attributes.ShouldNotBeEmpty();
             attributes.Count().ShouldEqual(2);
-            attributes.Select(a => a.DummyProperty).ShouldEqual(new[] { "Sample1", "Sample2" });
+            attributes.Select(a => a.DummyProperty).ShouldEqual(["Sample1", "Sample2"]);
 
             var browsableAttrs = nameProperty.GetAttributes<BrowsableAttribute>();
             browsableAttrs.ShouldNotBeEmpty();

@@ -25,7 +25,7 @@
       "PowerShell(dotnet test:*)"
     ],
     "ask": [
-      "Edit(/.travis.yml)"
+      "Edit(/.github/workflows/**)"
     ],
     "deny": [
       "Bash(git push:*)",

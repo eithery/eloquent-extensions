@@ -15,7 +15,7 @@ These are the only public additions. Any shared splitting logic stays private. `
 
 Both methods split the string into words in the same way. They differ only in the separator: `-` for `Kebabize`, `_` for `Snakeize`.
 
-1. **Null.** Throws `ArgumentNullException` with `ParamName` `"str"`, using `Guard.NotNull`.
+1. **Null.** Throws `ArgumentNullException` with `ParamName` `"str"`, using `ArgumentNullException.ThrowIfNull`.
 2. **Word characters.** Unicode letters (general category L: `Lu`, `Ll`, `Lt`, `Lm`, `Lo`), decimal digits (`Nd`) and combining marks (`Mn`, `Mc`, `Me`) form words. Apostrophes are handled by rule 3. Every other character separates words, including spaces, `-`, `_`, `"`, punctuation and symbols. Runs of separators collapse, and leading or trailing separators are dropped. Letters outside the Basic Multilingual Plane, stored as surrogate pairs, are out of scope: their behavior is not specified or tested.
 3. **Apostrophes.** The ASCII apostrophe `'` (U+0027) and the right single quote `’` (U+2019) are removed wherever they appear. They never separate words: the letters on both sides of an apostrophe join into one word. Case rules (rule 4) apply only within the letters between apostrophes and never place a boundary at or across one.
 4. **Case boundaries.** Uppercase means Unicode category `Lu`, and lowercase means `Ll`. Letters in other categories (for example `Lo`, such as CJK characters) are neither, so they never start a word by case and don't count as lowercase. Within a run of word characters, a new word starts at an uppercase letter that:

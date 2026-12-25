@@ -1,7 +1,6 @@
 namespace EloquentExtensions.Tests;
 
 
-[Subject(typeof(StringExtensions))]
 public class StringExtensionsSpec
 {
     private const string STR_PARAM_NAME = "str";
@@ -30,145 +29,170 @@ public class StringExtensionsSpec
     }
 
 
-    class IsBlank
+    public class IsBlank
     {
-        It should_be_true_for_blank_string = () =>
+        [Fact]
+        void It_should_be_true_for_blank_string()
         {
             "".IsBlank().Should().BeTrue();
             "   ".IsBlank().Should().BeTrue();
             " \t\r\n  \n".IsBlank().Should().BeTrue();
-        };
+        }
 
-        It should_be_false_for_non_blank_string = () =>
+
+        [Fact]
+        void It_should_be_false_for_non_blank_string()
         {
             "Some string".IsBlank().Should().BeFalse();
             ".".IsBlank().Should().BeFalse();
-        };
+        }
 
-        It should_be_true_for_null_string = () =>
+
+        [Fact]
+        void It_should_be_true_for_null_string()
         {
             string str = null;
             str.IsBlank().Should().BeTrue();
-        };
+        }
     }
 
 
-    class IsNotBlank
+    public class IsNotBlank
     {
-        It should_be_true_for_non_blank_string = () =>
+        [Fact]
+        void It_should_be_true_for_non_blank_string()
         {
             "Some string".IsNotBlank().Should().BeTrue();
             ".".IsNotBlank().Should().BeTrue();
-        };
+        }
 
-        It should_be_false_for_blank_string = () =>
+
+        [Fact]
+        void It_should_be_false_for_blank_string()
         {
             "".IsNotBlank().Should().BeFalse();
             "   ".IsNotBlank().Should().BeFalse();
             " \t\r\n  \n".IsNotBlank().Should().BeFalse();
-        };
+        }
 
-        It should_be_false_for_null_string = () =>
+
+        [Fact]
+        void It_should_be_false_for_null_string()
         {
             string str = null;
             str.IsNotBlank().Should().BeFalse();
-        };
+        }
     }
 
 
-    class IsEmpty
+    public class IsEmpty
     {
-        It should_be_true_for_empty_string = () =>
+        [Fact]
+        void It_should_be_true_for_empty_string()
         {
             "".IsEmpty().Should().BeTrue();
             string.Empty.IsEmpty().Should().BeTrue();
-        };
+        }
 
-        It should_be_false_for_non_empty_string = () =>
+
+        [Fact]
+        void It_should_be_false_for_non_empty_string()
         {
             "Some string".IsEmpty().Should().BeFalse();
             " ".IsEmpty().Should().BeFalse();
             "\n".IsEmpty().Should().BeFalse();
-        };
+        }
 
-        It should_be_true_for_null_string = () =>
+
+        [Fact]
+        void It_should_be_true_for_null_string()
         {
             string str = null;
             str.IsEmpty().Should().BeTrue();
-        };
+        }
     }
 
 
-    class IsNotEmpty
+    public class IsNotEmpty
     {
-        It should_be_true_for_non_empty_string = () =>
+        [Fact]
+        void It_should_be_true_for_non_empty_string()
         {
             "Some string".IsNotEmpty().Should().BeTrue();
             " ".IsNotEmpty().Should().BeTrue();
             "\n".IsNotEmpty().Should().BeTrue();
-        };
+        }
 
-        It should_be_false_for_empty_string = () =>
+
+        [Fact]
+        void It_should_be_false_for_empty_string()
         {
             "".IsNotEmpty().Should().BeFalse();
             string.Empty.IsNotEmpty().Should().BeFalse();
-        };
+        }
 
-        It should_be_false_for_null_string = () =>
+
+        [Fact]
+        void It_should_be_false_for_null_string()
         {
             string str = null;
             str.IsNotEmpty().Should().BeFalse();
-        };
+        }
     }
 
 
-    class IsEquivalentOf
+    public class IsEquivalentOf
     {
-        class When_strings_are_case_sensitive
+        public class When_strings_are_case_sensitive
         {
-            class And_trimmed
+            public class And_trimmed
             {
-                It considered_to_be_equivalent = () =>
+                [Fact]
+                void It_considered_to_be_equivalent()
                 {
                     "some string".IsEquivalentOf("some string", ignoreCase: false).Should().BeTrue();
                     "some string".IsEquivalentOf("\r\n some string \t ", ignoreCase: false).Should().BeTrue();
                     "  a   ".IsEquivalentOf("a", ignoreCase: false).Should().BeTrue();
-                };
+                }
 
-                It considered_to_not_be_equivalent = () =>
+
+                [Fact]
+                void It_considered_to_not_be_equivalent()
                 {
                     "some string".IsEquivalentOf("Some string", ignoreCase: false).Should().BeFalse();
                     "abba".IsEquivalentOf("ABBA", ignoreCase: false).Should().BeFalse();
                     "  abba \r\n".IsEquivalentOf("ABBA", ignoreCase: false).Should().BeFalse();
                     "ABBA".IsEquivalentOf("  abba \r\n", ignoreCase: false).Should().BeFalse();
-                };
+                }
             }
 
 
-            class And_not_trimmed
+            public class And_not_trimmed
             {
-                It considered_to_be_equivalent = () =>
-                {
+                [Fact]
+                void It_considered_to_be_equivalent() =>
                     "some string".IsEquivalentOf("some string", ignoreCase: false, trim: false).Should().BeTrue();
-                };
 
-                It considered_to_not_be_equivalent = () =>
+
+                [Fact]
+                void It_considered_to_not_be_equivalent()
                 {
                     "some string".IsEquivalentOf("\r\n some string \t ", ignoreCase: false, trim: false).Should().BeFalse();
                     "  a   ".IsEquivalentOf("a", ignoreCase: false, trim: false).Should().BeFalse();
                     "abba".IsEquivalentOf("ABBA", ignoreCase: false, trim: false).Should().BeFalse();
                     "  abba \r\n".IsEquivalentOf("ABBA", ignoreCase: false, trim: false).Should().BeFalse();
                     "ABBA".IsEquivalentOf("  abba \r\n", ignoreCase: false, trim: false).Should().BeFalse();
-                };
+                }
             }
         }
 
 
-        class When_strings_are_case_insensitive
+        public class When_strings_are_case_insensitive
         {
-            class And_trimmed
+            public class And_trimmed
             {
-                It considered_to_be_equivalent = () =>
+                [Fact]
+                void It_considered_to_be_equivalent()
                 {
                     "some string".IsEquivalentOf("some string").Should().BeTrue();
                     "some string".IsEquivalentOf("\r\n some string \t ").Should().BeTrue();
@@ -176,34 +200,40 @@ public class StringExtensionsSpec
                     "abba".IsEquivalentOf("ABBA").Should().BeTrue();
                     "  abba \r\n".IsEquivalentOf("ABBA").Should().BeTrue();
                     "ABBA".IsEquivalentOf("  abba \r\n").Should().BeTrue();
-                };
+                }
 
-                It considered_to_not_be_equivalent = () => "one".IsEquivalentOf("one.").Should().BeFalse();
+
+                [Fact]
+                void It_considered_to_not_be_equivalent() => "one".IsEquivalentOf("one.").Should().BeFalse();
             }
 
 
-            class And_not_trimmed
+            public class And_not_trimmed
             {
-                It considered_to_be_equivalent = () =>
+                [Fact]
+                void It_considered_to_be_equivalent()
                 {
                     "some string".IsEquivalentOf("some string", trim: false).Should().BeTrue();
                     "abba".IsEquivalentOf("ABBA", trim: false).Should().BeTrue();
-                };
+                }
 
-                It considered_to_not_be_equivalent = () =>
+
+                [Fact]
+                void It_considered_to_not_be_equivalent()
                 {
                     "some string".IsEquivalentOf("\r\n some string \t ", trim: false).Should().BeFalse();
                     "  a   ".IsEquivalentOf("a", trim: false).Should().BeFalse();
                     "  abba \r\n".IsEquivalentOf("ABBA", trim: false).Should().BeFalse();
                     "ABBA".IsEquivalentOf("  abba \r\n", trim: false).Should().BeFalse();
-                };
+                }
             }
         }
 
 
-        class For_blank_and_null_strings
+        public class For_blank_and_null_strings
         {
-            It considered_to_be_equivalent = () =>
+            [Fact]
+            void It_considered_to_be_equivalent()
             {
                 "".IsEquivalentOf("").Should().BeTrue();
                 "".IsEquivalentOf(null).Should().BeTrue();
@@ -216,22 +246,25 @@ public class StringExtensionsSpec
                 "  \r\n".IsEquivalentOf(null).Should().BeTrue();
                 ((string)null).IsEquivalentOf(null).Should().BeTrue();
                 ((string)null).IsEquivalentOf(null, trim: false).Should().BeTrue();
-            };
+            }
 
-            It considered_to_not_be_equivalent = () =>
+
+            [Fact]
+            void It_considered_to_not_be_equivalent()
             {
                 "  \r\n".IsEquivalentOf("", trim: false).Should().BeFalse();
                 "".IsEquivalentOf(" \r\n ", trim: false).Should().BeFalse();
                 ((string)null).IsEquivalentOf(" \n \r", trim: false).Should().BeFalse();
                 "  \r\n".IsEquivalentOf(null, trim: false).Should().BeFalse();
-            };
+            }
         }
     }
 
 
-    class Words
+    public class Words
     {
-        It splits_a_string_to_words = () =>
+        [Fact]
+        void It_splits_a_string_to_words()
         {
             const string str = "'Oh , you can't help that,'\r\n said the Cat: 'we're all mad here. I'm mad.";
             string[] words = ["Oh", "you", "can't", "help", "that", "said", "the", "Cat", "we're",
@@ -239,89 +272,113 @@ public class StringExtensionsSpec
             str.Words().Should().Equal(words);
 
             "Barnes & Noble \t\n".Words().Should().Equal(["Barnes", "Noble"]);
-        };
+        }
 
-        It splits_strings_with_dashes = () =>
+
+        [Fact]
+        void It_splits_strings_with_dashes()
         {
             "two-word phrase".Words().Should().Equal(["two-word", "phrase"]);
             "two - word phrase".Words().Should().Equal(["two", "word", "phrase"]);
             "two- word phrase".Words().Should().Equal(["two", "word", "phrase"]);
-        };
+        }
 
-        It splits_string_with_underscores = () =>
+
+        [Fact]
+        void It_splits_string_with_underscores()
         {
             "my_name_is_Gwen".Words().Should().Equal(["my_name_is_Gwen"]);
             "my_name _is _ Gwen".Words().Should().Equal(["my_name", "_is", "_", "Gwen"]);
-        };
+        }
 
-        It splits_strings_with_double_quotes = () =>
+
+        [Fact]
+        void It_splits_strings_with_double_quotes() =>
             "\"Quoted\" \"str\"ing\"".Words().Should().Equal(["Quoted", "str\"ing"]);
 
-        It accepts_a_custom_regexp_pattern = () =>
+
+        [Fact]
+        void It_accepts_a_custom_regexp_pattern()
         {
             "... --- ...".Words(@"[.\-]+").Should().Equal(["...", "---", "..."]);
             "ASA123fjjf456oJJJKD789".Words(@"\d+").Should().Equal(["123", "456", "789"]);
-        };
+        }
 
-        It returns_an_empty_collection_for_a_string_without_words = () => ",: \r\n -, .".Words().Should().BeEmpty();
 
-        It returns_an_empty_collection_for_a_blank_string = () =>
+        [Fact]
+        void It_returns_an_empty_collection_for_a_string_without_words() => ",: \r\n -, .".Words().Should().BeEmpty();
+
+
+        [Fact]
+        void It_returns_an_empty_collection_for_a_blank_string()
         {
             "".Words().Should().BeEmpty();
             "   ".Words().Should().BeEmpty();
             " \t  \r\n ".Words().Should().BeEmpty();
-        };
+        }
 
-        It raises_an_exception_for_null_string = () =>
+
+        [Fact]
+        void It_raises_an_exception_for_null_string()
         {
             string str = null;
-            var exception = Catch.Exception(() => str.Words());
+            var exception = Record.Exception(() => str.Words());
             exception.Should().BeOfType<ArgumentNullException>();
-        };
+        }
 
-        It raises_an_exception_for_null_regexp_pattern = () =>
+
+        [Fact]
+        void It_raises_an_exception_for_null_regexp_pattern()
         {
-            var exception = Catch.Exception(() => "some string".Words(pattern: null));
+            var exception = Record.Exception(() => "some string".Words(pattern: null));
             exception.Should().BeOfType<ArgumentNullException>();
-        };
+        }
     }
 
 
-    class UpperFirst
+    public class UpperFirst
     {
-        It converts_the_first_character_to_upper_case = () =>
+        [Fact]
+        void It_converts_the_first_character_to_upper_case()
         {
             "gwen".UpperFirst().Should().Be("Gwen");
             "GWEN".UpperFirst().Should().Be("GWEN");
             "-value".UpperFirst().Should().Be("-value");
             "a1 b2".UpperFirst().Should().Be("A1 b2");
             "b2".UpperFirst().Should().Be("B2");
-        };
+        }
 
-        It converts_one_character_strings_to_uppercase = () =>
+
+        [Fact]
+        void It_converts_one_character_strings_to_uppercase()
         {
             "a".UpperFirst().Should().Be("A");
             ".".UpperFirst().Should().Be(".");
-        };
+        }
 
-        It skips_an_empty_string = () =>
+
+        [Fact]
+        void It_skips_an_empty_string()
         {
             "".UpperFirst().Should().Be("");
             "   ".UpperFirst().Should().Be("   ");
-        };
+        }
 
-        It raises_an_exception_for_null_string = () =>
+
+        [Fact]
+        void It_raises_an_exception_for_null_string()
         {
             string str = null;
-            var exception = Catch.Exception(() => str.UpperFirst());
+            var exception = Record.Exception(str.UpperFirst);
             exception.Should().BeOfType<ArgumentNullException>();
-        };
+        }
     }
 
 
-    class Capitalize
+    public class Capitalize
     {
-        It converts_the_first_character_to_uppercase_and_remained_to_lowercase = () =>
+        [Fact]
+        void It_converts_the_first_character_to_uppercase_and_remained_to_lowercase()
         {
             "GWEN".Capitalize().Should().Be("Gwen");
             "gweN".Capitalize().Should().Be("Gwen");
@@ -329,32 +386,39 @@ public class StringExtensionsSpec
             "123".Capitalize().Should().Be("123");
             "a1 B2".Capitalize().Should().Be("A1 b2");
             "b2".Capitalize().Should().Be("B2");
-        };
+        }
 
-        It converts_one_character_strings_to_uppercase = () =>
+
+        [Fact]
+        void It_converts_one_character_strings_to_uppercase()
         {
             "a".Capitalize().Should().Be("A");
             ".".Capitalize().Should().Be(".");
-        };
+        }
 
-        It skips_an_empty_string = () =>
+
+        [Fact]
+        void It_skips_an_empty_string()
         {
             "".Capitalize().Should().Be("");
             "   ".Capitalize().Should().Be("   ");
-        };
+        }
 
-        It raises_an_exception_for_null_string = () =>
+
+        [Fact]
+        void It_raises_an_exception_for_null_string()
         {
             string str = null;
-            var exception = Catch.Exception(() => str.Capitalize());
+            var exception = Record.Exception(str.Capitalize);
             exception.Should().BeOfType<ArgumentNullException>();
-        };
+        }
     }
 
 
-    class Camelize
+    public class Camelize
     {
-        It converts_strings_to_camel_case = () =>
+        [Fact]
+        void It_converts_strings_to_camel_case()
         {
             "Foo Bar".Camelize().Should().Be("fooBar");
             "--foo--bar--".Camelize().Should().Be("fooBar");
@@ -370,26 +434,31 @@ public class StringExtensionsSpec
             "s".Camelize().Should().Be("s");
             "acuna\"matata".Camelize().Should().Be("acunaMatata");
             "O'Henry".Camelize().Should().Be("oHenry");
-        };
+        }
 
-        It skips_an_empty_string = () =>
+
+        [Fact]
+        void It_skips_an_empty_string()
         {
             "".Camelize().Should().Be("");
             "   ".Camelize().Should().Be("");
-        };
+        }
 
-        It raises_an_exception_for_null_string = () =>
+
+        [Fact]
+        void It_raises_an_exception_for_null_string()
         {
             string str = null;
-            var exception = Catch.Exception(() => str.Camelize());
+            var exception = Record.Exception(str.Camelize);
             exception.Should().BeOfType<ArgumentNullException>();
-        };
+        }
     }
 
 
-    class Kebabize
+    public class Kebabize
     {
-        It splits_words_at_separators = () =>
+        [Fact]
+        void It_splits_words_at_separators()
         {
             "Foo Bar".Kebabize().Should().Be("foo-bar");
             "foo bar".Kebabize().Should().Be("foo-bar");
@@ -404,10 +473,11 @@ public class StringExtensionsSpec
             "abba".Kebabize().Should().Be("abba");
             "Barnes & Noble".Kebabize().Should().Be("barnes-noble");
             "acuna\"matata".Kebabize().Should().Be("acuna-matata");
-        };
+        }
 
 
-        It splits_words_at_case_boundaries = () =>
+        [Fact]
+        void It_splits_words_at_case_boundaries()
         {
             "fooBar".Kebabize().Should().Be("foo-bar");
             "FooBar".Kebabize().Should().Be("foo-bar");
@@ -417,10 +487,11 @@ public class StringExtensionsSpec
             "IPv6Address".Kebabize().Should().Be("i-pv6-address");
             "iOS".Kebabize().Should().Be("i-os");
             "URLs".Kebabize().Should().Be("ur-ls");
-        };
+        }
 
 
-        It joins_digits_with_surrounding_letters = () =>
+        [Fact]
+        void It_joins_digits_with_surrounding_letters()
         {
             "version2".Kebabize().Should().Be("version2");
             "foo2bar".Kebabize().Should().Be("foo2bar");
@@ -429,10 +500,11 @@ public class StringExtensionsSpec
             "ABC123Def".Kebabize().Should().Be("abc123-def");
             "A1B2".Kebabize().Should().Be("a1-b2");
             "a1 b2".Kebabize().Should().Be("a1-b2");
-        };
+        }
 
 
-        It removes_apostrophes = () =>
+        [Fact]
+        void It_removes_apostrophes()
         {
             "can't stop".Kebabize().Should().Be("cant-stop");
             "can\u2019t stop".Kebabize().Should().Be("cant-stop");
@@ -444,10 +516,11 @@ public class StringExtensionsSpec
             "AB'c".Kebabize().Should().Be("abc");
             "'hello' world".Kebabize().Should().Be("hello-world");
             "rock 'n' roll".Kebabize().Should().Be("rock-n-roll");
-        };
+        }
 
 
-        It handles_unicode_letters_digits_and_marks = () =>
+        [Fact]
+        void It_handles_unicode_letters_digits_and_marks()
         {
             "café au lait".Kebabize().Should().Be("café-au-lait");
             "ÉcoleNormale".Kebabize().Should().Be("école-normale");
@@ -459,35 +532,39 @@ public class StringExtensionsSpec
             "Cafe\u0301Noir".Kebabize().Should().Be("cafe\u0301-noir");
             "ABE\u0301c".Kebabize().Should().Be("ab-e\u0301c");
             "नमस्ते दुनिया".Kebabize().Should().Be("नमस्ते-दुनिया");
-        };
+        }
 
 
-        It returns_an_empty_string_for_a_string_without_words = () =>
+        [Fact]
+        void It_returns_an_empty_string_for_a_string_without_words()
         {
             "".Kebabize().Should().Be("");
             "   ".Kebabize().Should().Be("");
             " \t\r\n ".Kebabize().Should().Be("");
             "--__ .".Kebabize().Should().Be("");
             "'".Kebabize().Should().Be("");
-        };
+        }
 
 
-        It does_not_depend_on_the_current_culture = () =>
+        [Fact]
+        void It_does_not_depend_on_the_current_culture() =>
             InCulture(TURKISH_CULTURE, () => "TITLE".Kebabize().Should().Be("title"));
 
 
-        It raises_an_exception_for_null_string = () =>
+        [Fact]
+        void It_raises_an_exception_for_null_string()
         {
             string str = null;
-            var exception = Catch.Exception(() => str.Kebabize());
+            var exception = Record.Exception(str.Kebabize);
             ShouldBeNullArgumentError(exception, STR_PARAM_NAME);
-        };
+        }
     }
 
 
-    class Snakeize
+    public class Snakeize
     {
-        It splits_words_at_separators = () =>
+        [Fact]
+        void It_splits_words_at_separators()
         {
             "Foo Bar".Snakeize().Should().Be("foo_bar");
             "foo bar".Snakeize().Should().Be("foo_bar");
@@ -502,10 +579,11 @@ public class StringExtensionsSpec
             "abba".Snakeize().Should().Be("abba");
             "Barnes & Noble".Snakeize().Should().Be("barnes_noble");
             "acuna\"matata".Snakeize().Should().Be("acuna_matata");
-        };
+        }
 
 
-        It splits_words_at_case_boundaries = () =>
+        [Fact]
+        void It_splits_words_at_case_boundaries()
         {
             "fooBar".Snakeize().Should().Be("foo_bar");
             "FooBar".Snakeize().Should().Be("foo_bar");
@@ -515,10 +593,11 @@ public class StringExtensionsSpec
             "IPv6Address".Snakeize().Should().Be("i_pv6_address");
             "iOS".Snakeize().Should().Be("i_os");
             "URLs".Snakeize().Should().Be("ur_ls");
-        };
+        }
 
 
-        It joins_digits_with_surrounding_letters = () =>
+        [Fact]
+        void It_joins_digits_with_surrounding_letters()
         {
             "version2".Snakeize().Should().Be("version2");
             "foo2bar".Snakeize().Should().Be("foo2bar");
@@ -527,10 +606,11 @@ public class StringExtensionsSpec
             "ABC123Def".Snakeize().Should().Be("abc123_def");
             "A1B2".Snakeize().Should().Be("a1_b2");
             "a1 b2".Snakeize().Should().Be("a1_b2");
-        };
+        }
 
 
-        It removes_apostrophes = () =>
+        [Fact]
+        void It_removes_apostrophes()
         {
             "can't stop".Snakeize().Should().Be("cant_stop");
             "can\u2019t stop".Snakeize().Should().Be("cant_stop");
@@ -542,10 +622,11 @@ public class StringExtensionsSpec
             "AB'c".Snakeize().Should().Be("abc");
             "'hello' world".Snakeize().Should().Be("hello_world");
             "rock 'n' roll".Snakeize().Should().Be("rock_n_roll");
-        };
+        }
 
 
-        It handles_unicode_letters_digits_and_marks = () =>
+        [Fact]
+        void It_handles_unicode_letters_digits_and_marks()
         {
             "café au lait".Snakeize().Should().Be("café_au_lait");
             "ÉcoleNormale".Snakeize().Should().Be("école_normale");
@@ -557,28 +638,31 @@ public class StringExtensionsSpec
             "Cafe\u0301Noir".Snakeize().Should().Be("cafe\u0301_noir");
             "ABE\u0301c".Snakeize().Should().Be("ab_e\u0301c");
             "नमस्ते दुनिया".Snakeize().Should().Be("नमस्ते_दुनिया");
-        };
+        }
 
 
-        It returns_an_empty_string_for_a_string_without_words = () =>
+        [Fact]
+        void It_returns_an_empty_string_for_a_string_without_words()
         {
             "".Snakeize().Should().Be("");
             "   ".Snakeize().Should().Be("");
             " \t\r\n ".Snakeize().Should().Be("");
             "--__ .".Snakeize().Should().Be("");
             "'".Snakeize().Should().Be("");
-        };
+        }
 
 
-        It does_not_depend_on_the_current_culture = () =>
+        [Fact]
+        void It_does_not_depend_on_the_current_culture() =>
             InCulture(TURKISH_CULTURE, () => "TITLE".Snakeize().Should().Be("title"));
 
 
-        It raises_an_exception_for_null_string = () =>
+        [Fact]
+        void It_raises_an_exception_for_null_string()
         {
             string str = null;
-            var exception = Catch.Exception(() => str.Snakeize());
+            var exception = Record.Exception(str.Snakeize);
             ShouldBeNullArgumentError(exception, STR_PARAM_NAME);
-        };
+        }
     }
 }

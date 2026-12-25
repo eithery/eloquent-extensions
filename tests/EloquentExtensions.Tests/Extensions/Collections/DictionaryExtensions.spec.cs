@@ -1,12 +1,12 @@
 namespace EloquentExtensions.Tests;
 
 
-[Subject(typeof(DictionaryExtensions))]
 public class DictionaryExtensionsSpec
 {
-    class Merge
+    public class Merge
     {
-        It adds_values_missing_in_the_original_dictionary = () =>
+        [Fact]
+        void It_adds_values_missing_in_the_original_dictionary()
         {
             var result = OriginalDict.Merge(new Dictionary<string, string>
             {
@@ -17,10 +17,11 @@ public class DictionaryExtensionsSpec
             result.Count.Should().Be(4);
             result["one"].Should().Be("value1");
             result["four"].Should().Be("value4");
-        };
+        }
 
 
-        It overrides_values_existing_in_the_original_dictionary = () =>
+        [Fact]
+        void It_overrides_values_existing_in_the_original_dictionary()
         {
             var result = OriginalDict.Merge(new Dictionary<string, string>
             {
@@ -31,10 +32,11 @@ public class DictionaryExtensionsSpec
             result.Count.Should().Be(2);
             result["one"].Should().Be("1");
             result["two"].Should().Be("2");
-        };
+        }
 
 
-        It can_merge_multiple_dictionaries = () =>
+        [Fact]
+        void It_can_merge_multiple_dictionaries()
         {
             var result = OriginalDict.Merge(
                 new Dictionary<string, string>
@@ -53,10 +55,11 @@ public class DictionaryExtensionsSpec
             result["one"].Should().Be("value1");
             result["two"].Should().Be("2");
             result["five"].Should().Be("5");
-        };
+        }
 
 
-        It returns_the_original_dictionary_with_all_merged_values = () =>
+        [Fact]
+        void It_returns_the_original_dictionary_with_all_merged_values()
         {
             var dict = new Dictionary<string, string>();
             var result = dict.Merge(new Dictionary<string, string>
@@ -68,40 +71,44 @@ public class DictionaryExtensionsSpec
             result.Should().BeSameAs(dict);
             result["one"].Should().Be("1");
             dict["one"].Should().Be("1");
-        };
+        }
 
 
-        It raises_an_exception_for_null_dictionary = () =>
+        [Fact]
+        void It_raises_an_exception_for_null_dictionary()
         {
             IDictionary<string, string> dict = null;
-            var exception = Catch.Exception(() => dict.Merge(OriginalDict));
+            var exception = Record.Exception(() => dict.Merge(OriginalDict));
             exception.Should().BeOfType<ArgumentNullException>();
-        };
+        }
 
 
-        It raises_an_exception_for_null_argument = () =>
+        [Fact]
+        void It_raises_an_exception_for_null_argument()
         {
-            var exception = Catch.Exception(() => OriginalDict.Merge(null));
+            var exception = Record.Exception(() => OriginalDict.Merge(null));
             exception.Should().BeOfType<ArgumentNullException>();
-        };
+        }
 
 
-        It raises_an_exception_for_null_dictionary_to_merge = () =>
+        [Fact]
+        void It_raises_an_exception_for_null_dictionary_to_merge()
         {
             var dict = OriginalDict;
             var overrides = new Dictionary<string, string> { { "one", "1" } };
-            var exception = Catch.Exception(() => dict.Merge(overrides, null));
+            var exception = Record.Exception(() => dict.Merge(overrides, null));
             exception.Should().BeOfType<ArgumentNullException>();
             dict.Should().Equal(OriginalDict, (actual, expected) => actual.Equals(expected));
-        };
+        }
 
 
-        It do_nothing_when_no_arguments_specified = () =>
+        [Fact]
+        void It_do_nothing_when_no_arguments_specified()
         {
             var result = OriginalDict.Merge();
             result.Count.Should().Be(2);
             result["one"].Should().Be("value1");
-        };
+        }
 
 
         private static IDictionary<string, string> OriginalDict => new Dictionary<string, string>

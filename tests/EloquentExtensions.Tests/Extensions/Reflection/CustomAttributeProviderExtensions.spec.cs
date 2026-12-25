@@ -4,49 +4,55 @@ using System.Reflection;
 namespace EloquentExtensions.Tests;
 
 
-[Subject(nameof(CustomAttributeProviderExtensions))]
 public class CustomAttributeProviderExtensionsSpec
 {
-    static PropertyInfo nameProperty;
+    private static readonly PropertyInfo nameProperty = typeof(Customer).GetProperty("Name");
 
-    Establish context = () => nameProperty = typeof(Customer).GetProperty("Name");
 
-    class HasAttribute
+    public class HasAttribute
     {
-        It returns_true_for_existing_attribute = () =>
+        [Fact]
+        void It_returns_true_for_existing_attribute()
         {
             typeof(Customer).HasAttribute<SampleAttribute>().Should().BeTrue();
             typeof(Customer).HasAttribute<DisplayNameAttribute>().Should().BeTrue();
             typeof(Customer).HasAttribute<TypeConverterAttribute>().Should().BeTrue();
             nameProperty.HasAttribute<BrowsableAttribute>().Should().BeTrue();
-        };
+        }
 
-        It returns_false_for_missing_attribute = () =>
+
+        [Fact]
+        void It_returns_false_for_missing_attribute()
         {
             typeof(Customer).HasAttribute<BrowsableAttribute>().Should().BeFalse();
             typeof(Individual).HasAttribute<DisplayNameAttribute>().Should().BeFalse();
             nameProperty.HasAttribute<DisplayNameAttribute>().Should().BeFalse();
-        };
+        }
 
-        It finds_attributes_defined_on_the_base_class = () =>
+
+        [Fact]
+        void It_finds_attributes_defined_on_the_base_class()
         {
             typeof(Individual).HasAttribute<DisplayNameAttribute>(inherit: true).Should().BeTrue();
             typeof(Individual).HasAttribute<SampleAttribute>(inherit: true).Should().BeTrue();
             typeof(Individual).HasAttribute<SampleAttribute>(inherit: false).Should().BeFalse();
-        };
+        }
 
-        It raises_an_exception_for_null_source = () =>
+
+        [Fact]
+        void It_raises_an_exception_for_null_source()
         {
             ICustomAttributeProvider source = null;
-            var exception = Catch.Exception(() => source.HasAttribute<DisplayNameAttribute>());
+            var exception = Record.Exception(() => source.HasAttribute<DisplayNameAttribute>());
             exception.Should().BeOfType<ArgumentNullException>();
-        };
+        }
     }
 
 
-    class GetAttribute
+    public class GetAttribute
     {
-        It returns_the_given_attribute_instance = () =>
+        [Fact]
+        void It_returns_the_given_attribute_instance()
         {
             var attr = typeof(Customer).GetAttribute<DisplayNameAttribute>();
             attr.Should().NotBeNull();
@@ -56,9 +62,11 @@ public class CustomAttributeProviderExtensionsSpec
             var browsableAttr = nameProperty.GetAttribute<BrowsableAttribute>();
             browsableAttr.Should().NotBeNull();
             browsableAttr.Browsable.Should().BeFalse();
-        };
+        }
 
-        It returns_the_given_attribute_defined_on_the_base_class = () =>
+
+        [Fact]
+        void It_returns_the_given_attribute_defined_on_the_base_class()
         {
             var sampleAttribute = typeof(Individual).GetAttribute<SampleAttribute>(inherit: true);
             sampleAttribute.Should().NotBeNull();
@@ -67,27 +75,32 @@ public class CustomAttributeProviderExtensionsSpec
 
             var attr = typeof(Individual).GetAttribute<SampleAttribute>(inherit: false);
             attr.Should().BeNull();
-        };
+        }
 
-        It returns_null_when_the_given_attribute_is_missing = () =>
+
+        [Fact]
+        void It_returns_null_when_the_given_attribute_is_missing()
         {
             typeof(Customer).GetAttribute<BrowsableAttribute>().Should().BeNull();
             typeof(Individual).GetAttribute<DisplayNameAttribute>().Should().BeNull();
             nameProperty.HasAttribute<DisplayNameAttribute>().Should().BeFalse();
-        };
+        }
 
-        It raises_an_exception_for_null_source = () =>
+
+        [Fact]
+        void It_raises_an_exception_for_null_source()
         {
             ICustomAttributeProvider source = null;
-            var exception = Catch.Exception(() => source.GetAttribute<DisplayNameAttribute>());
+            var exception = Record.Exception(() => source.GetAttribute<DisplayNameAttribute>());
             exception.Should().BeOfType<ArgumentNullException>();
-        };
+        }
     }
 
 
-    class GetAttributes
+    public class GetAttributes
     {
-        It returns_a_collection_of_attributes = () =>
+        [Fact]
+        void It_returns_a_collection_of_attributes()
         {
             var attributes = typeof(Customer).GetAttributes<SampleAttribute>();
             attributes.Should().NotBeEmpty();
@@ -97,9 +110,11 @@ public class CustomAttributeProviderExtensionsSpec
             var browsableAttrs = nameProperty.GetAttributes<BrowsableAttribute>();
             browsableAttrs.Should().NotBeEmpty();
             browsableAttrs.First().Browsable.Should().BeFalse();
-        };
+        }
 
-        It returns_attributes_defined_on_the_base_class = () =>
+
+        [Fact]
+        void It_returns_attributes_defined_on_the_base_class()
         {
             var attributes = typeof(Individual).GetAttributes<DisplayNameAttribute>(inherit: true);
             attributes.Should().NotBeEmpty();
@@ -108,43 +123,52 @@ public class CustomAttributeProviderExtensionsSpec
 
             attributes = typeof(Individual).GetAttributes<DisplayNameAttribute>(inherit: false);
             attributes.Should().BeEmpty();
-        };
+        }
 
-        It returns_an_empty_collection_for_missing_attributes = () =>
+
+        [Fact]
+        void It_returns_an_empty_collection_for_missing_attributes()
         {
             typeof(Individual).GetAttributes<DisplayNameAttribute>().Should().BeEmpty();
             nameProperty.GetAttributes<DisplayNameAttribute>().Should().BeEmpty();
-        };
+        }
 
-        It raises_an_exception_for_null_source = () =>
+
+        [Fact]
+        void It_raises_an_exception_for_null_source()
         {
             ICustomAttributeProvider source = null;
-            var exception = Catch.Exception(() => source.GetAttributes<DisplayNameAttribute>());
+            var exception = Record.Exception(() => source.GetAttributes<DisplayNameAttribute>());
             exception.Should().BeOfType<ArgumentNullException>();
-        };
+        }
     }
 
 
-    class IsBrowsable
+    public class IsBrowsable
     {
-        It returns_the_value_of_browsable_attribute = () =>
+        [Fact]
+        void It_returns_the_value_of_browsable_attribute()
         {
             typeof(Individual).IsBrowsable().Should().BeTrue();
             nameProperty.IsBrowsable().Should().BeFalse();
-        };
+        }
 
-        It returns_true_for_a_property_not_marked_by_browsable_attribute = () =>
+
+        [Fact]
+        void It_returns_true_for_a_property_not_marked_by_browsable_attribute()
         {
             typeof(Customer).IsBrowsable().Should().BeTrue();
             var lastNameProperty = typeof(Individual).GetProperty("LastName");
             lastNameProperty.IsBrowsable().Should().BeTrue();
-        };
+        }
 
-        It raises_an_exception_for_null_source = () =>
+
+        [Fact]
+        void It_raises_an_exception_for_null_source()
         {
             ICustomAttributeProvider source = null;
-            var exception = Catch.Exception(() => source.IsBrowsable());
+            var exception = Record.Exception(() => source.IsBrowsable());
             exception.Should().BeOfType<ArgumentNullException>();
-        };
+        }
     }
 }

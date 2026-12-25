@@ -23,7 +23,7 @@ Use `--filter` with `FullyQualifiedName~`, which matches on substrings:
 dotnet test eloquent_extensions.sln --filter "FullyQualifiedName~ListExtensionsSpec"
 ```
 
-The value can also be a context (`ListExtensionsSpec+AddIf`) or a spec name (`adds_one_item_to_a_list`).
+The value can also be a context (`ListExtensionsSpec+AddIf`) or a spec name (`It_adds_one_item_to_a_list`).
 
 ## Architecture
 
@@ -49,10 +49,10 @@ Follow these conventions in new code. Some existing code does not.
 - Use file-scoped namespaces.
 - Put two blank lines between the namespace declaration and the first type, and one blank line between the usings and the namespace.
 - Global usings live in GlobalUsings.cs in each project. Don't add a using that implicit or global usings already cover.
-- Write specs with Machine.Specifications: an outer `[Subject(typeof(X))]` class named `XSpec`, a nested class per method, and `It snake_case_name = () => ...` fields. Capture exceptions with `Catch.Exception`. Assert with AwesomeAssertions: `Equal` for ordered collections, `BeOfType` for exact types. Put shared test types in `tests/EloquentExtensions.Tests/Mocks`.
+- Write specs with xUnit: an outer public class named `XSpec`, a nested `public` class per method, and `[Fact]` methods without an access modifier, named in snake_case with an `It_` prefix (`void It_snake_case_name()`). Test classes must be public. Capture exceptions with `Record.Exception`. Don't keep mutable static state: test classes run in parallel. Assert with AwesomeAssertions: `Equal` for ordered collections, `BeOfType` for exact types. Put shared test types in `tests/EloquentExtensions.Tests/Mocks`.
 - Name constant fields in UPPER_SNAKE_CASE and mark them private. Name local constants in camelCase.
 - Don't repeat literals or expressions: extract a named constant or a small helper when a value is used more than once or when a name explains it better. A literal used once stays inline. Never replace an existing named constant with a literal.
-- In specs, separate It fields and nested classes with two blank lines.
+- In specs, separate test methods and nested classes with two blank lines.
 - Extend an existing spec when the new assertion checks the same behavior; add a new spec for a new case.
 
 ## Rules

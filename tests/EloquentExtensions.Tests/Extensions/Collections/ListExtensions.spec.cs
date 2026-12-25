@@ -6,15 +6,16 @@ namespace EloquentExtensions.Tests;
 [Subject(typeof(ListExtensions))]
 public class ListExtensionsSpec
 {
-    private const string LIST_PARAM_NAME = "list";
     private const string ITEMS_PARAM_NAME = "items";
     private const IEnumerable<int> NULL_ITEMS = null;
+
 
     private static void ShouldBeNullArgumentError(Exception exception, string paramName)
     {
         exception.ShouldBeOfExactType<ArgumentNullException>();
         ((ArgumentNullException)exception).ParamName.ShouldEqual(paramName);
     }
+
 
     class AddRange_Enumerable
     {
@@ -68,7 +69,7 @@ public class ListExtensionsSpec
         {
             IList<int> list = null;
             var exception = Catch.Exception(() => list.AddRange(NULL_ITEMS));
-            ShouldBeNullArgumentError(exception, LIST_PARAM_NAME);
+            ShouldBeNullArgumentError(exception, "list");
         };
     }
 

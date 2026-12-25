@@ -13,13 +13,12 @@ public static class EnumExtensions
     }
 
 
-    public static string GetDisplayName(this Enum source) =>
-        source.GetFieldInfo()?.GetDisplayName();
+    public static string GetDisplayName(this Enum source) => source.GetFieldInfo()?.GetDisplayName();
 
 
     private static FieldInfo GetFieldInfo(this Enum source)
     {
-        Guard.NotNull(source, nameof(source));
+        ArgumentNullException.ThrowIfNull(source);
         var fields = EnumHelper.GetEnumFields(source.GetType());
         return fields.FirstOrDefault(field => Equals(field.GetValue(null), source));
     }

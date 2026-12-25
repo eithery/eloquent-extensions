@@ -8,7 +8,6 @@ Found by reading the code. The behavior items have not been reproduced with test
 - [x] `Merge` checks the array but not its elements: a null dictionary inside it throws `NullReferenceException`.
 - [ ] Null checks are uneven in `StringExtensions`: `UpperFirst` and `Capitalize` use `Guard`; `Words` and `Camelize` rely on `Regex` to throw, so the parameter name in the error is wrong.
 - [ ] `MemberInfo.GetDisplayName(null)` reports the parameter as `source`, not `memberInfo`, because the check happens further down.
-- [ ] `Guard` treats an empty custom message differently: `NotNull` replaces it with the default (`IsBlank`), `NotBlank` keeps it (`??`).
 - [ ] Culture handling is mixed: `IsEquivalentOf` compares with the invariant culture; `UpperFirst`, `Capitalize` and `Camelize` change case using the current culture.
 - [ ] Display names for undefined values differ: `Enum.GetDisplayName` returns null, the `MemberInfo` version always falls back to a name.
 - [ ] `Age` counts time of day: a birth date with a time later than the end date's time gives one year less on the birthday.
@@ -30,7 +29,6 @@ Found by reading the code. The behavior items have not been reproduced with test
 - [ ] `GetPropertyName` rejects expressions with a conversion around the property, such as `Expression<Func<object>> e = () => customer.Age` (`Extensions/Linq/ExpressionExtensions.cs`). It may be intended.
 - [ ] The `""` fallback is repeated in both `ToString` overloads (`Extensions/BaseTypes/DateTimeExtensions.cs`).
 - [ ] `EnumHelper.GetNames<Enum>()` compiles, because `where T : Enum` accepts `System.Enum` itself, then throws at runtime (`Helpers/EnumHelper.cs`).
-- [ ] `Guard.NotNull` has a redundant `else` after `throw` (`Helpers/Guard.cs`).
 - [ ] `inherit` is ignored for properties and events, because `GetCustomAttributes(Type, bool)` ignores it for `PropertyInfo` and `EventInfo` (`Extensions/Reflection/CustomAttributeProviderExtensions.cs`). Specs test `inherit` only on types.
 - [ ] `HasProperty` throws `AmbiguousMatchException` when a derived class hides a property with `new`, or with overloaded indexers (`Extensions/Reflection/TypeExtensions.cs`).
 - [ ] The `ActivationMode` mock has an unused `using System.ComponentModel;` (`tests/EloquentExtensions.Tests/Mocks/ActivationMode.cs`).

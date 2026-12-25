@@ -8,7 +8,7 @@ public static class TypeExtensions
 {
     public static bool HasProperty(this Type type, string propertyName, bool includeNonPublic = false)
     {
-        Guard.NotNull(type, nameof(type));
+        ArgumentNullException.ThrowIfNull(type);
         Guard.NotBlank(propertyName, nameof(propertyName));
 
         var bindingFlags = BindingFlags.Instance | BindingFlags.Public;
@@ -20,7 +20,8 @@ public static class TypeExtensions
 
     public static bool IsEnumerable(this Type type)
     {
-        Guard.NotNull(type, nameof(type));
+        ArgumentNullException.ThrowIfNull(type);
+
         if (type == typeof(string))
             return false;
         return typeof(IEnumerable<>).IsAssignableFrom(type) ||

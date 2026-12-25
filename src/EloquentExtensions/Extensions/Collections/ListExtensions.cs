@@ -10,8 +10,8 @@ public static class ListExtensions
 
     public static bool AddIf<T>(this IList<T> list, T value, Func<IList<T>, T, bool> condition)
     {
-        Guard.NotNull(list, nameof(list));
-        Guard.NotNull(condition, nameof(condition));
+        ArgumentNullException.ThrowIfNull(list);
+        ArgumentNullException.ThrowIfNull(condition);
 
         var toBeAdded = condition(list, value);
         if (toBeAdded)
@@ -20,19 +20,19 @@ public static class ListExtensions
     }
 
 
-    private static void DoAddRange<T>(this IList<T> source, IEnumerable<T> items)
+    private static void DoAddRange<T>(this IList<T> list, IEnumerable<T> items)
     {
-        Guard.NotNull(source, nameof(source));
-        Guard.NotNull(items, nameof(items));
+        ArgumentNullException.ThrowIfNull(list);
+        ArgumentNullException.ThrowIfNull(items);
 
-        if (source is List<T> list)
+        if (list is List<T> actualList)
         {
-            list.AddRange(items);
+            actualList.AddRange(items);
         }
         else
         {
             foreach (var item in items)
-                source.Add(item);
+                list.Add(item);
         }
     }
 }

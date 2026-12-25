@@ -32,14 +32,14 @@ public static class StringExtensions
 
     public static string UpperFirst(this string str)
     {
-        Guard.NotNull(str, nameof(str));
+        ArgumentNullException.ThrowIfNull(str);
         return str.Length > 0 ? str[..1].ToUpper() + str[1..] : str;
     }
 
 
     public static string Capitalize(this string str)
     {
-        Guard.NotNull(str, nameof(str));
+        ArgumentNullException.ThrowIfNull(str);
         return UpperFirst(str.ToLower());
     }
 
@@ -67,7 +67,8 @@ public static class StringExtensions
 
     private static string ToDelimitedCase(string str, char separator)
     {
-        Guard.NotNull(str, nameof(str));
+        ArgumentNullException.ThrowIfNull(str);
+
         var words = new List<string>();
         var word = new StringBuilder();
         char? previous = null;

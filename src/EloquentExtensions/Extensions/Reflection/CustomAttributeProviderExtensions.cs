@@ -11,7 +11,11 @@ public static class CustomAttributeProviderExtensions
 
 
     public static T GetAttribute<T>(this ICustomAttributeProvider source, bool inherit = false)
-        where T : Attribute => source.GetAttributes<T>(inherit).FirstOrDefault();
+        where T : Attribute
+    {
+        ArgumentNullException.ThrowIfNull(source);
+        return source.GetAttributes<T>(inherit).FirstOrDefault();
+    }
 
 
     public static IEnumerable<T> GetAttributes<T>(
@@ -30,7 +34,7 @@ public static class CustomAttributeProviderExtensions
 
     private static object[] GetCustomAttributes<T>(this ICustomAttributeProvider source, bool inherit)
     {
-        Guard.NotNull(source, nameof(source));
+        ArgumentNullException.ThrowIfNull(source);
         return source.GetCustomAttributes(typeof(T), inherit);
     }
 }

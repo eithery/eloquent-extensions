@@ -10,38 +10,6 @@ public class GuardSpec
 
     private static Exception exception;
 
-    class NotNull
-    {
-        It does_nothing_for_not_null_argument = () =>
-        {
-            exception = Catch.Exception(() => Guard.NotNull("valid string", "parameterName"));
-            exception.ShouldBeNull();
-            exception = Catch.Exception(() => Guard.NotNull<int?>(123, "parameterName"));
-            exception.ShouldBeNull();
-        };
-
-        It raises_an_exception_for_null_argument_value = () =>
-        {
-            exception = Catch.Exception(() => Guard.NotNull<string>(null, "parameterName"));
-            exception.ShouldBeOfExactType<ArgumentNullException>();
-            exception.Message.ShouldContain(VALUE_CANNOT_BE_NULL);
-            exception.Message.ShouldContain(PARAMETER_NAME);
-
-            exception = Catch.Exception(() => Guard.NotNull<int?>(null, "parameterName"));
-            exception.ShouldBeOfExactType<ArgumentNullException>();
-            exception.Message.ShouldContain(VALUE_CANNOT_BE_NULL);
-            exception.Message.ShouldContain(PARAMETER_NAME);
-        };
-
-        It uses_a_passed_exception_message = () =>
-        {
-            const string expectedMessage = "Something wrong happens";
-            exception = Catch.Exception(() => Guard.NotNull<string>(null, "parameterName", expectedMessage));
-            exception.Message.ShouldContain(expectedMessage);
-            exception.Message.ShouldContain(PARAMETER_NAME);
-        };
-    }
-
 
     class NotBlank
     {

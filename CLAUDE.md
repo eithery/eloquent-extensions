@@ -31,7 +31,7 @@ All library types live in the single flat `EloquentExtensions` namespace, regard
 
 The pieces build on each other:
 
-- `Guard` (`NotNull`, `NotBlank`) does argument validation across the library, and itself relies on `StringExtensions.IsBlank`.
+- `Guard.NotBlank` validates string arguments that must not be blank, and itself relies on `StringExtensions.IsBlank`.
 - `CustomAttributeProviderExtensions` is the base for attribute access on anything implementing `ICustomAttributeProvider`.
 - `MemberInfoExtensions.GetDisplayName` reads `[DisplayName]`, falling back to the member name. `EnumExtensions` and `EnumHelper` use it, so enum display names come from that attribute. Both enumerate members through `EnumHelper.GetEnumFields`.
 
@@ -44,7 +44,7 @@ Follow these conventions in new code. Some existing code does not.
 - Put two blank lines between members, except within groups of one-line expression-bodied members.
 - Write default parameter values with spaces around `=` (`bool inherit = false`).
 - Put a space after commas in generic type arguments and parameters (`<TKey, TValue>`).
-- Validate arguments with `Guard` and `nameof`.
+- Check arguments for null with `ArgumentNullException.ThrowIfNull`; use `Guard.NotBlank` for strings that must not be blank.
 - Don't write XML doc comments.
 - Use file-scoped namespaces.
 - Put two blank lines between the namespace declaration and the first type, and one blank line between the usings and the namespace.

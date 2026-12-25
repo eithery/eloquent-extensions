@@ -8,7 +8,8 @@ public static class ExpressionExtensions
 {
     public static string GetPropertyName<T>(this Expression<Func<T>> propertyExpression)
     {
-        Guard.NotNull(propertyExpression, nameof(propertyExpression));
+        ArgumentNullException.ThrowIfNull(propertyExpression);
+
         var memberExpression = propertyExpression.Body as MemberExpression;
         if (memberExpression == null)
             RaiseInvalidPropertyExpressionError();

@@ -16,31 +16,31 @@ public class GuardSpec
         It does_nothing_for_non_blank_string_value = () =>
         {
             exception = Catch.Exception(() => Guard.NotBlank("valid string", "parameterName"));
-            exception.ShouldBeNull();
+            exception.Should().BeNull();
         };
 
         It raises_an_exception_for_null_string_argument_value = () =>
         {
             exception = Catch.Exception(() => Guard.NotBlank(null, "parameterName"));
-            exception.ShouldBeOfExactType<ArgumentNullException>();
-            exception.Message.ShouldContain(VALUE_CANNOT_BE_NULL);
-            exception.Message.ShouldContain(PARAMETER_NAME);
+            exception.Should().BeOfType<ArgumentNullException>();
+            exception.Message.Should().Contain(VALUE_CANNOT_BE_NULL);
+            exception.Message.Should().Contain(PARAMETER_NAME);
         };
 
         It raises_an_exception_for_blank_string_argument_value = () =>
         {
             exception = Catch.Exception(() => Guard.NotBlank("\t  \r\n ", "parameterName"));
-            exception.ShouldBeOfExactType<ArgumentException>();
-            exception.Message.ShouldContain(VALUE_CANNOT_BE_BLANK);
-            exception.Message.ShouldContain(PARAMETER_NAME);
+            exception.Should().BeOfType<ArgumentException>();
+            exception.Message.Should().Contain(VALUE_CANNOT_BE_BLANK);
+            exception.Message.Should().Contain(PARAMETER_NAME);
         };
 
         It uses_a_passed_exception_message = () =>
         {
             const string expectedMessage = "Something wrong happens";
             exception = Catch.Exception(() => Guard.NotBlank("", "parameterName", expectedMessage));
-            exception.Message.ShouldContain(expectedMessage);
-            exception.Message.ShouldContain(PARAMETER_NAME);
+            exception.Message.Should().Contain(expectedMessage);
+            exception.Message.Should().Contain(PARAMETER_NAME);
         };
     }
 }

@@ -11,25 +11,25 @@ public class DateTimeExtensionsSpec
         Establish context = () => date = new DateTime(1953, 3, 24);
 
         It returns_a_date_string_representation = () =>
-            date.ToShortDateString().ShouldEqual(new DateTime(1953, 3, 24).ToShortDateString());
+            date.ToShortDateString().Should().Be(new DateTime(1953, 3, 24).ToShortDateString());
 
         It returns_an_empty_string_when_the_given_date_is_null = () =>
         {
             DateTime? nullDate = null;
-            nullDate.ToShortDateString().ShouldBeEmpty();
-            nullDate.ToShortDateString(invariantCulture: true).ShouldBeEmpty();
-            nullDate.ToShortDateString(invariantCulture: false).ShouldBeEmpty();
+            nullDate.ToShortDateString().Should().BeEmpty();
+            nullDate.ToShortDateString(invariantCulture: true).Should().BeEmpty();
+            nullDate.ToShortDateString(invariantCulture: false).Should().BeEmpty();
         };
 
         It supports_invariant_culture_for_date_string_representation = () =>
-            date.ToShortDateString(invariantCulture: true).ShouldEqual("03/24/1953");
+            date.ToShortDateString(invariantCulture: true).Should().Be("03/24/1953");
 
         It supports_current_culture_for_date_sting_representation = () =>
         {
             var thread = Thread.CurrentThread;
             var currentCulture = thread.CurrentCulture;
             thread.CurrentCulture = new CultureInfo("ru-RU");
-            date.ToShortDateString(invariantCulture: false).ShouldEqual(date.Value.ToString("d"));
+            date.ToShortDateString(invariantCulture: false).Should().Be(date.Value.ToString("d"));
             thread.CurrentCulture = currentCulture;
         };
     }
@@ -40,23 +40,23 @@ public class DateTimeExtensionsSpec
         It returns_age_in_years_between_the_current_and_given_dates = () =>
         {
             var from = DateTime.Today - TimeSpan.FromDays(365 * 10 + 2);
-            from.Age().ShouldEqual(10);
-            DateTime.Today.Age().ShouldEqual(0);
-            (DateTime.Today - TimeSpan.FromDays(366)).Age().ShouldEqual(1);
+            from.Age().Should().Be(10);
+            DateTime.Today.Age().Should().Be(0);
+            (DateTime.Today - TimeSpan.FromDays(366)).Age().Should().Be(1);
         };
 
         It calculates_age_in_years_between_two_dates = () =>
         {
-            new DateTime(1937, 4, 12).Age(new DateTime(1937, 4, 13)).ShouldEqual(0);
-            new DateTime(1937, 4, 12).Age(new DateTime(1938, 4, 12)).ShouldEqual(1);
-            new DateTime(1937, 4, 12).Age(new DateTime(1938, 4, 11)).ShouldEqual(0);
-            new DateTime(1937, 4, 12).Age(new DateTime(2019, 9, 9)).ShouldEqual(82);
+            new DateTime(1937, 4, 12).Age(new DateTime(1937, 4, 13)).Should().Be(0);
+            new DateTime(1937, 4, 12).Age(new DateTime(1938, 4, 12)).Should().Be(1);
+            new DateTime(1937, 4, 12).Age(new DateTime(1938, 4, 11)).Should().Be(0);
+            new DateTime(1937, 4, 12).Age(new DateTime(2019, 9, 9)).Should().Be(82);
         };
 
         It returns_zero_when_the_given_date_later_than_current_date = () =>
-            new DateTime(2050, 1, 12).Age().ShouldEqual(0);
+            new DateTime(2050, 1, 12).Age().Should().Be(0);
 
         It returns_zero_when_the_start_date_greater_than_the_end_date = () =>
-            new DateTime(2050, 1, 12).Age(new DateTime(2010, 1, 12)).ShouldEqual(0);
+            new DateTime(2050, 1, 12).Age(new DateTime(2010, 1, 12)).Should().Be(0);
     }
 }

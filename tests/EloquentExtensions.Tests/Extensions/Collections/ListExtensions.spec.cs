@@ -12,8 +12,8 @@ public class ListExtensionsSpec
 
     private static void ShouldBeNullArgumentError(Exception exception, string paramName)
     {
-        exception.ShouldBeOfExactType<ArgumentNullException>();
-        ((ArgumentNullException)exception).ParamName.ShouldEqual(paramName);
+        exception.Should().BeOfType<ArgumentNullException>();
+        ((ArgumentNullException)exception).ParamName.Should().Be(paramName);
     }
 
 
@@ -23,22 +23,22 @@ public class ListExtensionsSpec
         {
             IList<int> list = new List<int>();
             list.AddRange(new List<int> { 10, 20, 30, 40 });
-            list.ShouldContain(10, 20, 30, 40);
-            list.Count.ShouldEqual(4);
+            list.Should().Contain([10, 20, 30, 40]);
+            list.Count.Should().Be(4);
         };
 
         It raises_an_exception_for_null_list = () =>
         {
             IList<int> list = null;
             var exception = Catch.Exception(() => list.AddRange(new List<int>()));
-            exception.ShouldBeOfExactType<ArgumentNullException>();
+            exception.Should().BeOfType<ArgumentNullException>();
         };
 
         It should_not_add_items_from_empty_collection = () =>
         {
             IList<int> list = new List<int>();
             list.AddRange(new List<int>());
-            list.ShouldBeEmpty();
+            list.Should().BeEmpty();
         };
 
         It raises_an_exception_for_null_argument = () =>
@@ -53,7 +53,7 @@ public class ListExtensionsSpec
             var items = new[] { 10, 20 };
             IList<int> list = new Collection<int>();
             list.AddRange((IEnumerable<int>)items);
-            list.ShouldEqual(items);
+            list.Should().Equal(items);
         };
 
         It raises_an_exception_for_null_argument_on_a_collection = () =>
@@ -62,7 +62,7 @@ public class ListExtensionsSpec
             IList<int> list = new Collection<int> { item };
             var exception = Catch.Exception(() => list.AddRange(NULL_ITEMS));
             ShouldBeNullArgumentError(exception, ITEMS_PARAM_NAME);
-            list.ShouldContainOnly(item);
+            list.Should().Equal(item);
         };
 
         It reports_the_null_list_before_the_null_argument = () =>
@@ -80,16 +80,16 @@ public class ListExtensionsSpec
         {
             IList<int> list = new List<int>();
             list.AddRange(10, 20, 30, 40);
-            list.ShouldContain(10, 20, 30, 40);
-            list.Count.ShouldEqual(4);
+            list.Should().Contain([10, 20, 30, 40]);
+            list.Count.Should().Be(4);
         };
 
         It adds_one_item_to_a_list = () =>
         {
             IList<int> list = new List<int>();
             list.AddRange(10);
-            list.ShouldContain(10);
-            list.Count.ShouldEqual(1);
+            list.Should().Contain(10);
+            list.Count.Should().Be(1);
         };
 
         It adds_null_items_to_a_list = () =>
@@ -97,15 +97,15 @@ public class ListExtensionsSpec
             IList<string> list = new List<string>();
             list.AddRange(null, null, null);
             foreach (var item in list)
-                item.ShouldBeNull();
-            list.Count.ShouldEqual(3);
+                item.Should().BeNull();
+            list.Count.Should().Be(3);
         };
 
         It raises_an_exception_for_null_list = () =>
         {
             IList<int> list = null;
             var exception = Catch.Exception(() => list.AddRange(1, 2, 3, 4));
-            exception.ShouldBeOfExactType<ArgumentNullException>();
+            exception.Should().BeOfType<ArgumentNullException>();
         };
 
         It should_raise_an_exception_for_null_argument = () =>
@@ -134,7 +134,7 @@ public class ListExtensionsSpec
         {
             IList<int> list = [];
             list.AddRange();
-            list.ShouldBeEmpty();
+            list.Should().BeEmpty();
         };
     }
 
@@ -145,44 +145,44 @@ public class ListExtensionsSpec
         {
             var intList = new List<int> { 1, 2, 3, 4 };
             var added = intList.AddIf(5, (list, el) => !list.Contains(el));
-            added.ShouldBeTrue();
-            intList.ShouldContain(5);
-            intList.Count.ShouldEqual(5);
+            added.Should().BeTrue();
+            intList.Should().Contain(5);
+            intList.Count.Should().Be(5);
 
             var strList = new List<string> { "one", "two" };
             added = strList.AddIf("three", (list, el) => list.Count < 3);
-            added.ShouldBeTrue();
-            strList.ShouldContain("three");
-            strList.Count.ShouldEqual(3);
+            added.Should().BeTrue();
+            strList.Should().Contain("three");
+            strList.Count.Should().Be(3);
         };
 
         It does_not_add_an_element_when_predicate_is_false = () =>
         {
             var intList = new List<int> { 1, 2, 3, 4 };
             var added = intList.AddIf(2, (list, el) => !list.Contains(el));
-            added.ShouldBeFalse();
-            intList.ShouldContain(2);
-            intList.Count.ShouldEqual(4);
+            added.Should().BeFalse();
+            intList.Should().Contain(2);
+            intList.Count.Should().Be(4);
 
             var strList = new List<string> { "one", "two" };
             added = strList.AddIf("three", (list, el) => list.Count < 2);
-            added.ShouldBeFalse();
-            strList.ShouldNotContain("three");
-            strList.Count.ShouldEqual(2);
+            added.Should().BeFalse();
+            strList.Should().NotContain("three");
+            strList.Count.Should().Be(2);
         };
 
         It raises_en_exception_for_null_list = () =>
         {
             List<int> list = null;
             var exception = Catch.Exception(() => list.AddIf(2, (l, el) => true));
-            exception.ShouldBeOfExactType<ArgumentNullException>();
+            exception.Should().BeOfType<ArgumentNullException>();
         };
 
         It raises_an_exception_for_null_predicate = () =>
         {
             var list = new List<int> { 1, 2, 3 };
             var exception = Catch.Exception(() => list.AddIf(5, null));
-            exception.ShouldBeOfExactType<ArgumentNullException>();
+            exception.Should().BeOfType<ArgumentNullException>();
         };
     }
 }

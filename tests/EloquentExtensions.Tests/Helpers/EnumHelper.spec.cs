@@ -8,18 +8,18 @@ public class EnumHelperSpec
     {
         It returns_names_for_all_enum_members = () =>
         {
-            EnumHelper.GetNames(typeof(Seasons)).ShouldEqual([
+            EnumHelper.GetNames(typeof(Seasons)).Should().Equal([
                 "Winter",
                 "Spring",
                 "Summer",
                 "Fall"
             ]);
-            EnumHelper.GetNames(typeof(DayOfWeek)).ShouldEqual(Enum.GetNames(typeof(DayOfWeek)));
+            EnumHelper.GetNames(typeof(DayOfWeek)).Should().Equal(Enum.GetNames(typeof(DayOfWeek)));
         };
 
         It uses_display_name_attribute_to_get_names = () =>
         {
-            EnumHelper.GetNames(typeof(ActivationMode)).ShouldEqual([
+            EnumHelper.GetNames(typeof(ActivationMode)).Should().Equal([
                 "Undefined",
                 "Singleton mode",
                 "Single call mode",
@@ -33,13 +33,13 @@ public class EnumHelperSpec
         {
             Type enumType = null;
             var exception = Catch.Exception(() => EnumHelper.GetNames(enumType));
-            exception.ShouldBeOfExactType<ArgumentNullException>();
+            exception.Should().BeOfType<ArgumentNullException>();
         };
 
         It raises_an_exception_for_when_the_type_is_not_a_enum = () =>
         {
             var exception = Catch.Exception(() => EnumHelper.GetNames(typeof(Customer)));
-            exception.ShouldBeOfExactType<NotSupportedException>();
+            exception.Should().BeOfType<NotSupportedException>();
         };
     }
 
@@ -48,18 +48,18 @@ public class EnumHelperSpec
     {
         It returns_names_for_all_enum_members = () =>
         {
-            EnumHelper.GetNames<Seasons>().ShouldEqual([
+            EnumHelper.GetNames<Seasons>().Should().Equal([
                 "Winter",
                 "Spring",
                 "Summer",
                 "Fall"
             ]);
-            EnumHelper.GetNames<DayOfWeek>().ShouldEqual(Enum.GetNames(typeof(DayOfWeek)));
+            EnumHelper.GetNames<DayOfWeek>().Should().Equal(Enum.GetNames(typeof(DayOfWeek)));
         };
 
         It uses_display_name_attribute_to_get_names = () =>
         {
-            EnumHelper.GetNames<ActivationMode>().ShouldEqual([
+            EnumHelper.GetNames<ActivationMode>().Should().Equal([
                 "Undefined",
                 "Singleton mode",
                 "Single call mode",

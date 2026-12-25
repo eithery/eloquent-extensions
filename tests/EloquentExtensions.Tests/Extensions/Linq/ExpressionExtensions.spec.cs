@@ -17,26 +17,26 @@ public class ExpressionExtensionsSpec
             Expression<Func<Address>> addressProperty = () => customer.Address;
             Expression<Func<ActivationMode>> activationModeProperty = () => customer.ActivationMode;
 
-            personalManagerProperty.GetPropertyName().ShouldEqual("PersonalManager");
-            ageProperty.GetPropertyName().ShouldEqual("Age");
-            isFinraMemberProperty.GetPropertyName().ShouldEqual("IsFinraMember");
-            addressProperty.GetPropertyName().ShouldEqual("Address");
-            activationModeProperty.GetPropertyName().ShouldEqual("ActivationMode");
+            personalManagerProperty.GetPropertyName().Should().Be("PersonalManager");
+            ageProperty.GetPropertyName().Should().Be("Age");
+            isFinraMemberProperty.GetPropertyName().Should().Be("IsFinraMember");
+            addressProperty.GetPropertyName().Should().Be("Address");
+            activationModeProperty.GetPropertyName().Should().Be("ActivationMode");
         };
 
         It raises_an_exception_for_null_expression = () =>
         {
             Expression<Func<string>> nullExpression = null;
             var exception = Catch.Exception(() => nullExpression.GetPropertyName());
-            exception.ShouldBeOfExactType<ArgumentNullException>();
+            exception.Should().BeOfType<ArgumentNullException>();
         };
 
         It raises_an_exception_for_not_member_access_expressions = () =>
         {
             Expression<Func<string>> notMemberExpression = () => "Some string";
             var exception = Catch.Exception(() => notMemberExpression.GetPropertyName());
-            exception.ShouldBeOfExactType<ArgumentException>();
-            exception.ShouldContainErrorMessage("The expression is not a property access expression");
+            exception.Should().BeOfType<ArgumentException>();
+            exception.Message.Should().Contain("The expression is not a property access expression");
         };
 
 
@@ -44,16 +44,16 @@ public class ExpressionExtensionsSpec
         {
             Expression<Func<string>> fieldExpression = () => new Customer().name;
             var exception = Catch.Exception(() => fieldExpression.GetPropertyName());
-            exception.ShouldBeOfExactType<ArgumentException>();
-            exception.ShouldContainErrorMessage("The expression is not a property access expression");
+            exception.Should().BeOfType<ArgumentException>();
+            exception.Message.Should().Contain("The expression is not a property access expression");
         };
 
         It raises_an_error_for_static_property_expressions = () =>
         {
             Expression<Func<int>> staticPropertyExpression = () => Customer.TotalCount;
             var exception = Catch.Exception(() => staticPropertyExpression.GetPropertyName());
-            exception.ShouldBeOfExactType<ArgumentException>();
-            exception.ShouldContainErrorMessage("The property expression should not be static");
+            exception.Should().BeOfType<ArgumentException>();
+            exception.Message.Should().Contain("The property expression should not be static");
         };
     }
 }

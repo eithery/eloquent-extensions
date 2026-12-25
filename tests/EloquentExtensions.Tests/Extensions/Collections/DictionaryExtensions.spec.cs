@@ -14,9 +14,9 @@ public class DictionaryExtensionsSpec
                 { "four", "value4" }
             });
 
-            result.Count.ShouldEqual(4);
-            result["one"].ShouldEqual("value1");
-            result["four"].ShouldEqual("value4");
+            result.Count.Should().Be(4);
+            result["one"].Should().Be("value1");
+            result["four"].Should().Be("value4");
         };
 
 
@@ -28,9 +28,9 @@ public class DictionaryExtensionsSpec
                 { "two", "2" }
             });
 
-            result.Count.ShouldEqual(2);
-            result["one"].ShouldEqual("1");
-            result["two"].ShouldEqual("2");
+            result.Count.Should().Be(2);
+            result["one"].Should().Be("1");
+            result["two"].Should().Be("2");
         };
 
 
@@ -49,10 +49,10 @@ public class DictionaryExtensionsSpec
                 }
             );
 
-            result.Count.ShouldEqual(5);
-            result["one"].ShouldEqual("value1");
-            result["two"].ShouldEqual("2");
-            result["five"].ShouldEqual("5");
+            result.Count.Should().Be(5);
+            result["one"].Should().Be("value1");
+            result["two"].Should().Be("2");
+            result["five"].Should().Be("5");
         };
 
 
@@ -65,9 +65,9 @@ public class DictionaryExtensionsSpec
                 { "two", "2" }
             });
 
-            result.ShouldBeTheSameAs(dict);
-            result["one"].ShouldEqual("1");
-            dict["one"].ShouldEqual("1");
+            result.Should().BeSameAs(dict);
+            result["one"].Should().Be("1");
+            dict["one"].Should().Be("1");
         };
 
 
@@ -75,14 +75,14 @@ public class DictionaryExtensionsSpec
         {
             IDictionary<string, string> dict = null;
             var exception = Catch.Exception(() => dict.Merge(OriginalDict));
-            exception.ShouldBeOfExactType<ArgumentNullException>();
+            exception.Should().BeOfType<ArgumentNullException>();
         };
 
 
         It raises_an_exception_for_null_argument = () =>
         {
             var exception = Catch.Exception(() => OriginalDict.Merge(null));
-            exception.ShouldBeOfExactType<ArgumentNullException>();
+            exception.Should().BeOfType<ArgumentNullException>();
         };
 
 
@@ -91,16 +91,16 @@ public class DictionaryExtensionsSpec
             var dict = OriginalDict;
             var overrides = new Dictionary<string, string> { { "one", "1" } };
             var exception = Catch.Exception(() => dict.Merge(overrides, null));
-            exception.ShouldBeOfExactType<ArgumentNullException>();
-            dict.ShouldEqual(OriginalDict);
+            exception.Should().BeOfType<ArgumentNullException>();
+            dict.Should().Equal(OriginalDict, (actual, expected) => actual.Equals(expected));
         };
 
 
         It do_nothing_when_no_arguments_specified = () =>
         {
             var result = OriginalDict.Merge();
-            result.Count.ShouldEqual(2);
-            result["one"].ShouldEqual("value1");
+            result.Count.Should().Be(2);
+            result["one"].Should().Be("value1");
         };
 
 

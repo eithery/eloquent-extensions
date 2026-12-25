@@ -10,41 +10,41 @@ public class TypeExtensionsSpec
     {
         It returns_true_for_existing_property = () =>
         {
-            typeof(Customer).HasProperty("Name").ShouldBeTrue();
-            typeof(Individual).HasProperty("LastName").ShouldBeTrue();
-            typeof(Individual).HasProperty("Name").ShouldBeTrue();
-            typeof(string).HasProperty("Length").ShouldBeTrue();
+            typeof(Customer).HasProperty("Name").Should().BeTrue();
+            typeof(Individual).HasProperty("LastName").Should().BeTrue();
+            typeof(Individual).HasProperty("Name").Should().BeTrue();
+            typeof(string).HasProperty("Length").Should().BeTrue();
         };
 
         It returns_false_for_a_missing_property = () =>
         {
-            typeof(Customer).HasProperty("Missing").ShouldBeFalse();
-            typeof(Individual).HasProperty("InternalName").ShouldBeFalse();
-            typeof(string).HasProperty("Id").ShouldBeFalse();
+            typeof(Customer).HasProperty("Missing").Should().BeFalse();
+            typeof(Individual).HasProperty("InternalName").Should().BeFalse();
+            typeof(string).HasProperty("Id").Should().BeFalse();
         };
 
         It includes_non_public_properties_to_search = () =>
         {
-            typeof(Customer).HasProperty("InternalName", includeNonPublic: true).ShouldBeTrue();
-            typeof(Customer).HasProperty("InternalName", includeNonPublic: false).ShouldBeFalse();
-            typeof(Customer).HasProperty("PrivateName", includeNonPublic: true).ShouldBeTrue();
+            typeof(Customer).HasProperty("InternalName", includeNonPublic: true).Should().BeTrue();
+            typeof(Customer).HasProperty("InternalName", includeNonPublic: false).Should().BeFalse();
+            typeof(Customer).HasProperty("PrivateName", includeNonPublic: true).Should().BeTrue();
         };
 
         It raises_an_exception_for_blank_property_name = () =>
         {
             var exception = Catch.Exception(() => typeof(Customer).HasProperty(null));
-            exception.ShouldBeOfExactType<ArgumentNullException>();
+            exception.Should().BeOfType<ArgumentNullException>();
             exception = Catch.Exception(() => typeof(Customer).HasProperty(""));
-            exception.ShouldBeOfExactType<ArgumentException>();
+            exception.Should().BeOfType<ArgumentException>();
             exception = Catch.Exception(() => typeof(Customer).HasProperty(" \t \r\n "));
-            exception.ShouldBeOfExactType<ArgumentException>();
+            exception.Should().BeOfType<ArgumentException>();
         };
 
         It raises_an_exception_for_null_type = () =>
         {
             Type type = null;
             var exception = Catch.Exception(() => type.HasProperty("Name"));
-            exception.ShouldBeOfExactType<ArgumentNullException>();
+            exception.Should().BeOfType<ArgumentNullException>();
         };
     }
 
@@ -53,25 +53,25 @@ public class TypeExtensionsSpec
     {
         It returns_true_for_enumerable_types_and_collections = () =>
         {
-            typeof(List<Customer>).IsEnumerable().ShouldBeTrue();
-            typeof(ArrayList).IsEnumerable().ShouldBeTrue();
-            typeof(IList).IsEnumerable().ShouldBeTrue();
-            typeof(ICollection).IsEnumerable().ShouldBeTrue();
-            typeof(ICollection<>).IsEnumerable().ShouldBeTrue();
-            typeof(string[]).IsEnumerable().ShouldBeTrue();
+            typeof(List<Customer>).IsEnumerable().Should().BeTrue();
+            typeof(ArrayList).IsEnumerable().Should().BeTrue();
+            typeof(IList).IsEnumerable().Should().BeTrue();
+            typeof(ICollection).IsEnumerable().Should().BeTrue();
+            typeof(ICollection<>).IsEnumerable().Should().BeTrue();
+            typeof(string[]).IsEnumerable().Should().BeTrue();
         };
 
         It returns_false_for_non_enumerable_types = () =>
         {
-            typeof(Customer).IsEnumerable().ShouldBeFalse();
-            typeof(string).IsEnumerable().ShouldBeFalse();
+            typeof(Customer).IsEnumerable().Should().BeFalse();
+            typeof(string).IsEnumerable().Should().BeFalse();
         };
 
         It raises_an_exception_for_null_type = () =>
         {
             Type type = null;
             var exception = Catch.Exception(() => type.IsEnumerable());
-            exception.ShouldBeOfExactType<ArgumentNullException>();
+            exception.Should().BeOfType<ArgumentNullException>();
         };
     }
 }

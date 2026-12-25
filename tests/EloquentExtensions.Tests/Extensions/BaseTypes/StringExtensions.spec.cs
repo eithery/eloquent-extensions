@@ -32,7 +32,7 @@ public class StringExtensionsSpec
     public class IsBlank
     {
         [Fact]
-        void It_should_be_true_for_blank_string()
+        public void It_should_be_true_for_blank_string()
         {
             "".IsBlank().Should().BeTrue();
             "   ".IsBlank().Should().BeTrue();
@@ -41,7 +41,7 @@ public class StringExtensionsSpec
 
 
         [Fact]
-        void It_should_be_false_for_non_blank_string()
+        public void It_should_be_false_for_non_blank_string()
         {
             "Some string".IsBlank().Should().BeFalse();
             ".".IsBlank().Should().BeFalse();
@@ -49,7 +49,7 @@ public class StringExtensionsSpec
 
 
         [Fact]
-        void It_should_be_true_for_null_string()
+        public void It_should_be_true_for_null_string()
         {
             string str = null;
             str.IsBlank().Should().BeTrue();
@@ -60,7 +60,7 @@ public class StringExtensionsSpec
     public class IsNotBlank
     {
         [Fact]
-        void It_should_be_true_for_non_blank_string()
+        public void It_should_be_true_for_non_blank_string()
         {
             "Some string".IsNotBlank().Should().BeTrue();
             ".".IsNotBlank().Should().BeTrue();
@@ -68,7 +68,7 @@ public class StringExtensionsSpec
 
 
         [Fact]
-        void It_should_be_false_for_blank_string()
+        public void It_should_be_false_for_blank_string()
         {
             "".IsNotBlank().Should().BeFalse();
             "   ".IsNotBlank().Should().BeFalse();
@@ -77,7 +77,7 @@ public class StringExtensionsSpec
 
 
         [Fact]
-        void It_should_be_false_for_null_string()
+        public void It_should_be_false_for_null_string()
         {
             string str = null;
             str.IsNotBlank().Should().BeFalse();
@@ -88,7 +88,7 @@ public class StringExtensionsSpec
     public class IsEmpty
     {
         [Fact]
-        void It_should_be_true_for_empty_string()
+        public void It_should_be_true_for_empty_string()
         {
             "".IsEmpty().Should().BeTrue();
             string.Empty.IsEmpty().Should().BeTrue();
@@ -96,7 +96,7 @@ public class StringExtensionsSpec
 
 
         [Fact]
-        void It_should_be_false_for_non_empty_string()
+        public void It_should_be_false_for_non_empty_string()
         {
             "Some string".IsEmpty().Should().BeFalse();
             " ".IsEmpty().Should().BeFalse();
@@ -105,7 +105,7 @@ public class StringExtensionsSpec
 
 
         [Fact]
-        void It_should_be_true_for_null_string()
+        public void It_should_be_true_for_null_string()
         {
             string str = null;
             str.IsEmpty().Should().BeTrue();
@@ -116,7 +116,7 @@ public class StringExtensionsSpec
     public class IsNotEmpty
     {
         [Fact]
-        void It_should_be_true_for_non_empty_string()
+        public void It_should_be_true_for_non_empty_string()
         {
             "Some string".IsNotEmpty().Should().BeTrue();
             " ".IsNotEmpty().Should().BeTrue();
@@ -125,7 +125,7 @@ public class StringExtensionsSpec
 
 
         [Fact]
-        void It_should_be_false_for_empty_string()
+        public void It_should_be_false_for_empty_string()
         {
             "".IsNotEmpty().Should().BeFalse();
             string.Empty.IsNotEmpty().Should().BeFalse();
@@ -133,7 +133,7 @@ public class StringExtensionsSpec
 
 
         [Fact]
-        void It_should_be_false_for_null_string()
+        public void It_should_be_false_for_null_string()
         {
             string str = null;
             str.IsNotEmpty().Should().BeFalse();
@@ -148,7 +148,7 @@ public class StringExtensionsSpec
             public class And_trimmed
             {
                 [Fact]
-                void It_considered_to_be_equivalent()
+                public void It_considered_to_be_equivalent()
                 {
                     "some string".IsEquivalentOf("some string", ignoreCase: false).Should().BeTrue();
                     "some string".IsEquivalentOf("\r\n some string \t ", ignoreCase: false).Should().BeTrue();
@@ -157,7 +157,7 @@ public class StringExtensionsSpec
 
 
                 [Fact]
-                void It_considered_to_not_be_equivalent()
+                public void It_considered_to_not_be_equivalent()
                 {
                     "some string".IsEquivalentOf("Some string", ignoreCase: false).Should().BeFalse();
                     "abba".IsEquivalentOf("ABBA", ignoreCase: false).Should().BeFalse();
@@ -170,12 +170,12 @@ public class StringExtensionsSpec
             public class And_not_trimmed
             {
                 [Fact]
-                void It_considered_to_be_equivalent() =>
+                public void It_considered_to_be_equivalent() =>
                     "some string".IsEquivalentOf("some string", ignoreCase: false, trim: false).Should().BeTrue();
 
 
                 [Fact]
-                void It_considered_to_not_be_equivalent()
+                public void It_considered_to_not_be_equivalent()
                 {
                     "some string".IsEquivalentOf("\r\n some string \t ", ignoreCase: false, trim: false).Should().BeFalse();
                     "  a   ".IsEquivalentOf("a", ignoreCase: false, trim: false).Should().BeFalse();
@@ -192,7 +192,7 @@ public class StringExtensionsSpec
             public class And_trimmed
             {
                 [Fact]
-                void It_considered_to_be_equivalent()
+                public void It_considered_to_be_equivalent()
                 {
                     "some string".IsEquivalentOf("some string").Should().BeTrue();
                     "some string".IsEquivalentOf("\r\n some string \t ").Should().BeTrue();
@@ -204,14 +204,14 @@ public class StringExtensionsSpec
 
 
                 [Fact]
-                void It_considered_to_not_be_equivalent() => "one".IsEquivalentOf("one.").Should().BeFalse();
+                public void It_considered_to_not_be_equivalent() => "one".IsEquivalentOf("one.").Should().BeFalse();
             }
 
 
             public class And_not_trimmed
             {
                 [Fact]
-                void It_considered_to_be_equivalent()
+                public void It_considered_to_be_equivalent()
                 {
                     "some string".IsEquivalentOf("some string", trim: false).Should().BeTrue();
                     "abba".IsEquivalentOf("ABBA", trim: false).Should().BeTrue();
@@ -219,7 +219,7 @@ public class StringExtensionsSpec
 
 
                 [Fact]
-                void It_considered_to_not_be_equivalent()
+                public void It_considered_to_not_be_equivalent()
                 {
                     "some string".IsEquivalentOf("\r\n some string \t ", trim: false).Should().BeFalse();
                     "  a   ".IsEquivalentOf("a", trim: false).Should().BeFalse();
@@ -233,7 +233,7 @@ public class StringExtensionsSpec
         public class For_blank_and_null_strings
         {
             [Fact]
-            void It_considered_to_be_equivalent()
+            public void It_considered_to_be_equivalent()
             {
                 "".IsEquivalentOf("").Should().BeTrue();
                 "".IsEquivalentOf(null).Should().BeTrue();
@@ -250,7 +250,7 @@ public class StringExtensionsSpec
 
 
             [Fact]
-            void It_considered_to_not_be_equivalent()
+            public void It_considered_to_not_be_equivalent()
             {
                 "  \r\n".IsEquivalentOf("", trim: false).Should().BeFalse();
                 "".IsEquivalentOf(" \r\n ", trim: false).Should().BeFalse();
@@ -264,7 +264,7 @@ public class StringExtensionsSpec
     public class Words
     {
         [Fact]
-        void It_splits_a_string_to_words()
+        public void It_splits_a_string_to_words()
         {
             const string str = "'Oh , you can't help that,'\r\n said the Cat: 'we're all mad here. I'm mad.";
             string[] words = ["Oh", "you", "can't", "help", "that", "said", "the", "Cat", "we're",
@@ -276,7 +276,7 @@ public class StringExtensionsSpec
 
 
         [Fact]
-        void It_splits_strings_with_dashes()
+        public void It_splits_strings_with_dashes()
         {
             "two-word phrase".Words().Should().Equal(["two-word", "phrase"]);
             "two - word phrase".Words().Should().Equal(["two", "word", "phrase"]);
@@ -285,7 +285,7 @@ public class StringExtensionsSpec
 
 
         [Fact]
-        void It_splits_string_with_underscores()
+        public void It_splits_string_with_underscores()
         {
             "my_name_is_Gwen".Words().Should().Equal(["my_name_is_Gwen"]);
             "my_name _is _ Gwen".Words().Should().Equal(["my_name", "_is", "_", "Gwen"]);
@@ -293,12 +293,12 @@ public class StringExtensionsSpec
 
 
         [Fact]
-        void It_splits_strings_with_double_quotes() =>
+        public void It_splits_strings_with_double_quotes() =>
             "\"Quoted\" \"str\"ing\"".Words().Should().Equal(["Quoted", "str\"ing"]);
 
 
         [Fact]
-        void It_accepts_a_custom_regexp_pattern()
+        public void It_accepts_a_custom_regexp_pattern()
         {
             "... --- ...".Words(@"[.\-]+").Should().Equal(["...", "---", "..."]);
             "ASA123fjjf456oJJJKD789".Words(@"\d+").Should().Equal(["123", "456", "789"]);
@@ -306,11 +306,11 @@ public class StringExtensionsSpec
 
 
         [Fact]
-        void It_returns_an_empty_collection_for_a_string_without_words() => ",: \r\n -, .".Words().Should().BeEmpty();
+        public void It_returns_an_empty_collection_for_a_string_without_words() => ",: \r\n -, .".Words().Should().BeEmpty();
 
 
         [Fact]
-        void It_returns_an_empty_collection_for_a_blank_string()
+        public void It_returns_an_empty_collection_for_a_blank_string()
         {
             "".Words().Should().BeEmpty();
             "   ".Words().Should().BeEmpty();
@@ -319,7 +319,7 @@ public class StringExtensionsSpec
 
 
         [Fact]
-        void It_raises_an_exception_for_null_string()
+        public void It_raises_an_exception_for_null_string()
         {
             string str = null;
             var exception = Record.Exception(() => str.Words());
@@ -328,7 +328,7 @@ public class StringExtensionsSpec
 
 
         [Fact]
-        void It_raises_an_exception_for_null_regexp_pattern()
+        public void It_raises_an_exception_for_null_regexp_pattern()
         {
             var exception = Record.Exception(() => "some string".Words(pattern: null));
             exception.Should().BeOfType<ArgumentNullException>();
@@ -339,7 +339,7 @@ public class StringExtensionsSpec
     public class UpperFirst
     {
         [Fact]
-        void It_converts_the_first_character_to_upper_case()
+        public void It_converts_the_first_character_to_upper_case()
         {
             "gwen".UpperFirst().Should().Be("Gwen");
             "GWEN".UpperFirst().Should().Be("GWEN");
@@ -350,7 +350,7 @@ public class StringExtensionsSpec
 
 
         [Fact]
-        void It_converts_one_character_strings_to_uppercase()
+        public void It_converts_one_character_strings_to_uppercase()
         {
             "a".UpperFirst().Should().Be("A");
             ".".UpperFirst().Should().Be(".");
@@ -358,7 +358,7 @@ public class StringExtensionsSpec
 
 
         [Fact]
-        void It_skips_an_empty_string()
+        public void It_skips_an_empty_string()
         {
             "".UpperFirst().Should().Be("");
             "   ".UpperFirst().Should().Be("   ");
@@ -366,7 +366,7 @@ public class StringExtensionsSpec
 
 
         [Fact]
-        void It_raises_an_exception_for_null_string()
+        public void It_raises_an_exception_for_null_string()
         {
             string str = null;
             var exception = Record.Exception(str.UpperFirst);
@@ -378,7 +378,7 @@ public class StringExtensionsSpec
     public class Capitalize
     {
         [Fact]
-        void It_converts_the_first_character_to_uppercase_and_remained_to_lowercase()
+        public void It_converts_the_first_character_to_uppercase_and_remained_to_lowercase()
         {
             "GWEN".Capitalize().Should().Be("Gwen");
             "gweN".Capitalize().Should().Be("Gwen");
@@ -390,7 +390,7 @@ public class StringExtensionsSpec
 
 
         [Fact]
-        void It_converts_one_character_strings_to_uppercase()
+        public void It_converts_one_character_strings_to_uppercase()
         {
             "a".Capitalize().Should().Be("A");
             ".".Capitalize().Should().Be(".");
@@ -398,7 +398,7 @@ public class StringExtensionsSpec
 
 
         [Fact]
-        void It_skips_an_empty_string()
+        public void It_skips_an_empty_string()
         {
             "".Capitalize().Should().Be("");
             "   ".Capitalize().Should().Be("   ");
@@ -406,7 +406,7 @@ public class StringExtensionsSpec
 
 
         [Fact]
-        void It_raises_an_exception_for_null_string()
+        public void It_raises_an_exception_for_null_string()
         {
             string str = null;
             var exception = Record.Exception(str.Capitalize);
@@ -418,7 +418,7 @@ public class StringExtensionsSpec
     public class Camelize
     {
         [Fact]
-        void It_converts_strings_to_camel_case()
+        public void It_converts_strings_to_camel_case()
         {
             "Foo Bar".Camelize().Should().Be("fooBar");
             "--foo--bar--".Camelize().Should().Be("fooBar");
@@ -438,7 +438,7 @@ public class StringExtensionsSpec
 
 
         [Fact]
-        void It_skips_an_empty_string()
+        public void It_skips_an_empty_string()
         {
             "".Camelize().Should().Be("");
             "   ".Camelize().Should().Be("");
@@ -446,7 +446,7 @@ public class StringExtensionsSpec
 
 
         [Fact]
-        void It_raises_an_exception_for_null_string()
+        public void It_raises_an_exception_for_null_string()
         {
             string str = null;
             var exception = Record.Exception(str.Camelize);
@@ -458,7 +458,7 @@ public class StringExtensionsSpec
     public class Kebabize
     {
         [Fact]
-        void It_splits_words_at_separators()
+        public void It_splits_words_at_separators()
         {
             "Foo Bar".Kebabize().Should().Be("foo-bar");
             "foo bar".Kebabize().Should().Be("foo-bar");
@@ -477,7 +477,7 @@ public class StringExtensionsSpec
 
 
         [Fact]
-        void It_splits_words_at_case_boundaries()
+        public void It_splits_words_at_case_boundaries()
         {
             "fooBar".Kebabize().Should().Be("foo-bar");
             "FooBar".Kebabize().Should().Be("foo-bar");
@@ -491,7 +491,7 @@ public class StringExtensionsSpec
 
 
         [Fact]
-        void It_joins_digits_with_surrounding_letters()
+        public void It_joins_digits_with_surrounding_letters()
         {
             "version2".Kebabize().Should().Be("version2");
             "foo2bar".Kebabize().Should().Be("foo2bar");
@@ -504,7 +504,7 @@ public class StringExtensionsSpec
 
 
         [Fact]
-        void It_removes_apostrophes()
+        public void It_removes_apostrophes()
         {
             "can't stop".Kebabize().Should().Be("cant-stop");
             "can\u2019t stop".Kebabize().Should().Be("cant-stop");
@@ -520,7 +520,7 @@ public class StringExtensionsSpec
 
 
         [Fact]
-        void It_handles_unicode_letters_digits_and_marks()
+        public void It_handles_unicode_letters_digits_and_marks()
         {
             "café au lait".Kebabize().Should().Be("café-au-lait");
             "ÉcoleNormale".Kebabize().Should().Be("école-normale");
@@ -536,7 +536,7 @@ public class StringExtensionsSpec
 
 
         [Fact]
-        void It_returns_an_empty_string_for_a_string_without_words()
+        public void It_returns_an_empty_string_for_a_string_without_words()
         {
             "".Kebabize().Should().Be("");
             "   ".Kebabize().Should().Be("");
@@ -547,12 +547,12 @@ public class StringExtensionsSpec
 
 
         [Fact]
-        void It_does_not_depend_on_the_current_culture() =>
+        public void It_does_not_depend_on_the_current_culture() =>
             InCulture(TURKISH_CULTURE, () => "TITLE".Kebabize().Should().Be("title"));
 
 
         [Fact]
-        void It_raises_an_exception_for_null_string()
+        public void It_raises_an_exception_for_null_string()
         {
             string str = null;
             var exception = Record.Exception(str.Kebabize);
@@ -564,7 +564,7 @@ public class StringExtensionsSpec
     public class Snakeize
     {
         [Fact]
-        void It_splits_words_at_separators()
+        public void It_splits_words_at_separators()
         {
             "Foo Bar".Snakeize().Should().Be("foo_bar");
             "foo bar".Snakeize().Should().Be("foo_bar");
@@ -583,7 +583,7 @@ public class StringExtensionsSpec
 
 
         [Fact]
-        void It_splits_words_at_case_boundaries()
+        public void It_splits_words_at_case_boundaries()
         {
             "fooBar".Snakeize().Should().Be("foo_bar");
             "FooBar".Snakeize().Should().Be("foo_bar");
@@ -597,7 +597,7 @@ public class StringExtensionsSpec
 
 
         [Fact]
-        void It_joins_digits_with_surrounding_letters()
+        public void It_joins_digits_with_surrounding_letters()
         {
             "version2".Snakeize().Should().Be("version2");
             "foo2bar".Snakeize().Should().Be("foo2bar");
@@ -610,7 +610,7 @@ public class StringExtensionsSpec
 
 
         [Fact]
-        void It_removes_apostrophes()
+        public void It_removes_apostrophes()
         {
             "can't stop".Snakeize().Should().Be("cant_stop");
             "can\u2019t stop".Snakeize().Should().Be("cant_stop");
@@ -626,7 +626,7 @@ public class StringExtensionsSpec
 
 
         [Fact]
-        void It_handles_unicode_letters_digits_and_marks()
+        public void It_handles_unicode_letters_digits_and_marks()
         {
             "café au lait".Snakeize().Should().Be("café_au_lait");
             "ÉcoleNormale".Snakeize().Should().Be("école_normale");
@@ -642,7 +642,7 @@ public class StringExtensionsSpec
 
 
         [Fact]
-        void It_returns_an_empty_string_for_a_string_without_words()
+        public void It_returns_an_empty_string_for_a_string_without_words()
         {
             "".Snakeize().Should().Be("");
             "   ".Snakeize().Should().Be("");
@@ -653,12 +653,12 @@ public class StringExtensionsSpec
 
 
         [Fact]
-        void It_does_not_depend_on_the_current_culture() =>
+        public void It_does_not_depend_on_the_current_culture() =>
             InCulture(TURKISH_CULTURE, () => "TITLE".Snakeize().Should().Be("title"));
 
 
         [Fact]
-        void It_raises_an_exception_for_null_string()
+        public void It_raises_an_exception_for_null_string()
         {
             string str = null;
             var exception = Record.Exception(str.Snakeize);

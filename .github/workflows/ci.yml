@@ -29,4 +29,4 @@ jobs:
         run: dotnet build eloquent_extensions.sln
 
       - name: Test
-        run: dotnet test eloquent_extensions.sln
+        run: dotnet test --solution eloquent_extensions.sln

@@ -8,7 +8,7 @@ public class PropertyInfoExtensionsSpec
     public class IsStatic
     {
         [Fact]
-        void It_returns_true_for_static_properties()
+        public void It_returns_true_for_static_properties()
         {
             GetProperty<Customer>("TotalCount").IsStatic().Should().BeTrue();
             GetProperty<Thread>("CurrentThread").IsStatic().Should().BeTrue();
@@ -16,7 +16,7 @@ public class PropertyInfoExtensionsSpec
 
 
         [Fact]
-        void It_returns_false_for_instance_properties()
+        public void It_returns_false_for_instance_properties()
         {
             GetProperty<Customer>("Name").IsStatic().Should().BeFalse();
             GetProperty<string>("Length").IsStatic().Should().BeFalse();
@@ -24,7 +24,7 @@ public class PropertyInfoExtensionsSpec
 
 
         [Fact]
-        void It_supports_non_public_properties()
+        public void It_supports_non_public_properties()
         {
             GetProperty<Customer>("PrivateStaticProperty").IsStatic().Should().BeTrue();
             GetProperty<Customer>("InternalName").IsStatic().Should().BeFalse();
@@ -32,12 +32,12 @@ public class PropertyInfoExtensionsSpec
 
 
         [Fact]
-        void It_supports_properties_with_setter_only() =>
+        public void It_supports_properties_with_setter_only() =>
             GetProperty<Customer>("SetterOnlyProperty").IsStatic().Should().BeTrue();
 
 
         [Fact]
-        void It_raises_an_error_for_null_property_info()
+        public void It_raises_an_error_for_null_property_info()
         {
             PropertyInfo propertyInfo = null;
             var exception = Record.Exception(() => propertyInfo.IsStatic());

@@ -8,7 +8,7 @@ public class ExpressionExtensionsSpec
     public class GetPropertyName
     {
         [Fact]
-        void It_gets_a_property_name_from_an_expression()
+        public void It_gets_a_property_name_from_an_expression()
         {
             var customer = new Customer();
             Expression<Func<string>> personalManagerProperty = () => customer.PersonalManager;
@@ -26,7 +26,7 @@ public class ExpressionExtensionsSpec
 
 
         [Fact]
-        void It_raises_an_exception_for_null_expression()
+        public void It_raises_an_exception_for_null_expression()
         {
             Expression<Func<string>> nullExpression = null;
             var exception = Record.Exception(() => nullExpression.GetPropertyName());
@@ -35,7 +35,7 @@ public class ExpressionExtensionsSpec
 
 
         [Fact]
-        void It_raises_an_exception_for_not_member_access_expressions()
+        public void It_raises_an_exception_for_not_member_access_expressions()
         {
             Expression<Func<string>> notMemberExpression = () => "Some string";
             var exception = Record.Exception(() => notMemberExpression.GetPropertyName());
@@ -45,7 +45,7 @@ public class ExpressionExtensionsSpec
 
 
         [Fact]
-        void It_raises_an_exception_for_field_access_expressions()
+        public void It_raises_an_exception_for_field_access_expressions()
         {
             Expression<Func<string>> fieldExpression = () => new Customer().name;
             var exception = Record.Exception(() => fieldExpression.GetPropertyName());
@@ -55,7 +55,7 @@ public class ExpressionExtensionsSpec
 
 
         [Fact]
-        void It_raises_an_error_for_static_property_expressions()
+        public void It_raises_an_error_for_static_property_expressions()
         {
             Expression<Func<int>> staticPropertyExpression = () => Customer.TotalCount;
             var exception = Record.Exception(() => staticPropertyExpression.GetPropertyName());

@@ -19,7 +19,7 @@ public class ListExtensionsSpec
     public class AddRange_Enumerable
     {
         [Fact]
-        void It_adds_a_collection_to_a_list()
+        public void It_adds_a_collection_to_a_list()
         {
             IList<int> list = new List<int>();
             list.AddRange(new List<int> { 10, 20, 30, 40 });
@@ -29,7 +29,7 @@ public class ListExtensionsSpec
 
 
         [Fact]
-        void It_raises_an_exception_for_null_list()
+        public void It_raises_an_exception_for_null_list()
         {
             IList<int> list = null;
             var exception = Record.Exception(() => list.AddRange(new List<int>()));
@@ -38,7 +38,7 @@ public class ListExtensionsSpec
 
 
         [Fact]
-        void It_should_not_add_items_from_empty_collection()
+        public void It_should_not_add_items_from_empty_collection()
         {
             IList<int> list = new List<int>();
             list.AddRange(new List<int>());
@@ -47,7 +47,7 @@ public class ListExtensionsSpec
 
 
         [Fact]
-        void It_raises_an_exception_for_null_argument()
+        public void It_raises_an_exception_for_null_argument()
         {
             IList<int> list = [];
             var exception = Record.Exception(() => list.AddRange(NULL_ITEMS));
@@ -56,7 +56,7 @@ public class ListExtensionsSpec
 
 
         [Fact]
-        void It_adds_a_collection_to_a_collection()
+        public void It_adds_a_collection_to_a_collection()
         {
             var items = new[] { 10, 20 };
             IList<int> list = new Collection<int>();
@@ -66,7 +66,7 @@ public class ListExtensionsSpec
 
 
         [Fact]
-        void It_raises_an_exception_for_null_argument_on_a_collection()
+        public void It_raises_an_exception_for_null_argument_on_a_collection()
         {
             const int item = 10;
             IList<int> list = new Collection<int> { item };
@@ -77,7 +77,7 @@ public class ListExtensionsSpec
 
 
         [Fact]
-        void It_reports_the_null_list_before_the_null_argument()
+        public void It_reports_the_null_list_before_the_null_argument()
         {
             IList<int> list = null;
             var exception = Record.Exception(() => list.AddRange(NULL_ITEMS));
@@ -89,7 +89,7 @@ public class ListExtensionsSpec
     public class AddRange_Params
     {
         [Fact]
-        void It_adds_items_to_a_list()
+        public void It_adds_items_to_a_list()
         {
             IList<int> list = new List<int>();
             list.AddRange(10, 20, 30, 40);
@@ -99,7 +99,7 @@ public class ListExtensionsSpec
 
 
         [Fact]
-        void It_adds_one_item_to_a_list()
+        public void It_adds_one_item_to_a_list()
         {
             IList<int> list = new List<int>();
             list.AddRange(10);
@@ -109,7 +109,7 @@ public class ListExtensionsSpec
 
 
         [Fact]
-        void It_adds_null_items_to_a_list()
+        public void It_adds_null_items_to_a_list()
         {
             IList<string> list = new List<string>();
             list.AddRange(null, null, null);
@@ -120,7 +120,7 @@ public class ListExtensionsSpec
 
 
         [Fact]
-        void It_raises_an_exception_for_null_list()
+        public void It_raises_an_exception_for_null_list()
         {
             IList<int> list = null;
             var exception = Record.Exception(() => list.AddRange(1, 2, 3, 4));
@@ -129,7 +129,7 @@ public class ListExtensionsSpec
 
 
         [Fact]
-        void It_should_raise_an_exception_for_null_argument()
+        public void It_should_raise_an_exception_for_null_argument()
         {
             IList<int> list = [];
             var exception = Record.Exception(() => list.AddRange(null));
@@ -142,7 +142,7 @@ public class ListExtensionsSpec
 
 
         [Fact]
-        void It_raises_an_exception_for_null_argument_on_a_collection()
+        public void It_raises_an_exception_for_null_argument_on_a_collection()
         {
             IList<int> list = new Collection<int>();
             var exception = Record.Exception(() => list.AddRange(null));
@@ -155,7 +155,7 @@ public class ListExtensionsSpec
 
 
         [Fact]
-        void It_does_nothing_calling_without_arguments()
+        public void It_does_nothing_calling_without_arguments()
         {
             IList<int> list = [];
             list.AddRange();
@@ -167,7 +167,7 @@ public class ListExtensionsSpec
     public class AddIf
     {
         [Fact]
-        void It_adds_an_element_to_the_list_when_predicate_is_true()
+        public void It_adds_an_element_to_the_list_when_predicate_is_true()
         {
             var intList = new List<int> { 1, 2, 3, 4 };
             var added = intList.AddIf(5, (list, el) => !list.Contains(el));
@@ -184,7 +184,7 @@ public class ListExtensionsSpec
 
 
         [Fact]
-        void It_does_not_add_an_element_when_predicate_is_false()
+        public void It_does_not_add_an_element_when_predicate_is_false()
         {
             var intList = new List<int> { 1, 2, 3, 4 };
             var added = intList.AddIf(2, (list, el) => !list.Contains(el));
@@ -201,7 +201,7 @@ public class ListExtensionsSpec
 
 
         [Fact]
-        void It_raises_en_exception_for_null_list()
+        public void It_raises_en_exception_for_null_list()
         {
             List<int> list = null;
             var exception = Record.Exception(() => list.AddIf(2, (l, el) => true));
@@ -210,7 +210,7 @@ public class ListExtensionsSpec
 
 
         [Fact]
-        void It_raises_an_exception_for_null_predicate()
+        public void It_raises_an_exception_for_null_predicate()
         {
             var list = new List<int> { 1, 2, 3 };
             var exception = Record.Exception(() => list.AddIf(5, null));

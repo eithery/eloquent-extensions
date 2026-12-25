@@ -11,7 +11,7 @@ public class GuardSpec
     public class NotBlank
     {
         [Fact]
-        void It_does_nothing_for_non_blank_string_value()
+        public void It_does_nothing_for_non_blank_string_value()
         {
             var exception = Record.Exception(() => Guard.NotBlank("valid string", "parameterName"));
             exception.Should().BeNull();
@@ -19,7 +19,7 @@ public class GuardSpec
 
 
         [Fact]
-        void It_raises_an_exception_for_null_string_argument_value()
+        public void It_raises_an_exception_for_null_string_argument_value()
         {
             var exception = Record.Exception(() => Guard.NotBlank(null, "parameterName"));
             exception.Should().BeOfType<ArgumentNullException>();
@@ -29,7 +29,7 @@ public class GuardSpec
 
 
         [Fact]
-        void It_raises_an_exception_for_blank_string_argument_value()
+        public void It_raises_an_exception_for_blank_string_argument_value()
         {
             var exception = Record.Exception(() => Guard.NotBlank("\t  \r\n ", "parameterName"));
             exception.Should().BeOfType<ArgumentException>();
@@ -39,7 +39,7 @@ public class GuardSpec
 
 
         [Fact]
-        void It_uses_a_passed_exception_message()
+        public void It_uses_a_passed_exception_message()
         {
             const string expectedMessage = "Something wrong happens";
             var exception = Record.Exception(() => Guard.NotBlank("", "parameterName", expectedMessage));

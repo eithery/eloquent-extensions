@@ -8,22 +8,26 @@ Run from the repository root.
 
 ```sh
 dotnet build eloquent_extensions.sln
-dotnet test eloquent_extensions.sln
+dotnet test --solution eloquent_extensions.sln
 ```
+
+`dotnet test` runs on Microsoft Testing Platform (set in `global.json`).
 
 CI (GitHub Actions, `.github/workflows/ci.yml`) runs the two commands above with the .NET 11 SDK on Linux and Windows, on pushes and pull requests to master. There is no configured linter.
 
-A Claude Code Stop hook (`.claude/hooks/specs-gate.sh`) runs the specs automatically when `.cs` or `.csproj` files have changed; it needs `bash`, so it does not work on Windows without Git Bash.
+A Claude Code Stop hook (`.claude/hooks/specs-gate.sh`) runs the specs automatically when `.cs` or `.csproj` files or `global.json` have changed; it needs `bash`, so it does not work on Windows without Git Bash.
 
 ### Running a subset of tests
 
-Use `--filter` with `FullyQualifiedName~`, which matches on substrings:
+Filter by class or by test method. Names are matched in full, so start with `*`:
 
 ```sh
-dotnet test eloquent_extensions.sln --filter "FullyQualifiedName~ListExtensionsSpec"
+dotnet test --solution eloquent_extensions.sln --filter-class "*ListExtensionsSpec*"
+dotnet test --solution eloquent_extensions.sln --filter-class "*ListExtensionsSpec+AddIf"
+dotnet test --solution eloquent_extensions.sln --filter-method "*It_adds_one_item_to_a_list"
 ```
 
-The value can also be a context (`ListExtensionsSpec+AddIf`) or a spec name (`It_adds_one_item_to_a_list`).
+A filter that matches nothing fails with exit code 8.
 
 ## Architecture
 
@@ -49,7 +53,7 @@ Follow these conventions in new code. Some existing code does not.
 - Use file-scoped namespaces.
 - Put two blank lines between the namespace declaration and the first type, and one blank line between the usings and the namespace.
 - Global usings live in GlobalUsings.cs in each project. Don't add a using that implicit or global usings already cover.
-- Write specs with xUnit: an outer public class named `XSpec`, a nested `public` class per method, and `[Fact]` methods without an access modifier, named in snake_case with an `It_` prefix (`void It_snake_case_name()`). Test classes must be public. Capture exceptions with `Record.Exception`. Don't keep mutable static state: test classes run in parallel. Assert with AwesomeAssertions: `Equal` for ordered collections, `BeOfType` for exact types. Put shared test types in `tests/EloquentExtensions.Tests/Mocks`.
+- Write specs with xUnit: an outer public class named `XSpec`, a nested `public` class per method, and `[Fact]` methods named in snake_case with an `It_` prefix (`public void It_snake_case_name()`). Capture exceptions with `Record.Exception`. Don't keep mutable static state: test classes run in parallel. Assert with AwesomeAssertions: `Equal` for ordered collections, `BeOfType` for exact types. Put shared test types in `tests/EloquentExtensions.Tests/Mocks`.
 - Name constant fields in UPPER_SNAKE_CASE and mark them private. Name local constants in camelCase.
 - Don't repeat literals or expressions: extract a named constant or a small helper when a value is used more than once or when a name explains it better. A literal used once stays inline. Never replace an existing named constant with a literal.
 - In specs, separate test methods and nested classes with two blank lines.

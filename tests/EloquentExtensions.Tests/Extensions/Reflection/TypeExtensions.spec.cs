@@ -8,7 +8,7 @@ public class TypeExtensionsSpec
     public class HasProperty
     {
         [Fact]
-        void It_returns_true_for_existing_property()
+        public void It_returns_true_for_existing_property()
         {
             typeof(Customer).HasProperty("Name").Should().BeTrue();
             typeof(Individual).HasProperty("LastName").Should().BeTrue();
@@ -18,7 +18,7 @@ public class TypeExtensionsSpec
 
 
         [Fact]
-        void It_returns_false_for_a_missing_property()
+        public void It_returns_false_for_a_missing_property()
         {
             typeof(Customer).HasProperty("Missing").Should().BeFalse();
             typeof(Individual).HasProperty("InternalName").Should().BeFalse();
@@ -27,7 +27,7 @@ public class TypeExtensionsSpec
 
 
         [Fact]
-        void It_includes_non_public_properties_to_search()
+        public void It_includes_non_public_properties_to_search()
         {
             typeof(Customer).HasProperty("InternalName", includeNonPublic: true).Should().BeTrue();
             typeof(Customer).HasProperty("InternalName", includeNonPublic: false).Should().BeFalse();
@@ -36,7 +36,7 @@ public class TypeExtensionsSpec
 
 
         [Fact]
-        void It_raises_an_exception_for_blank_property_name()
+        public void It_raises_an_exception_for_blank_property_name()
         {
             var exception = Record.Exception(() => typeof(Customer).HasProperty(null));
             exception.Should().BeOfType<ArgumentNullException>();
@@ -48,7 +48,7 @@ public class TypeExtensionsSpec
 
 
         [Fact]
-        void It_raises_an_exception_for_null_type()
+        public void It_raises_an_exception_for_null_type()
         {
             Type type = null;
             var exception = Record.Exception(() => type.HasProperty("Name"));
@@ -60,7 +60,7 @@ public class TypeExtensionsSpec
     public class IsEnumerable
     {
         [Fact]
-        void It_returns_true_for_enumerable_types_and_collections()
+        public void It_returns_true_for_enumerable_types_and_collections()
         {
             typeof(List<Customer>).IsEnumerable().Should().BeTrue();
             typeof(ArrayList).IsEnumerable().Should().BeTrue();
@@ -72,7 +72,7 @@ public class TypeExtensionsSpec
 
 
         [Fact]
-        void It_returns_false_for_non_enumerable_types()
+        public void It_returns_false_for_non_enumerable_types()
         {
             typeof(Customer).IsEnumerable().Should().BeFalse();
             typeof(string).IsEnumerable().Should().BeFalse();
@@ -80,7 +80,7 @@ public class TypeExtensionsSpec
 
 
         [Fact]
-        void It_raises_an_exception_for_null_type()
+        public void It_raises_an_exception_for_null_type()
         {
             Type type = null;
             var exception = Record.Exception(() => type.IsEnumerable());

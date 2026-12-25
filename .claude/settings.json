@@ -20,11 +20,9 @@
       "Bash(dotnet restore:*)",
       "Bash(dotnet build:*)",
       "Bash(dotnet test:*)",
-      "Bash(dotnet vstest:*)",
       "PowerShell(dotnet restore:*)",
       "PowerShell(dotnet build:*)",
-      "PowerShell(dotnet test:*)",
-      "PowerShell(dotnet vstest:*)"
+      "PowerShell(dotnet test:*)"
     ],
     "ask": [
       "Edit(/.travis.yml)"

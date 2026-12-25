@@ -6,7 +6,7 @@ public class DictionaryExtensionsSpec
     public class Merge
     {
         [Fact]
-        void It_adds_values_missing_in_the_original_dictionary()
+        public void It_adds_values_missing_in_the_original_dictionary()
         {
             var result = OriginalDict.Merge(new Dictionary<string, string>
             {
@@ -21,7 +21,7 @@ public class DictionaryExtensionsSpec
 
 
         [Fact]
-        void It_overrides_values_existing_in_the_original_dictionary()
+        public void It_overrides_values_existing_in_the_original_dictionary()
         {
             var result = OriginalDict.Merge(new Dictionary<string, string>
             {
@@ -36,7 +36,7 @@ public class DictionaryExtensionsSpec
 
 
         [Fact]
-        void It_can_merge_multiple_dictionaries()
+        public void It_can_merge_multiple_dictionaries()
         {
             var result = OriginalDict.Merge(
                 new Dictionary<string, string>
@@ -59,7 +59,7 @@ public class DictionaryExtensionsSpec
 
 
         [Fact]
-        void It_returns_the_original_dictionary_with_all_merged_values()
+        public void It_returns_the_original_dictionary_with_all_merged_values()
         {
             var dict = new Dictionary<string, string>();
             var result = dict.Merge(new Dictionary<string, string>
@@ -75,7 +75,7 @@ public class DictionaryExtensionsSpec
 
 
         [Fact]
-        void It_raises_an_exception_for_null_dictionary()
+        public void It_raises_an_exception_for_null_dictionary()
         {
             IDictionary<string, string> dict = null;
             var exception = Record.Exception(() => dict.Merge(OriginalDict));
@@ -84,7 +84,7 @@ public class DictionaryExtensionsSpec
 
 
         [Fact]
-        void It_raises_an_exception_for_null_argument()
+        public void It_raises_an_exception_for_null_argument()
         {
             var exception = Record.Exception(() => OriginalDict.Merge(null));
             exception.Should().BeOfType<ArgumentNullException>();
@@ -92,7 +92,7 @@ public class DictionaryExtensionsSpec
 
 
         [Fact]
-        void It_raises_an_exception_for_null_dictionary_to_merge()
+        public void It_raises_an_exception_for_null_dictionary_to_merge()
         {
             var dict = OriginalDict;
             var overrides = new Dictionary<string, string> { { "one", "1" } };
@@ -103,7 +103,7 @@ public class DictionaryExtensionsSpec
 
 
         [Fact]
-        void It_do_nothing_when_no_arguments_specified()
+        public void It_do_nothing_when_no_arguments_specified()
         {
             var result = OriginalDict.Merge();
             result.Count.Should().Be(2);

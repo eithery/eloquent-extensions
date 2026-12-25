@@ -26,6 +26,9 @@ Found by reading the code.
 - [ ] `EnumHelper.GetNames<Enum>()` compiles, because `where T : Enum` accepts `System.Enum` itself, then throws `NotSupportedException` at runtime (`EnumHelper.cs:18`).
 - [ ] `inherit` is ignored for properties and events, because `ICustomAttributeProvider.GetCustomAttributes(Type, bool)` ignores it for `PropertyInfo` and `EventInfo` (`CustomAttributeProviderExtensions.cs:38`). Tests cover `inherit` only on types.
 - [ ] `HasProperty` throws `AmbiguousMatchException` for overloaded indexers, or when a derived class hides a property with `new` and a different type (`TypeExtensions.cs:17`).
+- [ ] `HasProperty` misses private properties of a base class and properties of base interfaces, so `typeof(IList).HasProperty("Count")` is false (`TypeExtensions.cs:17`). It may be intended.
+- [ ] `GetAttribute` checks `source` for null, then calls `GetAttributes`, which makes the same check (`CustomAttributeProviderExtensions.cs:16,37`).
+- [ ] `Guard.NotBlank` ignores `exceptionMessage` for null values, so `NotBlank(null, "x", "custom")` throws with the default message (`Guard.cs:8`). No test covers this, so the intent is unclear.
 
 ## Documentation
 
@@ -42,15 +45,15 @@ Found by reading the code.
 - [ ] `UpperFirst`, `Capitalize` and `Camelize` have no Turkish-culture tests like `Kebabize` and `Snakeize` do (`StringExtensions.test.cs`).
 - [ ] The `Kebabize` and `Snakeize` test classes repeat the same inputs; a shared helper could take the separator (`StringExtensions.test.cs:458-667`).
 - [ ] `10, 20, 30, 40` is written in both the call and the assertion in two tests (`ListExtensions.test.cs:25-26,95-96`). Another test there already uses a local `items`.
-- [ ] Typo in a test name: `It_raises_en_exception_for_null_list` (`ListExtensions.test.cs:204`).
+- [ ] The `AddRange` and `AddIf` tests check membership and count instead of the exact contents with `Equal`, so items added in the wrong order would pass (`ListExtensions.test.cs:26-27,96-97,106-107,175-176,181-182,192-193,198-199`). `Contain(2)` on line 192 always holds, because the list starts with 2.
+- [ ] Typos and grammar in tests: `It_raises_en_exception_for_null_list` (`ListExtensions.test.cs:204`), `date_sting` (`DateTimeExtensions.test.cs:35`), `remained_to_lowercase` and the input `apon` (`StringExtensions.test.cs:381,429`), `It_do_nothing_when_no_arguments_specified` (`DictionaryExtensions.test.cs:106`), `for_when_the_type_is_not_a_enum` (`EnumHelper.test.cs:45`).
 - [ ] The message `"The expression is not a property access expression"` is repeated instead of being a constant (`ExpressionExtensions.test.cs:43,53`).
 - [ ] The `ArgumentException` tests never check `ParamName` (`ExpressionExtensions.test.cs:42,52,62`).
 - [ ] `"yes"` and `"no"` each appear 3 times and `"undefined"` 4 times, with no constants (`BooleanExtensions.test.cs`).
 - [ ] `BeEmpty()` paired with `Be("")` asserts the same thing twice (`BooleanExtensions.test.cs:41-42,51-52`).
 - [ ] `DateTime` values are repeated: 1953-03-24 twice, 1937-04-12 four times, 2050-01-12 twice (`DateTimeExtensions.test.cs`).
-- [ ] Typo in a test name: `It_supports_current_culture_for_date_sting_representation` (`DateTimeExtensions.test.cs:35`).
 - [ ] An `Age` test expects `new DateTime(2050, 1, 12).Age()` to be 0, which fails from 12 January 2051 (`DateTimeExtensions.test.cs:70`).
-- [ ] `NotBeEmpty()` is implied by the `Count()` check after it (`EnumExtensions.test.cs:15,25`, `CustomAttributeProviderExtensions.test.cs:106,120`).
+- [ ] Redundant assertions: `NotBeEmpty()` is implied by the `Count()` or `First()` after it (`EnumExtensions.test.cs:15,25`, `CustomAttributeProviderExtensions.test.cs:106,111,120`), `Count()` by `Equal` (`EnumExtensions.test.cs:26`), and `NotBeNull()` by `BeOfType` (`CustomAttributeProviderExtensions.test.cs:58,72`). `string.Empty` repeats the `""` case (`StringExtensions.test.cs:94,131`), and `dict["one"]` repeats the check on `result`, which is the same instance (`DictionaryExtensions.test.cs:73`).
 - [ ] The local constants `(DayOfWeek)224` and `(ActivationMode)(-123)` are each declared twice (`EnumExtensions.test.cs:46-47,89-90`).
 - [ ] The expected name arrays are each written out twice (`EnumHelper.test.cs:11-16,24-31,58-63,71-78`).
 - [ ] `PARAMETER_NAME` is defined, but the literal `"parameterName"` is passed 4 times instead (`Guard.test.cs:16,24,34,45`).

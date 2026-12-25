@@ -39,6 +39,8 @@ dotnet_diagnostic.IDE0004.severity = error
 
 # IDE0005: Remove unnecessary import
 dotnet_diagnostic.IDE0005.severity = error
+# IDE0005 needs GenerateDocumentationFile on build; unused usings are checked with dotnet format instead
+dotnet_diagnostic.EnableGenerateDocumentationFile.severity = none
 
 # IDE0007: Use var instead of explicit type
 # IDE0008: Use explicit type instead of var

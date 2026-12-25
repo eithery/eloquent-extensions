@@ -31,7 +31,7 @@ A filter that matches nothing fails with exit code 8.
 
 ## Architecture
 
-All library types live in the single flat `EloquentExtensions` namespace, regardless of folder (`src/EloquentExtensions/Extensions/{BaseTypes,Collections,Linq,Reflection}`, `src/EloquentExtensions/Helpers`). Specs mirror that layout in `tests/EloquentExtensions.Tests` under the `EloquentExtensions.Tests` namespace: `src/EloquentExtensions/X/Y.cs` is covered by `tests/EloquentExtensions.Tests/X/Y.spec.cs`.
+All library types live in the single flat `EloquentExtensions` namespace, regardless of folder (`src/EloquentExtensions/Extensions/{BaseTypes,Collections,Linq,Reflection}`, `src/EloquentExtensions/Helpers`). Specs mirror that layout in `tests/EloquentExtensions.Tests` under the `EloquentExtensions.Tests` namespace: `src/EloquentExtensions/X/Y.cs` is covered by `tests/EloquentExtensions.Tests/X/Y.test.cs`.
 
 The pieces build on each other:
 

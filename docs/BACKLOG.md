@@ -43,36 +43,36 @@ Found by reading the code. The behavior items have not been reproduced with test
 
 ## Tests
 
-- [ ] The `Age` spec treats 3652 days as 10 years (`tests/EloquentExtensions.Tests/Extensions/BaseTypes/DateTimeExtensions.spec.cs`). The failure is **periodic, not one-off**: it fails whenever the 10-year window holds three leap days, which is about two years out of every four. Next: 29 February 2028 to 28 February 2030, then again from 29 February 2032.
+- [ ] The `Age` spec treats 3652 days as 10 years (`tests/EloquentExtensions.Tests/Extensions/BaseTypes/DateTimeExtensions.test.cs`). The failure is **periodic, not one-off**: it fails whenever the 10-year window holds three leap days, which is about two years out of every four. Next: 29 February 2028 to 28 February 2030, then again from 29 February 2032.
 - [x] Three specs use `[Subject(nameof(...))]`; the rest use `typeof`.
-- [x] `Guard.spec.cs` shares a static `exception` field; other specs use locals.
-- [ ] `CustomAttributeProviderExtensions.spec.cs` has an unused `NameProperty` helper, and a `GetAttribute` case that calls `HasAttribute`.
+- [x] `Guard.test.cs` shares a static `exception` field; other specs use locals.
+- [ ] `CustomAttributeProviderExtensions.test.cs` has an unused `NameProperty` helper, and a `GetAttribute` case that calls `HasAttribute`.
 - [ ] The culture test doesn't restore the culture if its assertion fails.
 - [x] The `Customer` mock declares a member named `field`. In C# 14 that word means the property's own backing field inside accessors, so retargeting would change what the mock does.
-- [x] Blank lines around `raises_an_exception_for_null_dictionary_to_merge` in `DictionaryExtensions.spec.cs` don't follow the spec spacing rule in CLAUDE.md (two blank lines between It fields).
-- [ ] Null-argument specs for `Words`, `UpperFirst`, `Capitalize` and `Camelize` check only the exception type, not `ParamName`, although `ShouldBeNullArgumentError` exists (`StringExtensions.spec.cs`). The `Camelize` one passes despite the wrong parameter name.
-- [ ] `UpperFirst`, `Capitalize` and `Camelize` have no Turkish-culture specs like `Kebabize` and `Snakeize` do (`StringExtensions.spec.cs`).
-- [ ] The `Kebabize` and `Snakeize` contexts repeat the same inputs; a shared helper could take the separator (`StringExtensions.spec.cs`).
-- [ ] `10, 20, 30, 40` is written in both the call and the assertion in two specs (`ListExtensions.spec.cs`). Another spec there already uses a local `items`.
-- [ ] Typo in a spec name: `raises_en_exception_for_null_list` (`ListExtensions.spec.cs`).
-- [ ] The message `"The expression is not a property access expression"` is repeated instead of being a constant (`ExpressionExtensions.spec.cs`).
-- [ ] The `ArgumentException` specs never check `ParamName` (`ExpressionExtensions.spec.cs`).
-- [ ] `"yes"`, `"no"` and `"undefined"` each appear 3 times with no constants (`BooleanExtensions.spec.cs`).
-- [ ] `ShouldBeEmpty()` followed by `ShouldEqual("")` asserts the same thing twice (`BooleanExtensions.spec.cs`).
-- [ ] `DateTime` literals are repeated: 1953-03-24 twice, 1937-04-12 four times, 2050-01-12 twice (`DateTimeExtensions.spec.cs`).
-- [ ] Typo in a spec name: `date_sting_representation` (`DateTimeExtensions.spec.cs`).
-- [ ] An `Age` spec expects `new DateTime(2050, 1, 12).Age()` to be 0, which fails from 12 January 2051 (`DateTimeExtensions.spec.cs`).
-- [ ] `ShouldNotBeEmpty()` is implied by the `Count()` check after it (`EnumExtensions.spec.cs`).
-- [ ] The local consts `(DayOfWeek)224` and `(ActivationMode)(-123)` are each declared twice, in lowercase (`EnumExtensions.spec.cs`).
-- [ ] The expected name arrays are each written out twice (`EnumHelper.spec.cs`).
-- [ ] `PARAMETER_NAME` is defined, but the literal `"parameterName"` is passed 9 times instead (`Guard.spec.cs`).
-- [ ] The local const `expectedMessage` is declared twice with the same value, in lowercase (`Guard.spec.cs`).
-- [ ] The `uses_a_passed_exception_message` specs don't check the exception type (`Guard.spec.cs`).
-- [ ] A spec expects attributes in a fixed order, which reflection doesn't guarantee (`CustomAttributeProviderExtensions.spec.cs`).
-- [ ] `typeof(Individual).IsBrowsable().ShouldBeTrue()` would pass even if the attribute were ignored, since the default is `true` (`CustomAttributeProviderExtensions.spec.cs`).
-- [ ] The null-argument spec doesn't check `ParamName`, so the wrong name `source` goes unnoticed (`MemberInfoExtensions.spec.cs`).
-- [ ] No spec covers `HasProperty`'s `Trim()`, and no `IsEnumerable` assertion depends on the `IEnumerable<>` clause (`TypeExtensions.spec.cs`).
-- [x] Single blank lines between It fields, against the spec spacing rule: `StringExtensions.spec.cs` (29, plus mis-indented line 213), `EnumerableExtensions.spec.cs` (7), `ListExtensions.spec.cs` (15, plus one between members and one before a nested class), `ExpressionExtensions.spec.cs` (3), `BooleanExtensions.spec.cs` (8), `DateTimeExtensions.spec.cs` (6), `EnumExtensions.spec.cs` (7), `EnumHelper.spec.cs` (4), `Guard.spec.cs` (5, plus one before a nested class), `CustomAttributeProviderExtensions.spec.cs` (11, plus 3 between members), `MemberInfoExtensions.spec.cs` (3), `PropertyInfoExtensions.spec.cs` (4), `TypeExtensions.spec.cs` (6).
+- [x] Blank lines around `raises_an_exception_for_null_dictionary_to_merge` in `DictionaryExtensions.test.cs` don't follow the spec spacing rule in CLAUDE.md (two blank lines between It fields).
+- [ ] Null-argument specs for `Words`, `UpperFirst`, `Capitalize` and `Camelize` check only the exception type, not `ParamName`, although `ShouldBeNullArgumentError` exists (`StringExtensions.test.cs`). The `Camelize` one passes despite the wrong parameter name.
+- [ ] `UpperFirst`, `Capitalize` and `Camelize` have no Turkish-culture specs like `Kebabize` and `Snakeize` do (`StringExtensions.test.cs`).
+- [ ] The `Kebabize` and `Snakeize` contexts repeat the same inputs; a shared helper could take the separator (`StringExtensions.test.cs`).
+- [ ] `10, 20, 30, 40` is written in both the call and the assertion in two specs (`ListExtensions.test.cs`). Another spec there already uses a local `items`.
+- [ ] Typo in a spec name: `raises_en_exception_for_null_list` (`ListExtensions.test.cs`).
+- [ ] The message `"The expression is not a property access expression"` is repeated instead of being a constant (`ExpressionExtensions.test.cs`).
+- [ ] The `ArgumentException` specs never check `ParamName` (`ExpressionExtensions.test.cs`).
+- [ ] `"yes"`, `"no"` and `"undefined"` each appear 3 times with no constants (`BooleanExtensions.test.cs`).
+- [ ] `ShouldBeEmpty()` followed by `ShouldEqual("")` asserts the same thing twice (`BooleanExtensions.test.cs`).
+- [ ] `DateTime` literals are repeated: 1953-03-24 twice, 1937-04-12 four times, 2050-01-12 twice (`DateTimeExtensions.test.cs`).
+- [ ] Typo in a spec name: `date_sting_representation` (`DateTimeExtensions.test.cs`).
+- [ ] An `Age` spec expects `new DateTime(2050, 1, 12).Age()` to be 0, which fails from 12 January 2051 (`DateTimeExtensions.test.cs`).
+- [ ] `ShouldNotBeEmpty()` is implied by the `Count()` check after it (`EnumExtensions.test.cs`).
+- [ ] The local consts `(DayOfWeek)224` and `(ActivationMode)(-123)` are each declared twice, in lowercase (`EnumExtensions.test.cs`).
+- [ ] The expected name arrays are each written out twice (`EnumHelper.test.cs`).
+- [ ] `PARAMETER_NAME` is defined, but the literal `"parameterName"` is passed 9 times instead (`Guard.test.cs`).
+- [ ] The local const `expectedMessage` is declared twice with the same value, in lowercase (`Guard.test.cs`).
+- [ ] The `uses_a_passed_exception_message` specs don't check the exception type (`Guard.test.cs`).
+- [ ] A spec expects attributes in a fixed order, which reflection doesn't guarantee (`CustomAttributeProviderExtensions.test.cs`).
+- [ ] `typeof(Individual).IsBrowsable().ShouldBeTrue()` would pass even if the attribute were ignored, since the default is `true` (`CustomAttributeProviderExtensions.test.cs`).
+- [ ] The null-argument spec doesn't check `ParamName`, so the wrong name `source` goes unnoticed (`MemberInfoExtensions.test.cs`).
+- [ ] No spec covers `HasProperty`'s `Trim()`, and no `IsEnumerable` assertion depends on the `IEnumerable<>` clause (`TypeExtensions.test.cs`).
+- [x] Single blank lines between It fields, against the spec spacing rule: `StringExtensions.test.cs` (29, plus mis-indented line 213), `EnumerableExtensions.test.cs` (7), `ListExtensions.test.cs` (15, plus one between members and one before a nested class), `ExpressionExtensions.test.cs` (3), `BooleanExtensions.test.cs` (8), `DateTimeExtensions.test.cs` (6), `EnumExtensions.test.cs` (7), `EnumHelper.test.cs` (4), `Guard.test.cs` (5, plus one before a nested class), `CustomAttributeProviderExtensions.test.cs` (11, plus 3 between members), `MemberInfoExtensions.test.cs` (3), `PropertyInfoExtensions.test.cs` (4), `TypeExtensions.test.cs` (6).
 - [ ] The `Address` and `Customer` mocks have single blank lines between members (5 and 13), and `Customer` has a stray space in `set ;` (`tests/EloquentExtensions.Tests/Mocks`).
 
 ## Project setup

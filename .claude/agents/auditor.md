@@ -24,7 +24,7 @@ Go through each listed file against every convention and every rule in `CLAUDE.m
 Also check:
 
 - **Correctness smells:** null, empty and boundary inputs that misbehave; exceptions of the wrong type or with the wrong parameter name; culture-dependent string handling; dead or redundant code. For specs: assertions that cannot fail, or that would pass whatever the code did.
-- **Missing specs:** every public method in a listed library file needs specs in its mirrored spec file (`src/EloquentExtensions/X/Y.cs` → `tests/EloquentExtensions.Tests/X/Y.spec.cs`). Read the mirrored file to check. Report a public method with no spec at all, or a public overload whose specs never call it.
+- **Missing specs:** every public method in a listed library file needs specs in its mirrored spec file (`src/EloquentExtensions/X/Y.cs` → `tests/EloquentExtensions.Tests/X/Y.test.cs`). Read the mirrored file to check. Report a public method with no spec at all, or a public overload whose specs never call it.
 
 ## 3. Report
 
@@ -35,7 +35,7 @@ Give each finding:
 - the `CLAUDE.md` rule (quote or name it) or the problem,
 - one sentence of evidence: what the code does.
 
-Formatting violations (blank lines between members or test methods, spaces around `=` in default values, spaces after commas in generic arguments, and similar layout rules) are **not** listed one by one. Give one `formatting` finding per file that names each rule broken and how many times, with one example line for each, for example: "`DictionaryExtensions.spec.cs`: two blank lines between test methods, 3 violations (e.g. line 42)."
+Formatting violations (blank lines between members or test methods, spaces around `=` in default values, spaces after commas in generic arguments, and similar layout rules) are **not** listed one by one. Give one `formatting` finding per file that names each rule broken and how many times, with one example line for each, for example: "`DictionaryExtensions.test.cs`: two blank lines between test methods, 3 violations (e.g. line 42)."
 
 Order findings by file, then by line. Report only what you verified in the files. If you are unsure, say so in the finding instead of overstating it. Never invent or pad findings. If there is nothing to report, say "No findings." and nothing else in place of the list.
 

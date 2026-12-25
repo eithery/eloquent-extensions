@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/EloquentExtensions/EloquentExtensions.csproj" />
+  <Project Path="tests/EloquentExtensions.Tests/EloquentExtensions.Tests.csproj" />
+</Solution>

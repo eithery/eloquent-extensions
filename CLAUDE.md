@@ -7,8 +7,8 @@ Eloquent Extensions: a .NET library of extension methods for base types, collect
 Run from the repository root.
 
 ```sh
-dotnet build eloquent_extensions.sln
-dotnet test --solution eloquent_extensions.sln
+dotnet build eloquent_extensions.slnx
+dotnet test --solution eloquent_extensions.slnx
 ```
 
 `dotnet test` runs on Microsoft Testing Platform (set in `global.json`).
@@ -22,9 +22,9 @@ A Claude Code Stop hook (`.claude/hooks/specs-gate.sh`) runs the specs automatic
 Filter by class or by test method. Names are matched in full, so start with `*`:
 
 ```sh
-dotnet test --solution eloquent_extensions.sln --filter-class "*ListExtensionsSpec*"
-dotnet test --solution eloquent_extensions.sln --filter-class "*ListExtensionsSpec+AddIf"
-dotnet test --solution eloquent_extensions.sln --filter-method "*It_adds_one_item_to_a_list"
+dotnet test --solution eloquent_extensions.slnx --filter-class "*ListExtensionsSpec*"
+dotnet test --solution eloquent_extensions.slnx --filter-class "*ListExtensionsSpec+AddIf"
+dotnet test --solution eloquent_extensions.slnx --filter-method "*It_adds_one_item_to_a_list"
 ```
 
 A filter that matches nothing fails with exit code 8.

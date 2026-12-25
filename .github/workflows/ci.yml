@@ -26,7 +26,7 @@ jobs:
           dotnet-version: 11.0.x
 
       - name: Build
-        run: dotnet build eloquent_extensions.sln
+        run: dotnet build eloquent_extensions.slnx
 
       - name: Test
-        run: dotnet test --solution eloquent_extensions.sln
+        run: dotnet test --solution eloquent_extensions.slnx

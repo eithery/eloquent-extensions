@@ -13,12 +13,12 @@ if [ -z "$(git status --porcelain --untracked-files=all -- '*.cs' '*.csproj' glo
     exit 0
 fi
 
-if output=$(DOTNET_CLI_UI_LANGUAGE=en dotnet test --solution eloquent_extensions.sln --no-ansi --no-progress 2>&1); then
+if output=$(DOTNET_CLI_UI_LANGUAGE=en dotnet test --solution eloquent_extensions.slnx --no-ansi --no-progress 2>&1); then
     exit 0
 fi
 
 {
-    echo "Specs are not green (dotnet test --solution eloquent_extensions.sln)."
+    echo "Specs are not green (dotnet test --solution eloquent_extensions.slnx)."
 
     # Failing spec names, each with the first line of its error message.
     echo "$output" | awk '

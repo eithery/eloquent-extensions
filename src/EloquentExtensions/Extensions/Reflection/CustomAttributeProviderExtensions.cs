@@ -10,7 +10,7 @@ public static class CustomAttributeProviderExtensions
         where T : Attribute => source.GetAttributes<T>(inherit).Any();
 
 
-    public static T GetAttribute<T>(this ICustomAttributeProvider source, bool inherit = false)
+    public static T? GetAttribute<T>(this ICustomAttributeProvider source, bool inherit = false)
         where T : Attribute
     {
         ArgumentNullException.ThrowIfNull(source);

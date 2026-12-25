@@ -10,18 +10,12 @@ public static class ExpressionExtensions
     {
         ArgumentNullException.ThrowIfNull(propertyExpression);
 
-        var memberExpression = propertyExpression.Body as MemberExpression;
-        if (memberExpression == null)
-            RaiseInvalidPropertyExpressionError();
-        var propertyInfo = memberExpression.Member as PropertyInfo;
-        if (propertyInfo == null)
-            RaiseInvalidPropertyExpressionError();
+        if (propertyExpression.Body is not MemberExpression { Member: PropertyInfo propertyInfo })
+            throw new ArgumentException("The expression is not a property access expression", nameof(propertyExpression));
+
         if (propertyInfo.IsStatic())
-            throw new ArgumentException("The property expression should not be static", "propertyExpression");
+            throw new ArgumentException("The property expression should not be static", nameof(propertyExpression));
+
         return propertyInfo.Name;
     }
-
-
-    private static void RaiseInvalidPropertyExpressionError() =>
-        throw new ArgumentException("The expression is not a property access expression", "propertyExpression");
 }

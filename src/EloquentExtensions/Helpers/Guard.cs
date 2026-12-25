@@ -3,12 +3,17 @@ namespace EloquentExtensions;
 
 public static class Guard
 {
-    public static void NotBlank(string value, string argumentName, string exceptionMessage = null)
+    public static void NotBlank(string? argumentValue, string argumentName, string? errorMessage = null)
     {
-        ArgumentNullException.ThrowIfNull(value, argumentName);
-        if (value.IsBlank())
+        if (argumentValue is null)
         {
-            var message = exceptionMessage ?? "Value cannot be a blank string.";
+            if (errorMessage is null)
+                throw new ArgumentNullException(argumentName);
+            throw new ArgumentNullException(argumentName, errorMessage);
+        }
+        if (argumentValue.IsBlank())
+        {
+            var message = errorMessage ?? "Value cannot be a blank string.";
             throw new ArgumentException(message, argumentName);
         }
     }

@@ -1,13 +1,12 @@
 namespace EloquentExtensions.Tests;
 
 
-public class BooleanExtensionsSpec
+public class BooleanExtensions
 {
     public class ToYesNo
     {
         [Fact]
         public void It_returns_yes_when_true() => true.ToYesNo().Should().Be("yes");
-
 
         [Fact]
         public void It_returns_no_when_false() => false.ToYesNo().Should().Be("no");

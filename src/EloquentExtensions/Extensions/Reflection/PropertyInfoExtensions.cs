@@ -9,6 +9,6 @@ public static class PropertyInfoExtensions
     {
         ArgumentNullException.ThrowIfNull(propertyInfo);
         var method = propertyInfo.GetGetMethod(true) ?? propertyInfo.GetSetMethod(true);
-        return method.IsStatic;
+        return method!.IsStatic;
     }
 }

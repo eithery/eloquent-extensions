@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Text.RegularExpressions;
 
 namespace EloquentExtensions;
@@ -5,16 +6,16 @@ namespace EloquentExtensions;
 
 public static class StringExtensions
 {
-    public static bool IsBlank(this string str) => string.IsNullOrWhiteSpace(str);
+    public static bool IsBlank([NotNullWhen(false)] this string? str) => string.IsNullOrWhiteSpace(str);
 
-    public static bool IsNotBlank(this string str) => !str.IsBlank();
+    public static bool IsNotBlank([NotNullWhen(true)] this string? str) => !str.IsBlank();
 
-    public static bool IsEmpty(this string str) => string.IsNullOrEmpty(str);
+    public static bool IsEmpty([NotNullWhen(false)] this string? str) => string.IsNullOrEmpty(str);
 
-    public static bool IsNotEmpty(this string str) => !str.IsEmpty();
+    public static bool IsNotEmpty([NotNullWhen(true)] this string? str) => !str.IsEmpty();
 
 
-    public static bool IsEquivalentOf(this string str, string value, bool ignoreCase = true, bool trim = true)
+    public static bool IsEquivalentOf(this string? str, string? value, bool ignoreCase = true, bool trim = true)
     {
         if (str == null)
             return trim ? value.IsBlank() : string.IsNullOrEmpty(value);

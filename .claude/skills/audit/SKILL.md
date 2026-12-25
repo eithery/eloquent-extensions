@@ -33,7 +33,7 @@ Wait until every auditor has finished. If one fails or returns no usable report,
 From all the reports:
 
 1. **Drop duplicates:** the same problem at the same place reported by more than one auditor. Keep the best-worded one.
-2. **Drop anything already in `docs/BACKLOG.md`,** ticked or not. Count it as a match only when the item describes the same problem in the same code. If a finding is broader than an item, keep it and name the related item.
+2. **Drop anything that matches an unticked item in `docs/BACKLOG.md`.** Count it as a match only when the item describes the same problem in the same code. If a finding is broader than an item, keep it and name the related item. If a finding matches a ticked item, keep it and name the item: the fix didn't hold.
 3. **Group the rest by category,** in this order: correctness, public API, docs, specs, formatting.
 
 Number the findings in one sequence across all categories, so the user can pick them by number. For each finding give the number, `file:line`, the rule or problem, and the evidence, as the auditor reported them. Don't add findings of your own, and don't drop findings because you disagree with them; mark your doubts on the finding instead.
@@ -47,3 +47,14 @@ Once the user names the items, add only those to `docs/BACKLOG.md`, as unticked 
 Put each item in the section that fits: correctness and public API under **Behavior**, docs under **Documentation**, specs and spec formatting under **Tests**. If no section fits, for example formatting in library files, ask where it goes and propose a new section heading; don't create one without an answer. Change nothing else in the file.
 
 Show the `git diff` of `docs/BACKLOG.md`. Don't commit: the user reviews and commits.
+
+## 5. Clean up the ticked items
+
+Do this step even if no items were added in step 4. If `docs/BACKLOG.md` has no ticked items, say so and finish.
+
+Check every ticked item against the current code yourself. Don't treat an item as fixed because the auditors didn't report it. List the items in two groups:
+
+- **Fixed:** with the code that shows it (`file:line`).
+- **Still present:** with the code that still has the problem (`file:line`).
+
+Ask which fixed items to delete and whether to untick the still-present ones, and stop. After the answer, delete the fixed items the user confirmed and untick the still-present ones. If step 4 already added the same problem as a new item, delete the ticked one instead of unticking it, and say so when asking. Change nothing else in the file, and show the `git diff` again.
